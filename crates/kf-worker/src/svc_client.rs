@@ -12,7 +12,7 @@ use hyper_util::rt::TokioIo;
 use kf_engine::runtime_services::{CredentialError, CredentialResolver, ResolvedConnectorCreds};
 use rand::RngCore;
 use rustls::pki_types::ServerName;
-use rustls::{ClientConfig, RootCertStore};
+use kf_engine::tls_trust::Trust;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -334,20 +334,11 @@ impl SvcInternalClient {
         let base_url = base_url.into().trim_end_matches('/').to_string();
         assert_safe_svc_internal_url(&base_url)
             .map_err(|e| SvcClientError::InvalidResponse(e.to_string()))?;
-        let mut root_store = RootCertStore::empty();
-        root_store.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+        let mut trust = Trust::usual();
         if let Some(ca) = extra_ca {
-            kf_engine::http_guard::add_extra_ca_certs(&mut root_store, ca)
-                .map_err(SvcClientError::InvalidResponse)?;
+            kf_engine::http_guard::add_extra_ca_certs(&mut trust, ca).map_err(SvcClientError::InvalidResponse)?;
         }
-        #[allow(deprecated)]
-        let tls_cfg = ClientConfig::builder_with_provider(Arc::new(
-            rustls::crypto::ring::default_provider(),
-        ))
-        .with_safe_default_protocol_versions()
-        .expect("TLS protocol versions")
-        .with_root_certificates(root_store)
-        .with_no_client_auth();
+        let tls_cfg = trust.into_builder().with_no_client_auth();
         Ok(Self {
             base_url,
             token: token.into(),

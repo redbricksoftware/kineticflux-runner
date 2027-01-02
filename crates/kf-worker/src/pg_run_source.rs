@@ -17,6 +17,7 @@ use tokio_postgres_rustls::MakeRustlsConnect;
 use url::Url;
 use uuid::Uuid;
 
+use kf_engine::tls_trust::Trust;
 use crate::config::WorkerConfig;
 use crate::run_source::{
     ClaimedRun, FinishRunResult, FlowRunRecord, RunSource, RunSourceError, SecretRefRecord,
@@ -242,33 +243,24 @@ fn build_tls_client_config(
     sslrootcert: Option<&str>,
     node_extra_ca_certs: Option<&str>,
 ) -> Result<Arc<ClientConfig>, RunSourceError> {
-    let mut root_store = rustls::RootCertStore::empty();
+    let mut trust = if sslrootcert.is_some() { Trust::none() } else { Trust::usual() };
     if let Some(path) = sslrootcert {
         for cert in load_pem_certs(path, "sslrootcert/PGSSLROOTCERT")? {
-            root_store.add(cert).map_err(|e| {
+            trust.add(cert).map_err(|e| {
                 RunSourceError::Other(format!("failed to add CA cert from '{path}': {e}"))
             })?;
         }
-    } else {
-        root_store.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
     }
     if let Some(extra_path) = node_extra_ca_certs {
         for cert in load_pem_certs(extra_path, "NODE_EXTRA_CA_CERTS")? {
-            root_store.add(cert).map_err(|e| {
+            trust.add(cert).map_err(|e| {
                 RunSourceError::Other(format!(
                     "failed to add extra CA cert from '{extra_path}': {e}"
                 ))
             })?;
         }
     }
-    #[allow(deprecated)]
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
-    let cfg = ClientConfig::builder_with_provider(provider)
-        .with_safe_default_protocol_versions()
-        .map_err(|e| RunSourceError::Other(format!("rustls protocol versions: {e}")))?
-        .with_root_certificates(root_store)
-        .with_no_client_auth();
-    Ok(Arc::new(cfg))
+    Ok(Arc::new(trust.into_builder().with_no_client_auth()))
 }
 
 fn build_pg_config(sanitized_url: &str, opts: &PgPoolOptions) -> Result<Config, RunSourceError> {
