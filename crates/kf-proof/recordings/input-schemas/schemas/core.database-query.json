@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.database-query",
+  "vendor": "core",
+  "componentName": "database-query",
+  "version": 7,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "provider",
+      "operation",
+      "postgresConnection",
+      "mysqlConnection",
+      "mssqlConnection",
+      "sql",
+      "parameters",
+      "timeoutMs"
+    ],
+    "fields": {
+      "provider": {
+        "kind": "enum",
+        "values": [
+          "postgres",
+          "mysql",
+          "mssql"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"postgres\"|\"mysql\"|\"mssql\""
+        }
+      },
+      "operation": {
+        "kind": "enum",
+        "values": [
+          "query",
+          "execute"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"query\"|\"execute\""
+        }
+      },
+      "postgresConnection": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "mysqlConnection": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "mssqlConnection": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "sql": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "parameters": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "timeoutMs": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

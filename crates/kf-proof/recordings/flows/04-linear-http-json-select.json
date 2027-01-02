@@ -1,0 +1,260 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "04-linear-http-json-select",
+  "category": "linear",
+  "description": "http_request GET -> json-transform select",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "vendorAnswers": [
+    {
+      "path": "/order/101",
+      "status": 200,
+      "json": {
+        "order": {
+          "id": "ORD-101",
+          "status": "paid"
+        }
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "h1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/order/101",
+          "maxAttempts": 1
+        }
+      },
+      {
+        "id": "j1",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.json-transform",
+          "componentVersion": 2,
+          "operation": "select",
+          "jsonPath": "$.order.id"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "h1",
+        "sourceHandle": "body",
+        "target": "j1",
+        "targetHandle": "data"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "h1": {
+            "body": {
+              "order": {
+                "id": "ORD-101",
+                "status": "paid"
+              }
+            }
+          },
+          "j1": {
+            "valid": true,
+            "errors": [],
+            "result": [
+              "ORD-101"
+            ]
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/order/101",
+          "method": "GET",
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": {
+          "body": {
+            "order": {
+              "id": "ORD-101",
+              "status": "paid"
+            }
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "j1",
+        "componentId": "core.json-transform",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "order": {
+              "id": "ORD-101",
+              "status": "paid"
+            }
+          },
+          "jsonPath": "$.order.id",
+          "operation": "select",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "valid": true,
+          "errors": [],
+          "result": [
+            "ORD-101"
+          ]
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "body"
+          ],
+          "size": 51
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "result",
+            "valid",
+            "errors"
+          ],
+          "size": 47
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [
+      {
+        "method": "GET",
+        "path": "/order/101",
+        "headers": [],
+        "body": ""
+      }
+    ],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 2
+  }
+}

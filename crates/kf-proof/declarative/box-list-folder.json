@@ -1,0 +1,241 @@
+{
+  "formatVersion": 1,
+  "componentId": "box.box_list_folder",
+  "vendor": "box",
+  "vendorDisplayName": "Box",
+  "vendorIcon": "HardDrive",
+  "componentName": "box_list_folder",
+  "displayName": "List Folder Contents",
+  "description": "List files and sub-folders inside a Box folder.",
+  "icon": "HardDrive",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {},
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.box.com/2.0"
+  },
+  "signIn": {
+    "kind": "by-auth",
+    "selectFrom": "credentialField",
+    "field": "authMode",
+    "defaultKey": "developerToken",
+    "modes": {
+      "developerToken": {
+        "kind": "bearer",
+        "credentialField": "accessToken"
+      },
+      "ccg": {
+        "kind": "token-exchange",
+        "tokenMint": true,
+        "tokenUrl": "https://api.box.com/oauth2/token",
+        "method": "POST",
+        "contentType": "application/x-www-form-urlencoded",
+        "clientAuth": "body-fields",
+        "clientIdField": "clientId",
+        "clientSecretField": "clientSecret",
+        "grantType": "client_credentials",
+        "extraBody": {},
+        "extraBodyCredentialFields": {
+          "box_subject_type": "boxSubjectType",
+          "box_subject_id": "boxSubjectId"
+        },
+        "accessTokenPath": "$.access_token",
+        "applyAsHeader": "Authorization",
+        "applyPrefix": "Bearer ",
+        "retryOn401": true
+      }
+    },
+    "retry401Mode": "ccg"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/folders/{folderId}/items",
+    "pathParams": {
+      "folderId": {
+        "from": "input",
+        "name": "folderId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "limit": {
+        "from": "input",
+        "name": "limit",
+        "default": 100,
+        "omitIfEmpty": false
+      },
+      "offset": {
+        "from": "input",
+        "name": "offset",
+        "default": 0,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.entries"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Box Connection",
+      "required": true,
+      "default": null,
+      "info": "Box connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "folderId",
+      "type": "STRING",
+      "displayName": "Folder ID",
+      "required": true,
+      "default": null,
+      "info": "ID of the Box folder to list. Use \"0\" for the root folder.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Limit",
+      "required": false,
+      "default": 100,
+      "info": "Maximum number of items to return (1-1000). Defaults to 100.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "offset",
+      "type": "NUMBER",
+      "displayName": "Offset",
+      "required": false,
+      "default": 0,
+      "info": "Zero-based index of the first item to return. Use for pagination.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "items",
+      "displayName": "Items",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.entries"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": {
+        "id": {
+          "paths": [
+            "$.id"
+          ],
+          "default": null,
+          "requiredNonEmpty": true,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "type": {
+          "paths": [
+            "$.type"
+          ],
+          "default": "file",
+          "requiredNonEmpty": false,
+          "allowedValues": [
+            "folder",
+            "web_link"
+          ],
+          "omitIfNotType": null
+        },
+        "name": {
+          "paths": [
+            "$.name"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "size": {
+          "paths": [
+            "$.size"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": "number"
+        }
+      }
+    },
+    {
+      "name": "totalCount",
+      "displayName": "Total Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.total_count"
+      ],
+      "value": null,
+      "fallbackCountOf": "$.entries",
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

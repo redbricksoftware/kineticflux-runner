@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "componentId": "square.square-list-customers",
+  "vendor": "square",
+  "componentName": "square-list-customers",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "sortField",
+      "sortOrder",
+      "cursor",
+      "limit"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "sortField": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "DEFAULT",
+        "values": [
+          "DEFAULT",
+          "CREATED_AT"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"DEFAULT\"|\"CREATED_AT\""
+        }
+      },
+      "sortOrder": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "DESC",
+        "values": [
+          "DESC",
+          "ASC"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"DESC\"|\"ASC\""
+        }
+      },
+      "cursor": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "limit": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 100,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 100,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=100"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

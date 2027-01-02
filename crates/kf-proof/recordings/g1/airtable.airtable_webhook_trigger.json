@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "airtable.airtable_webhook_trigger",
+  "version": 1,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_body_object",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"base\":{\"id\":\"app123\"},\"webhook\":{\"id\":\"ach456\"},\"timestamp\":\"2026-01-01T00:00:00.000Z\"},\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"ping\",\"baseId\":\"app123\",\"webhookId\":\"ach456\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"raw\":{\"base\":{\"id\":\"app123\"},\"webhook\":{\"id\":\"ach456\"},\"timestamp\":\"2026-01-01T00:00:00.000Z\"}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"base\\\":{\\\"id\\\":\\\"app123\\\"},\\\"webhook\\\":{\\\"id\\\":\\\"ach456\\\"},\\\"timestamp\\\":\\\"2026-01-01T00:00:00.000Z\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"ping\",\"baseId\":\"app123\",\"webhookId\":\"ach456\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"raw\":{\"base\":{\"id\":\"app123\"},\"webhook\":{\"id\":\"ach456\"},\"timestamp\":\"2026-01-01T00:00:00.000Z\"}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{oops\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"baseId\":\"\",\"webhookId\":\"\",\"timestamp\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"baseId\":\"\",\"webhookId\":\"\",\"timestamp\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"ping\",\"baseId\":\"\",\"webhookId\":\"\",\"timestamp\":\"\",\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

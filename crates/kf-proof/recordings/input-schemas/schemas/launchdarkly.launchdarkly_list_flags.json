@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "componentId": "launchdarkly.launchdarkly_list_flags",
+  "vendor": "launchdarkly",
+  "componentName": "launchdarkly_list_flags",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "projectKey"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "projectKey": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

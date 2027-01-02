@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "componentId": "mailgun.mailgun_list_events",
+  "vendor": "mailgun",
+  "componentName": "mailgun_list_events",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "domain",
+      "limit",
+      "event"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "domain": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "limit": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 20,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0"
+        }
+      },
+      "event": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

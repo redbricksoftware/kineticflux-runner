@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.filter",
+  "vendor": "core",
+  "componentName": "filter",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "items",
+      "predicates"
+    ],
+    "fields": {
+      "items": {
+        "kind": "array",
+        "element": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "predicates": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "field",
+            "operator",
+            "value"
+          ],
+          "fields": {
+            "field": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "operator": {
+              "kind": "enum",
+              "values": [
+                "eq",
+                "neq",
+                "contains",
+                "gt",
+                "lt",
+                "in",
+                "exists"
+              ],
+              "errors": {
+                "enum": "Invalid option: expected one of \"eq\"|\"neq\"|\"contains\"|\"gt\"|\"lt\"|\"in\"|\"exists\""
+              }
+            },
+            "value": {
+              "kind": "unknown",
+              "optional": true
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

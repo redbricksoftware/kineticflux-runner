@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "componentId": "datadog.datadog_post_metric",
+  "vendor": "datadog",
+  "componentName": "datadog_post_metric",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "metric",
+      "points",
+      "type",
+      "tagList"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "metric": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "points": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "timestamp",
+            "value"
+          ],
+          "fields": {
+            "timestamp": {
+              "kind": "number",
+              "errors": {
+                "type": "Invalid input: expected number, received <type>"
+              }
+            },
+            "value": {
+              "kind": "number",
+              "errors": {
+                "type": "Invalid input: expected number, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      },
+      "type": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "gauge",
+        "values": [
+          "gauge",
+          "count",
+          "rate"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"gauge\"|\"count\"|\"rate\""
+        }
+      },
+      "tagList": {
+        "kind": "union",
+        "optional": true,
+        "options": [
+          {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          {
+            "kind": "array",
+            "element": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "errors": {
+              "type": "Invalid input: expected array, received <type>"
+            }
+          }
+        ],
+        "errors": {
+          "union": "Invalid input"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "tagList|0",
+      "canonical": "parseTextList (string JSON/CSV -> string[])",
+      "source": "src/connectors/_textList.ts:2"
+    }
+  ]
+}

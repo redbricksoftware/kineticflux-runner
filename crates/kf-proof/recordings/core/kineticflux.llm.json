@@ -1,0 +1,439 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "core",
+  "component": "kineticflux.llm",
+  "version": 9,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "byo_openai",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000101\",\"temperature\":0.2,\"maxTokens\":256}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-openai-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "OpenAI model 'gpt-4o-mini' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"defaultTemperature\":0.2,\"defaultMaxTokens\":256}}}"
+      }
+    },
+    {
+      "name": "byo_anthropic",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"anthropic\",\"model\":\"claude-3-5-sonnet-20241022\",\"anthropicCredential\":\"01950000-0000-7000-8000-000000000102\",\"maxTokens\":512}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-anthropic-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "Anthropic model 'claude-3-5-sonnet-20241022' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"anthropic\",\"model\":\"claude-3-5-sonnet-20241022\",\"defaultMaxTokens\":512}}}"
+      }
+    },
+    {
+      "name": "byo_gemini",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"gemini\",\"model\":\"gemini-2.0-flash\",\"geminiCredential\":\"01950000-0000-7000-8000-000000000103\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-gemini-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "Gemini model 'gemini-2.0-flash' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"gemini\",\"model\":\"gemini-2.0-flash\"}}}"
+      }
+    },
+    {
+      "name": "byo_mistral",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"mistral\",\"model\":\"mistral-small-latest\",\"mistralCredential\":\"01950000-0000-7000-8000-000000000104\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-mistral-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"mistral\",\"model\":\"mistral-small-latest\"}}}"
+      }
+    },
+    {
+      "name": "byo_ollama",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"ollama\",\"model\":\"llama3.2\",\"ollamaConnection\":\"01950000-0000-7000-8000-000000000105\"}",
+      "connection": {
+        "authType": "OLLAMA_CONNECTION",
+        "creds": {
+          "baseUrl": "https://ollama.example.invalid"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"ollama\",\"model\":\"llama3.2\"}}}"
+      }
+    },
+    {
+      "name": "byo_azure_openai",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"azure-openai\",\"model\":\"gpt-4o-mini\",\"azureOpenaiCredential\":\"01950000-0000-7000-8000-000000000109\",\"azureDeployment\":\"dep-gpt4o\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"azure-openai\",\"model\":\"gpt-4o-mini\"}}}"
+      }
+    },
+    {
+      "name": "byo_bedrock",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"aws-bedrock\",\"model\":\"anthropic.claude-3-5-sonnet-20241022-v2:0\",\"bedrockCredential\":\"01950000-0000-7000-8000-000000000110\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"aws-bedrock\",\"model\":\"anthropic.claude-3-5-sonnet-20241022-v2:0\"}}}"
+      }
+    },
+    {
+      "name": "byo_vertex_ai",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"vertex-ai\",\"model\":\"gemini-2.5-flash\",\"vertexAiCredential\":\"01950000-0000-7000-8000-000000000111\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"vertex-ai\",\"model\":\"gemini-2.5-flash\"}}}"
+      }
+    },
+    {
+      "name": "rejects_temperature_openai_reasoning",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"openai\",\"model\":\"gpt-5.2\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000101\",\"temperature\":0.7}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-openai-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "The selected language model does not accept a temperature, so the configured value was not used. Clear the temperature or choose a model that accepts one."
+        },
+        {
+          "level": "warn",
+          "message": "OpenAI model 'gpt-5.2' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"openai\",\"model\":\"gpt-5.2\",\"defaultTemperature\":0.7}}}"
+      }
+    },
+    {
+      "name": "rejects_temperature_gemini3",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"gemini\",\"model\":\"gemini-3.0-pro\",\"geminiCredential\":\"01950000-0000-7000-8000-000000000103\",\"temperature\":0.7}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-gemini-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "The selected language model does not accept a temperature, so the configured value was not used. Clear the temperature or choose a model that accepts one."
+        },
+        {
+          "level": "warn",
+          "message": "Gemini model 'gemini-3.0-pro' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"gemini\",\"model\":\"gemini-3.0-pro\",\"defaultTemperature\":0.7}}}"
+      }
+    },
+    {
+      "name": "rejects_temperature_claude47",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-7\",\"anthropicCredential\":\"01950000-0000-7000-8000-000000000102\",\"temperature\":0.7}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-anthropic-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "The selected language model does not accept a temperature, so the configured value was not used. Clear the temperature or choose a model that accepts one."
+        },
+        {
+          "level": "warn",
+          "message": "Anthropic model 'claude-sonnet-4-7' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-7\",\"defaultTemperature\":0.7}}}"
+      }
+    },
+    {
+      "name": "kf_tier_focus",
+      "kind": "ordinary",
+      "inputs": "{\"modelSource\":\"KF_TIER\",\"tier\":\"FOCUS\"}",
+      "connection": null,
+      "eventFilter": null,
+      "tierConfig": {
+        "resolved": {
+          "tierKey": "FOCUS",
+          "tierVersion": "v1",
+          "candidates": [
+            {
+              "provider": "openai",
+              "modelSlug": "gpt-4o-mini",
+              "config": {},
+              "capabilities": {
+                "maxContextTokens": 128000,
+                "supportsToolCalling": true,
+                "supportsStructuredOutput": true,
+                "supportsStreaming": true,
+                "supportsVision": false
+              },
+              "credential": {
+                "kind": "api_key",
+                "apiKey": "inv-openai-key-0001",
+                "baseUrl": null
+              }
+            },
+            {
+              "provider": "anthropic",
+              "modelSlug": "claude-3-5-sonnet-20241022",
+              "config": {},
+              "capabilities": {
+                "maxContextTokens": 200000,
+                "supportsToolCalling": true,
+                "supportsStructuredOutput": true,
+                "supportsStreaming": true,
+                "supportsVision": false
+              },
+              "credential": {
+                "kind": "api_key",
+                "apiKey": "inv-anthropic-key-0001",
+                "baseUrl": null
+              }
+            }
+          ]
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "tierRequests": [
+        {
+          "tierKey": "FOCUS",
+          "needs": {
+            "tools": false,
+            "vision": false,
+            "structuredOutput": false,
+            "estimatedPromptTokens": 1
+          }
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"llm\":{\"$llmHandle\":{\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"maxContextTokens\":128000}}}"
+      }
+    },
+    {
+      "name": "missing_cred",
+      "kind": "sign-in",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000199\"}",
+      "connection": {
+        "missing": true
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "OpenAI model 'gpt-4o-mini' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 01950000-0000-7000-8000-000000000199",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "wrong_auth_type",
+      "kind": "sign-in",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000198\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "token": "inv-wrong-token-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "OpenAI model 'gpt-4o-mini' is not in the curated list — treating it as a custom model. If it is a typo the provider API will reject it at call time."
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_CLIENT_ERROR",
+          "message": "OpenAI credential resolved to authType='BOT_TOKEN', expected API_KEY.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "invalid_no_cred",
+      "kind": "odd input",
+      "inputs": "{\"modelSource\":\"BYO\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_CLIENT_ERROR",
+          "message": "OpenAI credential is required when provider='openai'.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

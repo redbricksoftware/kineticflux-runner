@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "componentId": "gusto.gusto-create-employee",
+  "vendor": "gusto",
+  "componentName": "gusto-create-employee",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "companyUuid",
+      "firstName",
+      "lastName",
+      "email",
+      "middleInitial",
+      "preferredFirstName",
+      "selfOnboarding"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "companyUuid": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "firstName": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "lastName": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "email": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "middleInitial": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "preferredFirstName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "selfOnboarding": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

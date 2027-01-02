@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "componentId": "box.box_upload_file",
+  "vendor": "box",
+  "componentName": "box_upload_file",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "folderId",
+      "file",
+      "fileName"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "folderId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "file": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              },
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              }
+            ],
+            "errors": {
+              "union": "Invalid input"
+            }
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "fileName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "file.bytes|0",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/box/box-upload-file.component.ts:23"
+    },
+    {
+      "kind": "custom",
+      "path": "file.bytes|1",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/box/box-upload-file.component.ts:23"
+    }
+  ]
+}

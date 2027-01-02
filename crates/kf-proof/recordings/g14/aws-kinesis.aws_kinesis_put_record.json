@@ -1,0 +1,1341 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "aws-kinesis.aws_kinesis_put_record",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "transport": "http2",
+  "cases": [
+    {
+      "name": "ordinary_put",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJTaGFyZElkIjoic2hhcmRJZC0wMDAwMDAwMDAwMDAiLCJTZXF1ZW5jZU51bWJlciI6IjQ5NTkwMzM4MjcxNDkwMjU2NjA4NTU5NjkyNTM4MzYxNTcxMDk1OTIxNTc1OTg5MTM2NTg4ODk4In0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "ac3b5d2d-662b-44d9-8121-1a1782d803e4"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=4f1b97611dda55dec0c8d0aadad383ff57ef74c023cc464e7d4925742b6ea832"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"shardId\":\"shardId-000000000000\",\"sequenceNumber\":\"49590338271490256608559692538361571095921575989136588898\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJTaGFyZElkIjoic2hhcmRJZC0wMDAwMDAwMDAwMDAiLCJTZXF1ZW5jZU51bWJlciI6IjQ5NTkwMzM4MjcxNDkwMjU2NjA4NTU5NjkyNTM4MzYxNTcxMDk1OTIxNTc1OTg5MTM2NTg4ODk4In0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "c6a45eac-8a56-4a73-996f-d3bd9f683ea5"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=14a75c837cd7b8838fbff0174e9e082ac6decb001356bb193cc6fb691b8dc5e4"
+            ],
+            [
+              "content-length",
+              "95"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c632ac042f19ecb768ab3c9e3ffd1a2ac1fdf93edfd71ca08b8d9683b87f57d9"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJDYWbDqSDwn5qAIFwiYSZiL2MlMjBcIlxubGluZTIiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"shardId\":\"shardId-000000000000\",\"sequenceNumber\":\"49590338271490256608559692538361571095921575989136588898\"}"
+      }
+    },
+    {
+      "name": "odd_missing_streamName",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): streamName: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "streamName"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "f17674e7-0273-4e20-a001-361d3cc96ca6"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=c08c0cc8a19f20e3d0dfb25b2f589d9ab7196a202bc9ffd51f2d094ea62548f2"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "76d1757c-eef6-4dca-b12f-4e74c837e13b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=94f2041c2db75b9638a58c04da68f1b6dc1e0e060932f6fb7d98262e5d1d86e5"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "76d1757c-eef6-4dca-b12f-4e74c837e13b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=8232758be5fb9010df0d8f25ca90e82d70c6a872a5bd4f13ef4c4385660d0296"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "76d1757c-eef6-4dca-b12f-4e74c837e13b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=508620fba01b3cb05451e9b99a8c3c182169418ea0364fc206c02a6e172361de"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "d158b928-8683-48f4-8a16-09d4eb6951d0"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=ab670be45555b05ebc5a6a36afc78fea19c5404077f56bb8a9ae492c952c562e"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "d158b928-8683-48f4-8a16-09d4eb6951d0"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=a932a4706cd8731c953b1a52e9aee286cc122f599aedb30158dd831d283268d4"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "d158b928-8683-48f4-8a16-09d4eb6951d0"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=3051b44a093a82c48f2d57458b660597aefa70597dff853c05b3ec012dbea76c"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "1b3a0493-3728-4a9a-ba42-e15c7531981e"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=72fecb233fe1c20a3e6dd8dbf3b9878d3c690bf311b588ad66688685c3023064"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "cc7cdcbb-8e80-4757-b6d8-b65edeb09ec8"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=4c9a8a6d7c14782e22c766ab6f1bfbef381956a830b5ebce22010bc4a5866865"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Kinesis could not be read, so the request may have been carried out. Look in AWS Kinesis before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "f489418c-8a7b-4e96-85d1-8a007ab4205a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=6e0494db0b5f2de4c6bd31041912fcf4afa184434bfcae7700bd543de46b0c0e"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Kinesis could not be read, so the request may have been carried out. Look in AWS Kinesis before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "aeb1e74e-21ea-48c4-87e4-aefd224a3670"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=777a3a07f3947676afb993fff6c7180fdd06a49a793a850d44ebd73dbd446595"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Kinesis could not be read, so the request may have been carried out. Look in AWS Kinesis before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "193ddee4-0747-442e-93fd-d9abd17d6c34"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=c6a7f4090a3ac6934668a6cf3055d7652df267df35c1e132647f64bb4b50f794"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Kinesis could not be read, so the request may have been carried out. Look in AWS Kinesis before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "fb258781-ef02-4f14-9032-e89229e83310"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=db1ddb958517e65f655cdce6529401dc235a590fdd037d4d50ac0d75929b5919"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Kinesis could not be read, so the request may have been carried out. Look in AWS Kinesis before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AWS_ACCESS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

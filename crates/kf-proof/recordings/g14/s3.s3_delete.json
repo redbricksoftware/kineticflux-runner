@@ -1,0 +1,1319 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "s3.s3_delete",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_delete",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "9d000bcd-2954-4cca-8ce6-e72b6d64c0a1"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=530af07b5c2b264f0044a22163e4774a28c98f34b87604b80374f8a45cd667ac"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"bucket\":\"opt-value\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://opt-value.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "b45a243c-abe5-4d38-a298-b777d961aa56"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=738b3bf37f28cbcb9527168ea82a750cbc5772f9df7cc3942bb72a0bb34f4027"
+            ],
+            [
+              "host",
+              "opt-value.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b/c%2520%22%0Aline2?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bd965634-ff5a-4f53-acd6-53cb07f13a44"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=719667b51c2bb859252f22d90e0ab64c7915ab61198b184cfa68702a2f863340"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "odd_missing_key",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): key: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "key"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bb085121-7b03-4f78-9c4b-2cb0513bcdb1"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=dd3a9efcc40c7af2ffd15dbe9aae067242c34e6584efa73d4269970773e3896f"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "77613110-b11d-4f8e-a1b0-befc0f80d766"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=8c26f52d2021093fd3c393f853eb720c867d83622bb3df0669e3961545ca76d8"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "77613110-b11d-4f8e-a1b0-befc0f80d766"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=9947fa0da3a30e17fcde890eb7a94d9335ab98ad7f7a45bd2d819258b0afb769"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "77613110-b11d-4f8e-a1b0-befc0f80d766"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=cff52194bfae6811a3043c55fe22077fcc9f259adf765fb499bebc96f123ef33"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "71cb8706-cf42-4625-acad-85b3b8187139"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=348cc5ddc9e80c5fc9c56f39576285371899b3fedf75a222092f5c18c88a393c"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "71cb8706-cf42-4625-acad-85b3b8187139"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=eb7b61146d7cf8e7a65a3bf301cdc4b66ac1bd3c5fe5a277fe4852a2e044c214"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "71cb8706-cf42-4625-acad-85b3b8187139"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=5a27b07935c1ff863e7603b86ea96fc3ce0da08c3e075867169b7bc0e3d94a4f"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "59f44498-39b0-47d7-be7a-639d72b21822"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=ec25682d3586b199c07a623751981132b278132c68621222ca90e89db12084f8"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "59f44498-39b0-47d7-be7a-639d72b21822"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=b92820662cab424182c43f7851f19118d0db4c87e8b4db9970e6a07511e4a4a7"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "59f44498-39b0-47d7-be7a-639d72b21822"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=b1071cf430a04a66ccc0f817a3e38a4e3246a7b6560b5306fb1d87592a2d0a2f"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "2a1da6a1-1af1-475c-baef-df43e2ae51c4"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=fa8f6759ca926231d957657cf23cd8276e7da2eb500a4bb8e182752252ea1617"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "35c9e854-a082-4f0c-8af7-fecee87a4fc7"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=46af921a6e964628a1c3b321c9382d50d24a04db1e1f41aa4431a5a59e06601e"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "0ef33a40-50b7-4efb-8625-9beaf25e6422"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=3f910f78d2f3eb6ed9b9a9826d2922fbe019ddbd0f7e6b0c3d16bb0681edeed5"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "6bd959ea-5aa0-468b-95cf-9a1156d8c487"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=35ad6d82807b10f6a6c21ee691839e5a661acf05269458e75dfde31b64c26fb3"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=DeleteObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4f8b9123-3e1b-411e-99b1-2c46c2b06d1b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=4049b0e93b0e408e1ac3d969ed405981e18d3030938a22ee4fc02faa424f5722"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType S3_ACCESS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "formatVersion": 1,
+  "format": "kf-server-recording-v1",
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "vendor": "redis-streams",
+  "component": "redis-streams.redis-stream-trim",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "good_trim_exact",
+      "kind": "good",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"maxLen\":1,\"approximate\":false}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 26379,
+          "password": "kf_redis_pass_1",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":1}"
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "wrong_password",
+      "kind": "wrong password",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"maxLen\":1,\"approximate\":false}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 26379,
+          "password": "wrong_password",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "WRONGPASS invalid username-password=[REDACTED] or user is disabled.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "private_behind_public_name",
+      "kind": "private address behind public name",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"maxLen\":1,\"approximate\":false}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "private-behind-public.test",
+          "port": 26379,
+          "password": "kf_redis_pass_1",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "host: host not allowed",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

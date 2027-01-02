@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.logger",
+  "vendor": "core",
+  "componentName": "logger",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "data",
+      "level",
+      "message"
+    ],
+    "fields": {
+      "data": {
+        "kind": "unknown"
+      },
+      "level": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "info",
+        "values": [
+          "debug",
+          "info",
+          "warn",
+          "error"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"debug\"|\"info\"|\"warn\"|\"error\""
+        }
+      },
+      "message": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "componentId": "qdrant.qdrant_delete_vectors",
+  "vendor": "qdrant",
+  "componentName": "qdrant_delete_vectors",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "collectionName",
+      "ids",
+      "filter"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "collectionName": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "ids": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "union",
+          "options": [
+            {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            {
+              "kind": "number",
+              "errors": {
+                "type": "Invalid input: expected number, received <type>"
+              }
+            }
+          ],
+          "errors": {
+            "union": "Invalid input"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "filter": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "refine",
+      "path": "<root>",
+      "canonical": "(v) => (v.ids && v.ids.length > 0) || selectsPoints(v.filter)",
+      "message": "Provide ids, or a filter with a condition at every level. Qdrant reads a filter without one as every point.",
+      "source": "src/connectors/qdrant/qdrant-delete-vectors.component.ts:19"
+    }
+  ]
+}

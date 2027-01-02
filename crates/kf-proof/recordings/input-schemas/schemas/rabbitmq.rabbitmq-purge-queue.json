@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "componentId": "rabbitmq.rabbitmq-purge-queue",
+  "vendor": "rabbitmq",
+  "componentName": "rabbitmq-purge-queue",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "queue",
+      "confirmPurge"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "queue": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "confirmPurge": {
+        "kind": "boolean",
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

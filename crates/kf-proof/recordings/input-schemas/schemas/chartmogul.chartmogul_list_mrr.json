@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "componentId": "chartmogul.chartmogul_list_mrr",
+  "vendor": "chartmogul",
+  "componentName": "chartmogul_list_mrr",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "startDate",
+      "endDate",
+      "interval"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "startDate": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "endDate": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "interval": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "day",
+          "week",
+          "month",
+          "quarter"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"day\"|\"week\"|\"month\"|\"quarter\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

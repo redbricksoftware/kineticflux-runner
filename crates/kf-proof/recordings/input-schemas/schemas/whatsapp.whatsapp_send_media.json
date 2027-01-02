@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "componentId": "whatsapp.whatsapp_send_media",
+  "vendor": "whatsapp",
+  "componentName": "whatsapp_send_media",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "to",
+      "mediaType",
+      "mediaUrl",
+      "mediaId",
+      "caption",
+      "filename",
+      "phoneNumberId"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "to": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "mediaType": {
+        "kind": "enum",
+        "values": [
+          "image",
+          "document",
+          "video",
+          "audio",
+          "sticker"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"image\"|\"document\"|\"video\"|\"audio\"|\"sticker\""
+        }
+      },
+      "mediaUrl": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "mediaId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "caption": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "filename": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "phoneNumberId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

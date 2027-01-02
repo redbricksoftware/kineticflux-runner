@@ -1,0 +1,688 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g2",
+  "component": "calendly.calendly_cancel_event",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_cancel",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 201,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZXNvdXJjZSI6eyJjYW5jZWxlZF9ieSI6IkFkYSIsInJlYXNvbiI6IlJlc2NoZWR1bGVkIiwiY2FuY2VsZXJfdHlwZSI6Imhvc3QiLCJjcmVhdGVkX2F0IjoiMjAyMC0wMS0wMlQwMzowNDowNVoifX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"uri\":\"https://api.calendly.com/scheduled_events/evt-1\",\"canceledAt\":\"2020-01-02T03:04:05Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 201,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZXNvdXJjZSI6eyJjYW5jZWxlZF9ieSI6IkFkYSIsInJlYXNvbiI6IlJlc2NoZWR1bGVkIiwiY2FuY2VsZXJfdHlwZSI6Imhvc3QiLCJjcmVhdGVkX2F0IjoiMjAyMC0wMS0wMlQwMzowNDowNVoifX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJDYWbDqSDwn5qAIFwiYSZiL2MlMjBcIlxubGluZTIifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"uri\":\"https://api.calendly.com/scheduled_events/evt-1\",\"canceledAt\":\"2020-01-02T03:04:05Z\"}"
+      }
+    },
+    {
+      "name": "odd_missing_eventUuid",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): eventUuid: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "eventUuid"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "http_401: Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "http_429: Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "http_429: Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "http_500: Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Calendly could not be read, so the request may have been carried out. Look in Calendly before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Calendly could not be read, so the request may have been carried out. Look in Calendly before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Calendly could not be read, so the request may have been carried out. Look in Calendly before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Calendly could not be read, so the request may have been carried out. Look in Calendly before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.calendly.com/scheduled_events/evt-1/cancellation",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZWFzb24iOiJSZXNjaGVkdWxlZCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Calendly could not be read, so the request may have been carried out. Look in Calendly before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"eventUuid\":\"evt-1\",\"reason\":\"Rescheduled\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

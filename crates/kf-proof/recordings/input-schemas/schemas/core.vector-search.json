@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.vector-search",
+  "vendor": "core",
+  "componentName": "vector-search",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "provider",
+      "operation",
+      "postgresConnection",
+      "tableName",
+      "namespace",
+      "queryVector",
+      "topK",
+      "metadataFilter",
+      "documents"
+    ],
+    "fields": {
+      "provider": {
+        "kind": "enum",
+        "values": [
+          "pgvector",
+          "inMemory"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"pgvector\"|\"inMemory\""
+        }
+      },
+      "operation": {
+        "kind": "enum",
+        "values": [
+          "query",
+          "upsert"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"query\"|\"upsert\""
+        }
+      },
+      "postgresConnection": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "tableName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "namespace": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "queryVector": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "number",
+          "errors": {
+            "type": "Invalid input: expected number, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "topK": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 100,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=100"
+        }
+      },
+      "metadataFilter": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "documents": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "id",
+            "text",
+            "embedding",
+            "metadata"
+          ],
+          "fields": {
+            "id": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "text": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "embedding": {
+              "kind": "array",
+              "element": {
+                "kind": "number",
+                "errors": {
+                  "type": "Invalid input: expected number, received <type>"
+                }
+              },
+              "errors": {
+                "type": "Invalid input: expected array, received <type>"
+              }
+            },
+            "metadata": {
+              "kind": "record",
+              "optional": true,
+              "key": {
+                "kind": "string",
+                "errors": {
+                  "type": "Invalid input: expected string, received <type>"
+                }
+              },
+              "value": {
+                "kind": "unknown"
+              },
+              "errors": {
+                "type": "Invalid input: expected record, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "maxLength": 1000,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "maxLength": "documents: max 1 000 per upsert call"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "refine",
+      "path": "<root>",
+      "canonical": "(v) => { if (v.operation === 'query' && (!v.queryVector || v.queryVector.length === 0)) { return false; } return true; }",
+      "message": "queryVector is required for operation=query",
+      "source": "src/components/vector-search/vector-search.component.ts:53"
+    },
+    {
+      "kind": "refine",
+      "path": "<root>",
+      "canonical": "(v) => { if (v.operation === 'upsert' && (!v.documents || v.documents.length === 0)) { return false; } return true; }",
+      "message": "documents must contain at least one entry for operation=upsert",
+      "source": "src/components/vector-search/vector-search.component.ts:62"
+    }
+  ]
+}

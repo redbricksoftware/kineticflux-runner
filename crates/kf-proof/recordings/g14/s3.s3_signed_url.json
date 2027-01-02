@@ -1,0 +1,537 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "s3.s3_signed_url",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_sign_get",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\",\"bucket\":\"opt-value\",\"expirySeconds\":3601}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://opt-value.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3601&X-Amz-Signature=2ce9e5808490cb079116c52d4f9c38e0b8ad8feedc5078de8814b1d50352951e&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:01.000Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_operation_put",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"put\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=edf20ad29883632fd0bdae4654ccadb867d273ce5b7667dbeaa9177facf621c4&X-Amz-SignedHeaders=host&x-amz-checksum-crc32=AAAAAA%3D%3D&x-amz-sdk-checksum-algorithm=CRC32&x-id=PutObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b/c%2520%22%0Aline2?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=e3af2b5b8842f6c79d9bf95ead6b28f2ed5f4566f02ac786a2be926eb7b9fdb9&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "odd_missing_key",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): key: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "key"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"signedUrl\":\"https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIDEXAMPLE%2F20260101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-Expires=3600&X-Amz-Signature=c9d31623665797bee550ffc5780b7eed71f3fbc8b1a5d19bc0cd3e59d7bd8a00&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\"expiresAt\":\"2026-01-01T01:00:00.000Z\"}"
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\",\"operation\":\"get\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType S3_ACCESS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

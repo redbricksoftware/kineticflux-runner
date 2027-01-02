@@ -1,0 +1,406 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "core",
+  "component": "core.image-resize",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "png_to_png_4x3",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"filename\":\"in.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"png\",\"fit\":\"cover\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWOQaLjzHxkzEBQAANthHWUZr8ncAAAAAElFTkSuQmCC\",\"filename\":\"in.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "png_to_jpeg_q80",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"filename\":\"in.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":4,\"format\":\"jpeg\",\"fit\":\"cover\",\"quality\":80}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAEAAQDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAB//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AIYBJHj/2Q==\",\"filename\":\"in.jpg\",\"mimeType\":\"image/jpeg\",\"sizeBytes\":268},\"width\":4,\"height\":4,\"format\":\"jpeg\",\"byteLength\":268}"
+      }
+    },
+    {
+      "name": "png_to_webp_contain",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"filename\":\"in.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":6,\"height\":4,\"format\":\"webp\",\"fit\":\"contain\",\"quality\":75}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"UklGRkoAAABXRUJQVlA4ID4AAAAwAgCdASoGAAQAAgA0JagCdLoAyv8DcPO/QAD+uf/yvqVPZ0wav/k2bYvez2cVDfsf/xiwz/0306wFytgAAA==\",\"filename\":\"in.webp\",\"mimeType\":\"image/webp\",\"sizeBytes\":82},\"width\":6,\"height\":4,\"format\":\"webp\",\"byteLength\":82}"
+      }
+    },
+    {
+      "name": "base64_data_input",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"width\":4,\"height\":3,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWOQaLjzHxkzEBQAANthHWUZr8ncAAAAAElFTkSuQmCC\",\"filename\":\"image.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "corrupt_image_bytes",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"bm90LWEtdmFsaWQtaW1hZ2U=\",\"width\":4,\"height\":3,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Input buffer contains unsupported image format",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "missing_file_and_data",
+      "kind": "odd input",
+      "inputs": "{\"width\":4,\"height\":3,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connect an image to the File input, or give Data as a Buffer, Uint8Array, or base64 string",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "avif_output",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"filename\":\"in.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":8,\"height\":6,\"format\":\"avif\",\"quality\":60}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAAXBtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAADRpbG9jAAAAAERAAAIAAQAAAAABlAABAAAAAAAAACYAAgAAAAABugABAAAAAAAAABUAAAA4aWluZgAAAAAAAgAAABVpbmZlAgAAAAABAABhdjAxAAAAABVpbmZlAgAAAAACAABhdjAxAAAAAA5waXRtAAAAAAABAAAAr2lwcnAAAACKaXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAgAAAAGAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQAcAAAAAA5waXhpAAAAAAEIAAAAOGF1eEMAAAAAdXJuOm1wZWc6bXBlZ0I6Y2ljcDpzeXN0ZW1zOmF1eGlsaWFyeTphbHBoYQAAAAAdaXBtYQAAAAAAAAACAAEDgQIDAAIEhAIFhgAAABppcmVmAAAAAAAAAA5hdXhsAAIAAQABAAAAQ21kYXQSAAoIOAi9aQENBpAyGBeCYwTAADKAAAAASFQ2YaxphoQflXXTTBIACgUYCL1hUDIKFkAAAQABdVCh2A==\",\"filename\":\"in.avif\",\"mimeType\":\"image/avif\",\"sizeBytes\":463},\"width\":8,\"height\":6,\"format\":\"heif\",\"byteLength\":463}"
+      }
+    },
+    {
+      "name": "fit_cover",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQY02M4EaDxnxTMMBI1AADRnqG5cqJLAQAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"width\":6,\"height\":6,\"format\":\"png\",\"fit\":\"cover\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWM4EaDxHxtmGEgJAKmZUN2AQTFgAAAAAElFTkSuQmCC\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":6,\"height\":6,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "fit_contain",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQY02M4EaDxnxTMMBI1AADRnqG5cqJLAQAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"width\":6,\"height\":6,\"format\":\"png\",\"fit\":\"contain\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAG0lEQVQImWNgYGD4jxWfCND4jw2TIYHTDlwSABSOOl1vHSEdAAAAAElFTkSuQmCC\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":105},\"width\":6,\"height\":6,\"format\":\"png\",\"byteLength\":105}"
+      }
+    },
+    {
+      "name": "fit_fill",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQY02M4EaDxnxTMMBI1AADRnqG5cqJLAQAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"width\":6,\"height\":6,\"format\":\"png\",\"fit\":\"fill\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWM4EaDxHxtmGEgJAKmZUN2AQTFgAAAAAElFTkSuQmCC\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":6,\"height\":6,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "fit_inside",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQY02M4EaDxnxTMMBI1AADRnqG5cqJLAQAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"width\":6,\"height\":6,\"format\":\"png\",\"fit\":\"inside\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAYAAAADCAYAAACwAX77AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWM4EaDxHxtmIFkCAOhOKG8U4COiAAAAAElFTkSuQmCC\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":6,\"height\":3,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "fit_outside",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQY02M4EaDxnxTMMBI1AADRnqG5cqJLAQAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"width\":6,\"height\":6,\"format\":\"png\",\"fit\":\"outside\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQYlWM4EaDxnxTMMBI1AADRnqG5xlOH5AAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"width\":12,\"height\":6,\"format\":\"png\",\"byteLength\":97}"
+      }
+    },
+    {
+      "name": "exif_rotated_photo",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"/9j/4QC8RXhpZgAASUkqAAgAAAAGABIBAwABAAAABgAAABoBBQABAAAAVgAAABsBBQABAAAAXgAAACgBAwABAAAAAgAAABMCAwABAAAAAQAAAGmHBAABAAAAZgAAAAAAAAA4YwAA6AMAADhjAADoAwAABgAAkAcABAAAADAyMTABkQcABAAAAAECAwAAoAcABAAAADAxMDABoAMAAQAAAP//AAACoAQAAQAAAAwAAAADoAQAAQAAAAYAAAAAAAAA/+IB8ElDQ19QUk9GSUxFAAEBAAAB4GxjbXMEIAAAbW50clJHQiBYWVogB+IAAwAUAAkADgAdYWNzcE1TRlQAAAAAc2F3c2N0cmwAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y1oYW5keem/Vlo+AbaDI4VVRvdPqgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKZGVzYwAAAPwAAAAkY3BydAAAASAAAAAid3RwdAAAAUQAAAAUY2hhZAAAAVgAAAAsclhZWgAAAYQAAAAUZ1hZWgAAAZgAAAAUYlhZWgAAAawAAAAUclRSQwAAAcAAAAAgZ1RSQwAAAcAAAAAgYlRSQwAAAcAAAAAgbWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCbWx1YwAAAAAAAAABAAAADGVuVVMAAAAGAAAAHABDAEMAMAAAWFlaIAAAAAAAAPbWAAEAAAAA0y1zZjMyAAAAAAABDD8AAAXd///zJgAAB5AAAP2S///7of///aIAAAPcAADAcVhZWiAAAAAAAABvoAAAOPIAAAOPWFlaIAAAAAAAAGKWAAC3iQAAGNpYWVogAAAAAAAAJKAAAA+FAAC2xHBhcmEAAAAAAAMAAAACZmkAAPKnAAANWQAAE9AAAApb/9sAQwADAgIDAgIDAwMDBAMDBAUIBQUEBAUKBwcGCAwKDAwLCgsLDQ4SEA0OEQ4LCxAWEBETFBUVFQwPFxgWFBgSFBUU/9sAQwEDBAQFBAUJBQUJFA0LDRQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU/8AAEQgABgAMAwEiAAIRAQMRAf/EABUAAQEAAAAAAAAAAAAAAAAAAAAG/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABUBAQEAAAAAAAAAAAAAAAAAAAcI/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AigButV//2Q==\",\"filename\":\"phone.jpg\",\"mimeType\":\"image/jpeg\",\"sizeBytes\":958},\"width\":4,\"format\":\"jpeg\",\"quality\":85}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"/9j/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAIAAQDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAABgj/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCfAFFAP//Z\",\"filename\":\"phone.jpg\",\"mimeType\":\"image/jpeg\",\"sizeBytes\":270},\"width\":4,\"height\":8,\"format\":\"jpeg\",\"byteLength\":270}"
+      }
+    },
+    {
+      "name": "transparent_png_to_jpeg",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAFUlEQVQI12MQmfaBAQ03IGOGoaAAAOyFWOGu4ZTlAAAAAElFTkSuQmCC\",\"filename\":\"alpha.png\",\"mimeType\":\"image/png\",\"sizeBytes\":99},\"width\":8,\"height\":6,\"format\":\"jpeg\",\"quality\":80}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAGAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAj/xAAYEAEAAwEAAAAAAAAAAAAAAAAABkSCwv/EABQBAQAAAAAAAAAAAAAAAAAAAAX/xAAbEQABBAMAAAAAAAAAAAAAAAAAAgQzQYGx8P/aAAwDAQACEQMRAD8An2EXcdAHGcKesAezqxo//9k=\",\"filename\":\"alpha.jpg\",\"mimeType\":\"image/jpeg\",\"sizeBytes\":290},\"width\":8,\"height\":6,\"format\":\"jpeg\",\"byteLength\":290}"
+      }
+    },
+    {
+      "name": "animated_gif",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"R0lGODlhCAAMAIAAAExpcQrIeCH/C05FVFNDQVBFMi4wAwEAAAAh+QQFCgAAACwAAAAACAAMAAACCIyPqcvtD2MqADs=\",\"filename\":\"anim.gif\",\"mimeType\":\"image/gif\",\"sizeBytes\":68},\"width\":4,\"height\":3,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWPgOlHxHxkzEBQAAKw5G23QZ7/nAAAAAElFTkSuQmCC\",\"filename\":\"anim.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "one_side_width_only",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQY02M4EaDxnxTMMBI1AADRnqG5cqJLAQAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"width\":4,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/qH1jAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWM4EaDxHxkzoAsAAC+1EfnHitqsAAAAAElFTkSuQmCC\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":2,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "one_side_height_only",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAYAAAD37n+BAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQY02M4EaDxnxTMMBI1AADRnqG5cqJLAQAAAABJRU5ErkJggg==\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":97},\"height\":3,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAYAAAADCAYAAACwAX77AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWM4EaDxHxtmIFkCAOhOKG8U4COiAAAAAElFTkSuQmCC\",\"filename\":\"rect.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":6,\"height\":3,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "enlarge_upscale",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12PQ2BL1HxkzEBQAAJapGn2LCmA4AAAAAElFTkSuQmCC\",\"filename\":\"small.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":12,\"height\":9,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAYAAAAGuM1UAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAFklEQVQYlWPQ2BL1nxTMMKphy2AIJQDm2e5dOG63HAAAAABJRU5ErkJggg==\",\"filename\":\"small.png\",\"mimeType\":\"image/png\",\"sizeBytes\":100},\"width\":12,\"height\":9,\"format\":\"png\",\"byteLength\":100}"
+      }
+    },
+    {
+      "name": "over_pixel_limit",
+      "kind": "odd input",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAoAAAPoCAIAAABoNPj+AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAaklEQVR42u3JoQ0AAAgDsGk0mv/PRGG5oEldUz2PaK211lprrbXWWmuttdZaa6211lprrbXWWmuttdZaa6211lprrbXWWmuttdZaa6211lprrbXWWmuttdZaa6211lprrbXWWmuttdZanwWlaChIUfyUggAAAABJRU5ErkJggg==\",\"filename\":\"tall.png\",\"mimeType\":\"image/png\",\"sizeBytes\":184},\"width\":10000,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "The result would have more than 64000000 pixels: the image is 10 x 1000. Choose a smaller width or height, or give both.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "filename_upper_ext_to_webp",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"filename\":\"photo.JPG\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"webp\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"UklGRjwAAABXRUJQVlA4IDAAAAAQAgCdASoEAAMAAUAmJaACdLoB+AH4AAPIAP7rjl/9g6H9V33vP/rKr5Kj9swAAAA=\",\"filename\":\"photo.webp\",\"mimeType\":\"image/webp\",\"sizeBytes\":68},\"width\":4,\"height\":3,\"format\":\"webp\",\"byteLength\":68}"
+      }
+    },
+    {
+      "name": "filename_double_ext_to_png",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"filename\":\"archive.tar.gz\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"png\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWOQaLjzHxkzEBQAANthHWUZr8ncAAAAAElFTkSuQmCC\",\"filename\":\"archive.tar.png\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"png\",\"byteLength\":96}"
+      }
+    },
+    {
+      "name": "filename_no_ext_to_jpeg",
+      "kind": "ordinary",
+      "inputs": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQI12OQaLjzHx9mGAoKADCBdZHK4T6zAAAAAElFTkSuQmCC\",\"filename\":\"noext\",\"mimeType\":\"image/png\",\"sizeBytes\":96},\"width\":4,\"height\":3,\"format\":\"jpeg\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAADAAQDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAB//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AIYBJHj/2Q==\",\"filename\":\"noext.jpg\",\"mimeType\":\"image/jpeg\",\"sizeBytes\":268},\"width\":4,\"height\":3,\"format\":\"jpeg\",\"byteLength\":268}"
+      }
+    }
+  ]
+}

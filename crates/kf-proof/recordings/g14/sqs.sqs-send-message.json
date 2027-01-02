@@ -1,0 +1,1496 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "sqs.sqs-send-message",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_send",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJNZXNzYWdlSWQiOiJtMSIsIk1ENU9mTWVzc2FnZUJvZHkiOiIzYjdiZWY1N2QwNmMwMDIxZDBhYWZlOGY2ZDU4NzI0MSJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "693b3d9c-6f86-41e3-99fb-ebb6ceb919b6"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=c87b5fcc8f0d48419855bcf03b58e41da15d8d1af0ac769124ef8ed985c71a1f"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"messageId\":\"m1\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\",\"messageGroupId\":\"opt-value\",\"messageDeduplicationId\":\"opt-value\",\"delaySeconds\":2}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJNZXNzYWdlSWQiOiJtMSIsIk1ENU9mTWVzc2FnZUJvZHkiOiIzYjdiZWY1N2QwNmMwMDIxZDBhYWZlOGY2ZDU4NzI0MSJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d3525b32-1f60-4258-90bd-ce51bb1dc346"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=f108b0d5dcf6e9ecf814f01cd456dda8ea0ea92cbbb64da4194916f5c00ffbed"
+            ],
+            [
+              "content-length",
+              "181"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3693a5e61c475abda95878eb890b11fc031a0d653bd49edf11d02e7f167c8607"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIiwiRGVsYXlTZWNvbmRzIjoyLCJNZXNzYWdlRGVkdXBsaWNhdGlvbklkIjoib3B0LXZhbHVlIiwiTWVzc2FnZUdyb3VwSWQiOiJvcHQtdmFsdWUifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"messageId\":\"m1\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJNZXNzYWdlSWQiOiJtMSIsIk1ENU9mTWVzc2FnZUJvZHkiOiIzMjkwM2Y3MDNkNjJmNTE0Mzc1MGFjNTgzMGYwOGM5NyJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "3b4ba29e-4d9e-4265-85aa-18929981d6c1"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=1e982d78d976fed3c136ed0b2dc2c8ac8ea5fa2253f616a469c84e27d766d875"
+            ],
+            [
+              "content-length",
+              "119"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "aeb141092397b19e1481c5fe065271e9981f3c6de63f2f80fb1639354a71ff3f"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiQ2Fmw6kg8J+agCBcImEmYi9jJTIwXCJcbmxpbmUyIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"messageId\":\"m1\"}"
+      }
+    },
+    {
+      "name": "odd_missing_messageBody",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): messageBody: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "messageBody"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "5732869d-d0df-468a-ae27-0b56717c71a1"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=ae16f61d06629d6b02b8135be1d122dcdf91b337daee9188d937404a29dbcc39"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "547ac929-66aa-40b4-a805-db56021d3d7d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=c1b3a831a27849f7cb70259fa4de667c3d6726f63d372794fbc35c8b241b93db"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "547ac929-66aa-40b4-a805-db56021d3d7d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=85df94866ea2ac14ec5747f7341ed26e81c4d85c7bca921d2fdce447f61493e8"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "547ac929-66aa-40b4-a805-db56021d3d7d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=520ad01d6f071750efa0955a5819f9777097c5cc49aa951b80eda62d60ecc7b9"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a69d6f7b-3db0-4285-8d7a-0f6850d1b58d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=156fc43f239b0442587e6a85a1e6dc05e8d7aad05a0a9b1bc4490f9594a81e19"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a69d6f7b-3db0-4285-8d7a-0f6850d1b58d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=a942b57ee439d01599d8049dd9c512e7cbbe5ebd1b7c15392fed9e3ebf6750f2"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a69d6f7b-3db0-4285-8d7a-0f6850d1b58d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=6faea29f2fa497b4b1c1dff87f961d031fae76c3db72d1d099cd8493bca7402d"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "9d42c8a5-946c-425f-abff-bd4cc2efff77"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=ee51fbaca4c7f682e23eaf47663d00a74fdb1097f30200e5218dd0b76a65752f"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "cf4fd8f6-3f75-43c4-9d2d-9cbc747cbad0"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=e37841b26da1f20a1a2b0bbcc00036ffc67bfe97796e46d5e4b5826175c4ce13"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS SQS could not be read, so the request may have been carried out. Look in AWS SQS before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "f87fb1a5-6aa4-4c20-b534-bddf4318a19c"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=681475981af4f5d6547b072f5724e3aebc7824ecf524b063f54eea037a5ae4fb"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS SQS could not be read, so the request may have been carried out. Look in AWS SQS before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "e9aedd79-0e0c-49ac-8ede-8f845b17939a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=9d8ce92e8a6dcc492f8dfa80dcc0979cb7c72f0c32925212ae5911128b241cbd"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "InvalidChecksumError",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "611efc39-79da-4134-84e8-100ff7ac20d8"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=be9073a00d1fc7cf1cb8e563d7a33565742f89fff3276ba328964230d1154a94"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "InvalidChecksumError",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d1bd4580-c1bc-439a-910d-4eeaf27fb320"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=41dec87c6e25d523e47ec8a49ae3af08194910b3968be5321e55e332b5857a00"
+            ],
+            [
+              "content-length",
+              "98"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "0f9114b0ad9e443f0f031509182702fdd10acd5333e15a2ae33c0da9393a40a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8gc3FzIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS SQS could not be read, so the request may have been carried out. Look in AWS SQS before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello sqs\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "SqsSendMessageComponent: expected AWS_ACCESS_KEY, got WRONG_AUTH_TYPE",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

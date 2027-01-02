@@ -1,0 +1,203 @@
+{
+  "formatVersion": 1,
+  "componentId": "canvas.canvas_get_course",
+  "vendor": "canvas",
+  "vendorDisplayName": "Canvas LMS",
+  "vendorIcon": "GraduationCap",
+  "componentName": "canvas_get_course",
+  "displayName": "Get Course",
+  "description": "Retrieve details for a specific Canvas LMS course by ID",
+  "icon": "GraduationCap",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "domain",
+    "pathSuffix": "/api/v1",
+    "prependHttps": true
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/courses/{courseId}",
+    "pathParams": {
+      "courseId": {
+        "from": "input",
+        "name": "courseId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Canvas Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "courseId",
+      "type": "STRING",
+      "displayName": "Course ID",
+      "required": true,
+      "default": null,
+      "info": "The Canvas ID of the course to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "ID",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "name",
+      "displayName": "Name",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.name"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "courseCode",
+      "displayName": "Course Code",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.course_code"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "startAt",
+      "displayName": "Start Date",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.start_at"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "endAt",
+      "displayName": "End Date",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.end_at"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "enrollmentTermId",
+      "displayName": "Enrollment Term ID",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.enrollment_term_id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

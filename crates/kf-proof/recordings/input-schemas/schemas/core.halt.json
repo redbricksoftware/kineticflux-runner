@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.halt",
+  "vendor": "core",
+  "componentName": "halt",
+  "version": 2,
+  "kind": "TERMINATOR",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "reason"
+    ],
+    "fields": {
+      "reason": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

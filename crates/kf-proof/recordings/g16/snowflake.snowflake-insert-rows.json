@@ -1,0 +1,5037 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g16",
+  "component": "snowflake.snowflake-insert-rows",
+  "version": 4,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_insert",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InJvd3R5cGUiOlt7Im5hbWUiOiJJRCIsInR5cGUiOiJmaXhlZCIsIm51bGxhYmxlIjp0cnVlLCJzY2FsZSI6MCwicHJlY2lzaW9uIjozOH1dLCJyb3dzZXQiOltbIjEiXV0sInRvdGFsIjoxLCJyZXR1cm5lZCI6MSwicXVlcnlJZCI6InEtMSIsInF1ZXJ5UmVzdWx0Rm9ybWF0IjoianNvbiIsInBhcmFtZXRlcnMiOltdfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=5df6e93f-a9ad-42b3-aeb8-3d9458245bc9&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=fa9c32cd-2285-4a5d-aea1-40f85d9da75d",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=c9dddb45-6437-44e6-81dd-c4a142892597",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=34f86f9a-4ae0-40aa-a35d-29a7e84cd5b9&request_guid=f52e9bb2-1037-4bc5-a730-9b9fde84b0a2",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=af0460b0-f56d-46ee-9951-49d56d6f5ab5&request_guid=44970f63-b344-46fc-b2aa-2dc59c56a522",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"insertedCount\":1}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1},{\"ID\":2}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InJvd3R5cGUiOlt7Im5hbWUiOiJJRCIsInR5cGUiOiJmaXhlZCIsIm51bGxhYmxlIjp0cnVlLCJzY2FsZSI6MCwicHJlY2lzaW9uIjozOH1dLCJyb3dzZXQiOltbIjEiXV0sInRvdGFsIjoxLCJyZXR1cm5lZCI6MSwicXVlcnlJZCI6InEtMSIsInF1ZXJ5UmVzdWx0Rm9ybWF0IjoianNvbiIsInBhcmFtZXRlcnMiOltdfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=0165860c-9ac8-4c4d-a10b-4f3dcca79bbf&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=cad56026-e4f2-48a7-8052-d1bd2c326b9c",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=349661f7-8527-478b-80e1-f4403ac5fe3b",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=6d23e14b-9907-4edd-bdcc-66294f9e5972&request_guid=2f847026-bb4a-40a0-a576-5f26c520a5dd",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "209"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pLCAoPykiLCJiaW5kaW5ncyI6eyIxIjp7InR5cGUiOiJGSVhFRCIsInZhbHVlIjoiMSJ9LCIyIjp7InR5cGUiOiJGSVhFRCIsInZhbHVlIjoiMiJ9fSwicXVlcnlDb250ZXh0RFRPIjp7ImVudHJpZXMiOltdfX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=d7c11c4c-4c0c-49f6-961f-092ef9837a2b&request_guid=9463387d-9e00-4975-9bed-8ed93e338a7c",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"insertedCount\":2}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InJvd3R5cGUiOlt7Im5hbWUiOiJJRCIsInR5cGUiOiJmaXhlZCIsIm51bGxhYmxlIjp0cnVlLCJzY2FsZSI6MCwicHJlY2lzaW9uIjozOH1dLCJyb3dzZXQiOltbIjEiXV0sInRvdGFsIjoxLCJyZXR1cm5lZCI6MSwicXVlcnlJZCI6InEtMSIsInF1ZXJ5UmVzdWx0Rm9ybWF0IjoianNvbiIsInBhcmFtZXRlcnMiOltdfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=3dbf09eb-f76b-4230-a9ad-15091df9e172&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=9672489a-3d89-4e96-907a-83659a5726df",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=22af47ae-ec68-4ec1-8a30-6203327f270a",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=40bca702-0410-4972-813e-d3a17f660a6a&request_guid=88569f4a-16ef-4065-af85-d5937ff1cbb1",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "204"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkNhZsOpIPCfmoAgXCJcImEmYi9jJTIwXCJcIlxubGluZTJcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=61c28327-4ea0-492a-bd86-ddd87ed59dcb&request_guid=4af3a2f0-ccbd-4ffa-ae8d-970b8d51f1c9",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"insertedCount\":1}"
+      }
+    },
+    {
+      "name": "odd_missing_database",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): database: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "database"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        },
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=f5854c83-d2f1-4ac9-958f-cdb00b9382a7&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=f982c915-9091-498b-b274-c2886cb560f6",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=f9a3ab2e-e6e2-4384-b2eb-5fda82aa2a25",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=22e068f4-0b2d-4cc6-8f0b-aef2b1413a4a&request_guid=24518b89-2a35-440f-905c-21b399dd22c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=22e068f4-0b2d-4cc6-8f0b-aef2b1413a4a&request_guid=235fb81e-f9b5-4e98-9cb0-701787229941",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=a62c31f3-8f4a-4213-a173-43797c813f6a&request_guid=49af8f60-2ed2-4ae8-b1fe-5f14387a401c",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Request to Snowflake failed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=561dc324-c9a1-4dce-9537-000a20870357&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=5cf51660-649a-4a00-9f52-8e2c077f88f7",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=306de68b-a25a-49e8-90a9-472e8138826e",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=1&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=2&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=3&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=4&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=5&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=6&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=7&request_guid=821e7528-31d3-4f75-8fe3-34e5e54b9454",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=1&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=2&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=3&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=4&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=5&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=6&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=585d2c15-2671-4717-9f3a-be43b3b78944&clientStartTime=1767225600000&retryCount=7&request_guid=652938ba-3b41-426b-a1ed-6e0670196c40",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=a1ba579c-90c4-4673-8546-b9fb5099b800&request_guid=8729ccb6-cc5c-423a-9bc2-a2389689827a",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Request to Snowflake failed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=87fd5c84-ebcd-41a9-a815-3ebf7f3e851f&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=1ec1a310-7699-41f9-b52d-b60d874008a1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=e8c5c6bf-f284-483c-ba9d-380c9ea77f94",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=1&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=2&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=3&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=4&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=5&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=6&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=7&request_guid=ff559e27-4296-45b1-bd8c-0cb59ccd13c3",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=1&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=2&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=3&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=4&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=5&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=6&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=e894d19e-7826-4d54-b317-c074079f009d&clientStartTime=1767225600000&retryCount=7&request_guid=2015209b-2596-4d87-b883-074efcbb5051",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=911b3a1f-2302-4712-8bcd-ea369aaef8da&request_guid=616f6f97-8538-4530-b9e6-82523877064a",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Request to Snowflake failed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=23d0bb74-f308-480e-b383-c46fa2c502fe&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=eda35ae8-96ed-4f60-b6dc-14e974f8f93e",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=555d6c44-22ea-4ef4-9062-20abfcf3e658",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=1&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=2&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=3&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=4&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=5&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=6&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=7&request_guid=3b33c563-79b4-40c1-b0c6-d002fb8a6002",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=1&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=2&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=3&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=4&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=5&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=6&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=1ca5bd01-f42c-422b-b2be-bad974089140&clientStartTime=1767225600000&retryCount=7&request_guid=548de290-ec06-4967-9848-6d9fd3a870f4",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=674366f3-d524-452f-abba-e7b270efde3d&request_guid=512e9538-24d8-40e7-9c32-329dd92612e0",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Request to Snowflake failed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=3312f47e-4367-47a3-83cc-eabdcd3dc2e0&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=7d7b2688-fa6a-4a1e-8f9e-3663747e98f0",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=5d245164-ce67-4bcb-8f5d-639a590b93ff",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=8c8a17e1-0a08-4cda-b69f-d51a6e4dad69&request_guid=6b56082d-6e7a-4757-bd17-ce1209f9d77e",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=8c8a17e1-0a08-4cda-b69f-d51a6e4dad69&request_guid=df72c3fa-6651-4026-a5ed-b251991d4289",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=8d11e7af-8efb-409a-ba21-0cd5c85055f5&request_guid=9b93680c-cb0d-407e-b221-1cb5c52ad145",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Snowflake could not be read, so the request may have been carried out. Look in Snowflake before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=94c81fa4-27a1-4c32-8052-314c27c34bbb&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=86c46b4d-c26d-40a4-b62d-df80b766b92c",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=07c7d12c-5cbd-4a34-87cd-0f1549076568",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=b34fa95f-5e62-47dd-951c-4c1a742d9c8f&request_guid=6daefa5b-5adc-44ba-86f2-c71a3b2324c0",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=b34fa95f-5e62-47dd-951c-4c1a742d9c8f&request_guid=1029d699-9a59-4e26-bc91-a3e1576788bb",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=2984da1e-38fb-4626-9c6e-afe83ed032d7&request_guid=d9c5e7f1-4882-4168-b034-a4e597e5a04b",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Snowflake could not be read, so the request may have been carried out. Look in Snowflake before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=13b90d12-4b89-41bd-a2f0-86e9c421227b&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=87db5ef1-ea31-4386-b00b-3e3df04cbf00",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=17c7b91d-2053-4928-b0aa-1af80121776a",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=85913d04-7dad-49d8-9c31-c6424e32572a&request_guid=732a3aa6-912e-40c0-8eed-9e715db03914",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=85913d04-7dad-49d8-9c31-c6424e32572a&request_guid=88fb55d9-ac25-4d81-8373-0a316fafbb2b",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=57954089-f9f3-48b0-a28d-d6184a1bfcac&request_guid=5ef24f64-973f-487d-99d2-85ae1e49e637",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Snowflake could not be read, so the request may have been carried out. Look in Snowflake before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=9551c962-d954-430b-afab-d4efcb1f90c2&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=aa71e92d-bbb9-4280-8ebf-bdfcd39d0625",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=832f0876-8a20-4b68-b226-d579f9f31f09",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=693a4cd3-1085-441a-b677-c72146bb81c2&request_guid=5e106af2-9175-42c8-b47b-a6dca62821bf",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=693a4cd3-1085-441a-b677-c72146bb81c2&request_guid=6f011cef-0f4a-4591-aa57-a861731bf20f",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=95935f5b-8d27-4cb1-a729-600a7f10dafc&request_guid=e1cd305e-b2c6-4fa3-b27a-b666c49d254d",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Snowflake could not be read, so the request may have been carried out. Look in Snowflake before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "SNOWFLAKE_KEYPAIR",
+        "creds": {
+          "account": "kfaccount",
+          "username": "kf_user",
+          "privateKey": "$TEST_RSA_PRIVATE_KEY_PEM",
+          "database": "D",
+          "warehouse": "W",
+          "schema": "S",
+          "role": "SYSADMIN"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7InRva2VuIjoic2ZfdG9rX2ludmVudGVkIiwibWFzdGVyVG9rZW4iOiJzZl9tYXN0ZXJfaW52ZW50ZWQiLCJwYXJhbWV0ZXJzIjpbXSwic2Vzc2lvbkluZm8iOnt9fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdWNjZXNzIjp0cnVlLCJjb2RlIjpudWxsLCJtZXNzYWdlIjpudWxsLCJkYXRhIjp7fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session/v1/login-request?requestId=4df7c0d3-3849-48ed-bf4e-267366d80503&warehouse=W&databaseName=D&schemaName=S&roleName=SYSADMIN&request_guid=2601d8cb-03c5-4ca8-bd16-e4916c076a82",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "client_app_id",
+              "JavaScript"
+            ],
+            [
+              "client_app_version",
+              "3.5.0"
+            ],
+            [
+              "content-length",
+              "1289"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7IkFDQ09VTlRfTkFNRSI6ImtmYWNjb3VudCIsIkNMSUVOVF9BUFBfSUQiOiJKYXZhU2NyaXB0IiwiQ0xJRU5UX0FQUF9WRVJTSU9OIjoiMy41LjAiLCJDTElFTlRfRU5WSVJPTk1FTlQiOnsiQVBQTElDQVRJT05fUEFUSCI6Ii9rZi1yZWNvcmRlci9yZWNvcmQubWpzIiwiQ0VSVF9SRVZPQ0FUSU9OX0NIRUNLX01PREUiOiJESVNBQkxFRCIsIklTQSI6Ing2NCIsIkNPUkVfVkVSU0lPTiI6IjAuMC4xIiwiQ09SRV9GSUxFX05BTUUiOiJzZl9taW5pX2NvcmVfMC4wLjEubGludXgteDY0Lm5vZGUiLCJDT1JFX0xPQURfRVJST1IiOm51bGwsIk9TX0RFVEFJTFMiOm51bGwsIlBMQVRGT1JNIjpbImRpc2FibGVkIl0sIkxJQkNfRkFNSUxZIjpudWxsLCJMSUJDX1ZFUlNJT04iOm51bGwsIm5vZGUiOiIyMi4wLjAiLCJ2OCI6IjEyLjQuMjU0LjIwIiwidXYiOiIxLjQ4LjAiLCJ6bGliIjoiMS4zLjAiLCJvcGVuc3NsIjoiMy4wLjEzIiwibW9kdWxlcyI6IjEyNyIsIk9TIjoibGludXgiLCJPU19WRVJTSU9OIjoiNi4xLjAiLCJPQ1NQX01PREUiOiJJTlNFQ1VSRSJ9LCJBVVRIRU5USUNBVE9SIjoiU05PV0ZMQUtFX0pXVCIsIkxPR0lOX05BTUUiOiJrZl91c2VyIiwiVE9LRU4iOiJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpMUmtGRFEwOVZUbFF1UzBaZlZWTkZVaTVUU0VFeU5UWTZXRVZaYUdka1ZWaEtlbFpVWTIxcVMwWTBUazFxTlhSa1dHb3lNVWxzVjNKQllVMU1ZVVUzVkhoc1dUMGlMQ0p6ZFdJaU9pSkxSa0ZEUTA5VlRsUXVTMFpmVlZORlVpSXNJbWxoZENJNk1UYzJOekl5TlRZd01EQXdNQ3dpWlhod0lqb3hOelkzTWpJMU56SXdNREF3ZlEuRGpBQnlqUlBvdGZ6dVp2cHdndHJzWURRSmpiN2M5R3BkSDBkTnlOMk5oYU12dTYxTWZ1YXRzZ2xjTFRWWnc1bG50cjdsLXBpZmg3djA4T0JBR3ZxNUhVZENzV1RuTGVjRGhlU3o0RHgtcXlvaEQ1Q1BhSVlmc0ZKVDlPanlJSlVZNU9SYTJhT2hKakNjX3ZKWlVWVDQ4eGhxVE1qd053SmFERWY5clZzT2tTVVNkME1fOHJMUzY5dHVLY3piQjVEVXdSeDY4WnlSOThEM0UxZWFwSlRKc09mWm5XUjFBbmxoUi1SOWFtTW1udnhhNW02YjFqS09UUTd3M05YM2hjdkp6bkJtVXhJdFlfazBaQnNsOTczbjhSem1jOVpuU0lZSXBqemZPWmlpc1N0MldTU2cxNGMtTmNYVnp3WWdWRVdVdk0wVFhwUko1d0NFUzdKTWdOSE1nIiwiU0VTU0lPTl9QQVJBTUVURVJTIjp7IkNMSUVOVF9SRVFVRVNUX01GQV9UT0tFTiI6ZmFsc2UsIkNMSUVOVF9TVE9SRV9URU1QT1JBUllfQ1JFREVOVElBTCI6ZmFsc2V9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/telemetry/send?request_guid=5333482b-a838-4507-9438-b57057553353",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "315"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dzIjpbeyJ0aW1lc3RhbXAiOjE3NjcyMjU2MDAwMDAsIm1lc3NhZ2UiOnsiZHJpdmVyX3R5cGUiOiJKYXZhU2NyaXB0IiwiZHJpdmVyX3ZlcnNpb24iOiIzLjUuMCIsInNvdXJjZSI6IkphdmFTY3JpcHQiLCJ0eXBlIjoiY2xpZW50X2Nvbm5lY3Rpb25faWRlbnRpZmllcl9zaGFwZSIsInZhbHVlIjp7ImFjY291bnRfcHJvdmlkZWQiOiJ0cnVlIiwiYWNjb3VudF93aXRoX3JlZ2lvbiI6ImZhbHNlIiwiYWNjb3VudF9vcmdfcHJvdmlkZWQiOiJmYWxzZSIsInJlZ2lvbl9wcm92aWRlZCI6ImZhbHNlIiwiaG9zdF9wcm92aWRlZCI6ImZhbHNlIn19fV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=ee05a912-e959-457e-8d8f-8240ebd26950&request_guid=3c68b5f8-e132-4bc5-a12e-5dd2de9d992c",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/queries/v1/query-request?requestId=ee05a912-e959-457e-8d8f-8240ebd26950&request_guid=e8aaa00a-5b26-493e-9a5e-334b0501b931",
+          "headers": [
+            [
+              "accept",
+              "application/snowflake"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-length",
+              "171"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJkaXNhYmxlT2ZmbGluZUNodW5rcyI6ZmFsc2UsInNxbFRleHQiOiJJTlNFUlQgSU5UTyBcIkRcIi5cIlNcIi5cIlRcIiAoXCJJRFwiKSBWQUxVRVMgKD8pIiwiYmluZGluZ3MiOnsiMSI6eyJ0eXBlIjoiRklYRUQiLCJ2YWx1ZSI6IjEifX0sInF1ZXJ5Q29udGV4dERUTyI6eyJlbnRyaWVzIjpbXX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://kfaccount.snowflakecomputing.com/session?delete=true&requestId=3fd448ac-97cb-4223-96c0-db95d4267a46&request_guid=5c347b05-7519-4e09-9f0e-2494ba70d9a9",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, compress, deflate, br"
+            ],
+            [
+              "authorization",
+              "Snowflake Token=\"sf_tok_invented\""
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "kfaccount.snowflakecomputing.com"
+            ],
+            [
+              "user-agent",
+              "JavaScript/3.5.0 (linux-x64) NodeJS/22.0.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Request to Snowflake failed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"D\",\"schema\":\"S\",\"table\":\"T\",\"rows\":[{\"ID\":1}]}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "SnowflakeInsertRowsComponent: expected SNOWFLAKE_KEYPAIR or SNOWFLAKE_PASSWORD, got WRONG_AUTH_TYPE",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

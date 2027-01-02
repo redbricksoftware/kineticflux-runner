@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "componentId": "cloudflare.cloudflare_create_dns_record",
+  "vendor": "cloudflare",
+  "componentName": "cloudflare_create_dns_record",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "zoneId",
+      "type",
+      "name",
+      "content",
+      "priority",
+      "data",
+      "ttl",
+      "proxied"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "zoneId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "type": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "name": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "content": {
+        "kind": "string",
+        "optional": true,
+        "nullable": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "priority": {
+        "kind": "number",
+        "optional": true,
+        "nullable": true,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": true
+        },
+        "max": {
+          "value": 65535,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=0",
+          "max": "Too big: expected number to be <=65535"
+        }
+      },
+      "data": {
+        "kind": "record",
+        "optional": true,
+        "nullable": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Data must be an object, for example {\"priority\": 10, \"weight\": 5, \"port\": 5060, \"target\": \"sip.example.com\"}."
+        }
+      },
+      "ttl": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 1,
+        "int": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number"
+        }
+      },
+      "proxied": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "data",
+      "canonical": "parseJsonText (JSON string -> object/undefined)",
+      "source": "src/connectors/cloudflare/cloudflare-create-dns-record.component.ts:14"
+    }
+  ]
+}

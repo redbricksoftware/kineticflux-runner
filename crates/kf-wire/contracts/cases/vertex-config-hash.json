@@ -1,0 +1,78 @@
+{
+  "contractVersion": 1,
+  "cases": [
+    {
+      "name": "neg-zero-and-1-point-0",
+      "componentId": "core.http-request",
+      "manifestVersion": 1,
+      "data": {
+        "method": "GET",
+        "url": "https://api.example.com/ok",
+        "z": 0,
+        "n": 1,
+        "o": 0
+      },
+      "incoming": [],
+      "expectedSha256": "7cba08267bf84490de3ed866dab7cadd006afb21cf3070e980768d8923d4cd93"
+    },
+    {
+      "name": "large-int-and-exponents",
+      "componentId": "core.http-request",
+      "manifestVersion": 1,
+      "data": {
+        "method": "GET",
+        "url": "https://api.example.com/ok",
+        "a": 0.000001,
+        "b": 1e-7,
+        "c": 100000000000000000000,
+        "d": 1e+21,
+        "big": 12345678901234567000,
+        "safe": 9007199254740992
+      },
+      "incoming": [],
+      "expectedSha256": "6df5018c2bd0cadbc569c2fe2e5d82b4487e4614b5e59800c8d4a346ae5753db"
+    },
+    {
+      "name": "utf16-astral-order",
+      "componentId": "core.http-request",
+      "manifestVersion": 1,
+      "data": {
+        "method": "GET",
+        "url": "https://api.example.com/ok",
+        "": "bmp",
+        "😀": "astral",
+        "a": 1
+      },
+      "incoming": [],
+      "expectedSha256": "950d212fc085c36b6444801f4d9578b5e43812ff8f8d06c0a079ba0926975726"
+    },
+    {
+      "name": "sorted-edges",
+      "componentId": "core.http-request",
+      "manifestVersion": 1,
+      "data": {
+        "method": "GET",
+        "url": "https://api.example.com/ok",
+        "k": "v"
+      },
+      "incoming": [
+        {
+          "fromVertexId": "src_b",
+          "fromOutputName": "body",
+          "toInputName": "z"
+        },
+        {
+          "fromVertexId": "src_a",
+          "fromOutputName": "body",
+          "toInputName": "a"
+        },
+        {
+          "fromVertexId": "src_a",
+          "fromOutputName": "status",
+          "toInputName": "a"
+        }
+      ],
+      "expectedSha256": "c8d00aff052534502523d34bff14c0989f2ae351cea13cda65740a723c2375fb"
+    }
+  ]
+}

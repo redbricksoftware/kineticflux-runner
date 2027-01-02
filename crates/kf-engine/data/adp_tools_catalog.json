@@ -1,0 +1,2630 @@
+{
+  "Worker": [
+    {
+      "name": "adp_get_worker",
+      "description": "Fetch a single ADP worker by AOID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "aoid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP worker AOID"
+          }
+        },
+        "required": [
+          "aoid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_list_workers",
+      "description": "List ADP workers, optionally filtered.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "filter": {
+            "description": "Optional OData $filter expression",
+            "type": "string"
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Pay Statements": [
+    {
+      "name": "adp_get_pay_statements",
+      "description": "Fetch pay statements for a worker, optionally bounded by date range.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "aoid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP worker AOID"
+          },
+          "payDateFrom": {
+            "description": "ISO 8601 date",
+            "type": "string"
+          },
+          "payDateTo": {
+            "description": "ISO 8601 date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "aoid"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Time Off": [
+    {
+      "name": "adp_get_time_off",
+      "description": "Fetch time-off records for a worker, optionally bounded by date range.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "aoid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP worker AOID"
+          },
+          "startDate": {
+            "description": "ISO 8601 date",
+            "type": "string"
+          },
+          "endDate": {
+            "description": "ISO 8601 date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "aoid"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Assignment": [
+    {
+      "name": "adp_change_employee_manager",
+      "description": "Change the employee's reports-to manager on a work assignment.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the work assignment to modify"
+          },
+          "reports_to_associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Associate OID of the new manager"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date; defaults to today",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "reports_to_associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_employee_organizational_units",
+      "description": "Change the organizational units (department, division, cost center, etc.) assigned to an employee's work assignment.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the work assignment to modify"
+          },
+          "org_units": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type_code": {
+                  "type": "string",
+                  "description": "Unit type code (e.g. Department, CostCenter, Division)"
+                },
+                "name_code": {
+                  "type": "string",
+                  "description": "Unit name/code value"
+                }
+              },
+              "required": [
+                "type_code",
+                "name_code"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Organizational units to assign"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "org_units"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_modify_employee_work_assignment",
+      "description": "Generic modification of an employee's work assignment. Caller provides an ADP-shaped `work_assignment_fields` dict with the properties to change.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the work assignment to modify"
+          },
+          "work_assignment_fields": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "ADP-shaped fields to update on the work assignment"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "work_assignment_fields"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_terminate_employee_work_assignment",
+      "description": "Terminate a specific work assignment (not the employee overall). Use the lifecycle tile for full-worker termination.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the work assignment to terminate"
+          },
+          "termination_date": {
+            "type": "string",
+            "description": "ISO 8601 termination effective date"
+          },
+          "reason_code": {
+            "description": "Termination reason code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "termination_date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Assignment v3": [
+    {
+      "name": "adp_add_employee_work_assignment",
+      "description": "Create a new work assignment for an employee via the v3 REST endpoint. Pass the hire date plus common fields (job, position, comp, location, manager). Use `additional_fields` for deeper ADP attributes.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "hire_date": {
+            "type": "string",
+            "description": "ISO 8601 hire/start date for the new assignment"
+          },
+          "job_code": {
+            "description": "ADP job code",
+            "type": "string"
+          },
+          "position_id": {
+            "description": "ADP position ID",
+            "type": "string"
+          },
+          "location_code": {
+            "description": "Work location code",
+            "type": "string"
+          },
+          "department_code": {
+            "description": "Department code",
+            "type": "string"
+          },
+          "manager_associate_oid": {
+            "description": "Associate OID of the direct manager",
+            "type": "string"
+          },
+          "base_pay_amount": {
+            "description": "Base pay amount",
+            "type": "number"
+          },
+          "pay_frequency_code": {
+            "description": "Pay frequency code (e.g. Biweekly, Monthly)",
+            "type": "string"
+          },
+          "currency_code": {
+            "description": "ISO 4217 currency code",
+            "type": "string"
+          },
+          "additional_fields": {
+            "description": "Any additional ADP-shaped fields to include in the work assignment body",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "associate_oid",
+          "hire_date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker HR Profiles": [
+    {
+      "name": "adp_read_worker_additional_remunerations",
+      "description": "Read an employee's additional remunerations on a work assignment (bonuses, allowances, commissions).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "description": "itemID of a specific work assignment; omit to read primary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_read_worker_reportable_benefits",
+      "description": "Read an employee's reportable benefits on a work assignment (GTL, reportable tips, etc.).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "description": "itemID of a specific work assignment; omit to read primary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_create_worker_corporate_group",
+      "description": "Attach a corporate group (home location, department, worker group) to an employee's work assignment.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "group_type_code": {
+            "type": "string",
+            "description": "Corporate group type code (e.g. HomeLocation, Department, WorkerGroup)"
+          },
+          "group_name_code": {
+            "type": "string",
+            "description": "Corporate group name or code value"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "group_type_code",
+          "group_name_code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_set_worker_primary_assignment",
+      "description": "Mark a work assignment as the employee's primary assignment. Use when the employee has multiple active assignments.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the work assignment to mark as primary"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_create_worker_reportable_benefit",
+      "description": "Add a reportable benefit (e.g. GTL, reportable tips) to an employee's work assignment. Specify earning code and amount.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "earning_code": {
+            "type": "string",
+            "description": "ADP earning code for the reportable benefit (e.g. GTL, tips)"
+          },
+          "amount": {
+            "description": "Benefit amount",
+            "type": "number"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "earning_code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_update_worker_reportable_benefit",
+      "description": "Update an existing reportable benefit on a work assignment by earning_id. Only supplied fields are updated.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "earning_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the reportable benefit entry to update"
+          },
+          "amount": {
+            "description": "New benefit amount",
+            "type": "number"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "earning_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Lifecycle": [
+    {
+      "name": "adp_rehire_employee",
+      "description": "Rehire a former employee. Pass the essentials (associate OID, work assignment item ID, rehire date) plus any optional job/location/reason fields.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the former employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the work assignment to rehire against"
+          },
+          "rehire_date": {
+            "type": "string",
+            "description": "ISO 8601 rehire/start date"
+          },
+          "job_code": {
+            "description": "ADP job code for the new assignment",
+            "type": "string"
+          },
+          "position_id": {
+            "description": "ADP position ID",
+            "type": "string"
+          },
+          "location_code": {
+            "description": "Work location code",
+            "type": "string"
+          },
+          "department_code": {
+            "description": "Department code",
+            "type": "string"
+          },
+          "reason_code": {
+            "description": "Rehire reason code",
+            "type": "string"
+          },
+          "additional_fields": {
+            "description": "Any additional ADP rehire event fields",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "rehire_date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Identification": [
+    {
+      "name": "adp_add_employee_government_id",
+      "description": "Add a government ID (SSN, SIN, NIN, etc.) for an employee. Use `name_code` to specify the type.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "name_code": {
+            "type": "string",
+            "description": "Government ID type code (e.g. SSN, SIN, NIN, TaxID)"
+          },
+          "id_value": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The identifier value"
+          },
+          "country_code": {
+            "description": "ISO 3166-1 alpha-2 country code",
+            "type": "string"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "name_code",
+          "id_value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_employee_government_id",
+      "description": "Change an existing government ID entry for an employee. Requires the government-ID itemID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "government_id_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the existing government ID entry to update"
+          },
+          "id_value": {
+            "type": "string",
+            "minLength": 1,
+            "description": "New identifier value"
+          },
+          "country_code": {
+            "description": "ISO 3166-1 alpha-2 country code",
+            "type": "string"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "government_id_item_id",
+          "id_value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Biological": [
+    {
+      "name": "adp_change_employee_birth_date",
+      "description": "Change an employee's birth date.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "birth_date": {
+            "type": "string",
+            "description": "ISO 8601 new birth date"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "birth_date"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_employee_biological_attribute",
+      "description": "Change an employee's gender, gender identity, or race by code value. Pass `attribute_type` to select which attribute.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "attribute_type": {
+            "type": "string",
+            "enum": [
+              "gender",
+              "gender_identity",
+              "race"
+            ],
+            "description": "Which biological attribute to update"
+          },
+          "code_value": {
+            "type": "string",
+            "description": "ADP code value for the selected attribute"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "attribute_type",
+          "code_value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Deployment": [
+    {
+      "name": "adp_change_employee_standard_hours",
+      "description": "Change an employee's standard (scheduled) work hours on a work assignment.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "hours_quantity": {
+            "type": "number",
+            "description": "New standard hours value (e.g. 40 for full-time)"
+          },
+          "unit_code": {
+            "description": "Time unit code; defaults to 'Hours' if omitted",
+            "type": "string"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "hours_quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_employee_worker_type",
+      "description": "Change an employee's worker type on a work assignment (e.g. Regular, Contractor, Temporary).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "worker_type_code": {
+            "type": "string",
+            "description": "ADP worker type code (e.g. Regular, Contractor, Temporary)"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "worker_type_code"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Leaves": [
+    {
+      "name": "adp_list_worker_leaves",
+      "description": "List an employee's leaves (absence and return entries) by ADP associate OID. Each row includes itemID (pass to change/cancel/return tools).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_get_worker_leave_event_meta",
+      "description": "Fetch the meta/discovery schema for a leave event (absence_request, cancel, change, or return_request). Rarely agent-facing; useful for debugging.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "absence_request",
+              "cancel",
+              "change",
+              "return_request"
+            ],
+            "description": "Leave event type to fetch meta/schema for"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "event_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_request_worker_leave_absence",
+      "description": "Request a new leave of absence for an employee. Provide the associate OID, start_date, and leave_type_code; optional fields extend the request.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "ISO 8601 leave start date"
+          },
+          "leave_type_code": {
+            "type": "string",
+            "description": "ADP leave type code"
+          },
+          "end_date": {
+            "description": "ISO 8601 expected leave end date",
+            "type": "string"
+          },
+          "reason_code": {
+            "description": "Leave reason code",
+            "type": "string"
+          },
+          "work_assignment_item_id": {
+            "description": "itemID of the work assignment; defaults to primary",
+            "type": "string"
+          },
+          "additional_fields": {
+            "description": "Additional ADP leave request fields",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "associate_oid",
+          "start_date",
+          "leave_type_code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_worker_leave",
+      "description": "Change an existing leave. Requires the leave's itemID (from list_worker_leaves) and an effective_date. Any combination of start_date, end_date, leave_type_code, or reason_code may be supplied.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "leave_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the leave entry (from list_worker_leaves)"
+          },
+          "effective_date": {
+            "type": "string",
+            "description": "ISO 8601 effective date for the change"
+          },
+          "start_date": {
+            "description": "New ISO 8601 leave start date",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "New ISO 8601 expected end date",
+            "type": "string"
+          },
+          "leave_type_code": {
+            "description": "New leave type code",
+            "type": "string"
+          },
+          "reason_code": {
+            "description": "New reason code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "leave_item_id",
+          "effective_date"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_cancel_worker_leave",
+      "description": "Cancel an existing leave. Requires the leave's itemID (from list_worker_leaves) and an effective_date.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "leave_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the leave entry (from list_worker_leaves)"
+          },
+          "effective_date": {
+            "type": "string",
+            "description": "ISO 8601 cancellation effective date"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "leave_item_id",
+          "effective_date"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_request_worker_leave_return",
+      "description": "Request an employee's return from leave. Requires the leave's itemID, a return_date, and return_to_work_indicator (defaults to true).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "leave_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the leave entry (from list_worker_leaves)"
+          },
+          "return_date": {
+            "type": "string",
+            "description": "ISO 8601 return-to-work date"
+          },
+          "return_to_work_indicator": {
+            "description": "Whether employee is returning to original position; defaults to true",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "leave_item_id",
+          "return_date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Payroll Instructions": [
+    {
+      "name": "adp_get_worker_payroll_instructions",
+      "description": "Get a worker's payroll instructions (general deductions, garnishments, memos, earnings, benefits, retirement). If `payroll_instruction_type` is provided, filters to that type only.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "payroll_instruction_type": {
+            "description": "Filter to a specific instruction type; omit to retrieve all types",
+            "type": "string",
+            "enum": [
+              "general_deductions",
+              "garnishments",
+              "memos",
+              "earnings",
+              "benefits",
+              "retirement"
+            ]
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_manage_worker_general_deduction",
+      "description": "Manage a worker's general-deduction instruction. Set `action='start'` to add a new deduction (needs deduction_code, rate/percentage), `action='change'` to modify (needs deduction_item_id), or `action='stop'` to terminate (needs deduction_item_id).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "change",
+              "stop"
+            ],
+            "description": "Action to perform: 'start' adds a new deduction, 'change' modifies an existing one, 'stop' terminates it"
+          },
+          "deduction_code": {
+            "description": "Required for 'start'; ADP deduction code",
+            "type": "string"
+          },
+          "deduction_item_id": {
+            "description": "Required for 'change' and 'stop'; itemID of the deduction instruction",
+            "type": "string"
+          },
+          "rate_amount": {
+            "description": "Deduction rate or flat amount",
+            "type": "number"
+          },
+          "rate_percentage": {
+            "description": "Deduction rate as a percentage",
+            "type": "number"
+          },
+          "goal_amount": {
+            "description": "Goal amount (stops deduction when reached)",
+            "type": "number"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Personal Communication": [
+    {
+      "name": "adp_update_employee_address",
+      "description": "Add, change, or remove an employee's legal or personal address. For 'change' provide the address's itemID and the fields to update.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "change",
+              "remove"
+            ],
+            "description": "Action to perform on the address entry"
+          },
+          "address_item_id": {
+            "description": "Required for 'change' and 'remove'; itemID of the existing address entry",
+            "type": "string"
+          },
+          "address_type_code": {
+            "description": "Address type code (e.g. 'Legal', 'Personal'); required for 'add'",
+            "type": "string"
+          },
+          "line1": {
+            "description": "Address line 1",
+            "type": "string"
+          },
+          "line2": {
+            "description": "Address line 2",
+            "type": "string"
+          },
+          "city": {
+            "description": "City name",
+            "type": "string"
+          },
+          "state_code": {
+            "description": "State or subdivision code",
+            "type": "string"
+          },
+          "postal_code": {
+            "description": "Postal/ZIP code",
+            "type": "string"
+          },
+          "country_code": {
+            "description": "ISO 3166-1 alpha-2 country code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_update_employee_phone",
+      "description": "Add, change, or remove an employee's phone number (landline, mobile, fax, or pager). For 'change'/'remove' provide the phone's itemID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "change",
+              "remove"
+            ],
+            "description": "Action to perform on the phone entry"
+          },
+          "phone_item_id": {
+            "description": "Required for 'change' and 'remove'; itemID of the existing phone entry",
+            "type": "string"
+          },
+          "phone_type_code": {
+            "description": "Phone type code (e.g. 'landline', 'mobile', 'fax', 'pager'); required for 'add'",
+            "type": "string"
+          },
+          "country_dialing_code": {
+            "description": "Country dialing code (e.g. 1 for US)",
+            "type": "string"
+          },
+          "area_dialing_code": {
+            "description": "Area code",
+            "type": "string"
+          },
+          "dial_number": {
+            "description": "Local phone number",
+            "type": "string"
+          },
+          "extension": {
+            "description": "Extension number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_update_employee_email",
+      "description": "Add, change, or remove an employee's personal email address. For 'change'/'remove' provide the email's itemID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "change",
+              "remove"
+            ],
+            "description": "Action to perform on the email entry"
+          },
+          "email_item_id": {
+            "description": "Required for 'change' and 'remove'; itemID of the existing email entry",
+            "type": "string"
+          },
+          "email_address": {
+            "description": "Email address; required for 'add' and 'change'",
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "email_type_code": {
+            "description": "Email type code (e.g. 'Personal'); required for 'add'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Business Communication": [
+    {
+      "name": "adp_manage_worker_business_communication",
+      "description": "Add, change, or remove a worker's business communication entry for a given channel (email, fax, landline, mobile, or pager).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "fax",
+              "landline",
+              "mobile",
+              "pager"
+            ],
+            "description": "Communication channel to manage"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "change",
+              "remove"
+            ],
+            "description": "Action to perform on the entry"
+          },
+          "item_id": {
+            "description": "Required for 'change' and 'remove'; itemID of the existing entry",
+            "type": "string"
+          },
+          "email_address": {
+            "description": "Email address; required when channel='email' and action='add'/'change'",
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "country_dialing_code": {
+            "description": "Country dialing code; for phone channels",
+            "type": "string"
+          },
+          "area_dialing_code": {
+            "description": "Area code; for phone channels",
+            "type": "string"
+          },
+          "dial_number": {
+            "description": "Local number; for phone channels",
+            "type": "string"
+          },
+          "extension": {
+            "description": "Extension; for landline channel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "channel",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Compensation": [
+    {
+      "name": "adp_change_employee_base_pay",
+      "description": "Change an employee's base (salary) pay. Requires the employee's associate OID and the specific work assignment's item ID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "pay_rate_amount": {
+            "type": "number",
+            "description": "New pay rate amount"
+          },
+          "pay_frequency_code": {
+            "description": "Pay frequency code (e.g. Biweekly, Monthly)",
+            "type": "string"
+          },
+          "currency_code": {
+            "description": "ISO 4217 currency code",
+            "type": "string"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          },
+          "reason_code": {
+            "description": "Reason code for the pay change",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "pay_rate_amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_add_employee_additional_remuneration",
+      "description": "Add an additional remuneration (bonus, allowance, commission) to an employee's work assignment. Use `name_code` to specify the type.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "name_code": {
+            "type": "string",
+            "description": "ADP remuneration name code (e.g. bonus, allowance type)"
+          },
+          "amount": {
+            "description": "Remuneration amount",
+            "type": "number"
+          },
+          "rate": {
+            "description": "Remuneration rate",
+            "type": "number"
+          },
+          "currency_code": {
+            "description": "ISO 4217 currency code",
+            "type": "string"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "name_code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_employee_additional_remuneration",
+      "description": "Change an existing additional-remuneration entry on an employee's work assignment. Requires both the work-assignment item ID and the remuneration item ID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "remuneration_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the remuneration entry to update"
+          },
+          "amount": {
+            "description": "New remuneration amount",
+            "type": "number"
+          },
+          "rate": {
+            "description": "New remuneration rate",
+            "type": "number"
+          },
+          "currency_code": {
+            "description": "ISO 4217 currency code",
+            "type": "string"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "remuneration_item_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_remove_employee_additional_remuneration",
+      "description": "Remove an additional-remuneration entry from an employee's work assignment.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "work_assignment_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the employee's work assignment"
+          },
+          "remuneration_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "itemID of the remuneration entry to remove"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "work_assignment_item_id",
+          "remuneration_item_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Worker Demographic": [
+    {
+      "name": "adp_change_employee_name",
+      "description": "Change an employee's birth name, legal name, or preferred name. Pass `name_type` plus the name fields to update.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "name_type": {
+            "type": "string",
+            "enum": [
+              "birth_name",
+              "legal_name",
+              "preferred_name"
+            ],
+            "description": "Which name record to update"
+          },
+          "given_name": {
+            "description": "First / given name",
+            "type": "string"
+          },
+          "family_name": {
+            "description": "Last / family name",
+            "type": "string"
+          },
+          "middle_name": {
+            "description": "Middle name",
+            "type": "string"
+          },
+          "suffix": {
+            "description": "Name suffix (e.g. Jr, Sr, III)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "name_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_employee_demographic_status",
+      "description": "Change an employee's marital status, military classification, or military status by code value. Pass `status_type` to pick which.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "status_type": {
+            "type": "string",
+            "enum": [
+              "marital_status",
+              "military_classification",
+              "military_status"
+            ],
+            "description": "Which demographic status to change"
+          },
+          "code_value": {
+            "type": "string",
+            "description": "ADP code value for the new status"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "status_type",
+          "code_value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_employee_preferred_gender_pronoun",
+      "description": "Change an employee's preferred gender pronoun (e.g. 'She/Her', 'He/Him', 'They/Them') by code value.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the employee"
+          },
+          "pronoun_code": {
+            "type": "string",
+            "description": "Preferred gender pronoun code value (e.g. 'She/Her', 'He/Him', 'They/Them')"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "pronoun_code"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Pay Data Input": [
+    {
+      "name": "adp_submit_pay_data_input",
+      "description": "Submit a pay-data-input modification for a single worker and pay number: add/append earnings (hours, amounts, rates), deductions, or memos for the current or a specific pay period.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "pay_number": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP pay period number to modify"
+          },
+          "earnings": {
+            "description": "Earnings to add or modify for this pay period",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "earning_code": {
+                  "type": "string",
+                  "description": "ADP earning code"
+                },
+                "hours": {
+                  "description": "Number of hours",
+                  "type": "number"
+                },
+                "amount": {
+                  "description": "Earnings amount",
+                  "type": "number"
+                },
+                "rate": {
+                  "description": "Pay rate override",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "earning_code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "deductions": {
+            "description": "Deductions to add or modify for this pay period",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deduction_code": {
+                  "type": "string",
+                  "description": "ADP deduction code"
+                },
+                "amount": {
+                  "description": "Deduction amount",
+                  "type": "number"
+                },
+                "goal_amount": {
+                  "description": "Deduction goal amount",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "deduction_code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "memos": {
+            "description": "Payroll memos to add",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "memo_code": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "memo_code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "work_assignment_item_id": {
+            "description": "itemID of a specific work assignment; defaults to primary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "pay_number"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Pay Distributions": [
+    {
+      "name": "adp_get_worker_pay_distributions",
+      "description": "Get a worker's pay-distribution (direct-deposit) instructions. If `pay_distribution_id` is provided, fetches that single distribution; otherwise lists all.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "pay_distribution_id": {
+            "description": "Specific distribution ID to fetch; omit to list all",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_change_worker_pay_distributions",
+      "description": "Change a worker's pay-distribution (direct-deposit) instructions. Handles add (omit item_id), update (include item_id), and remove (include item_id) in a single call.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "distributions": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item_id": {
+                  "description": "itemID of an existing distribution; omit to add a new one",
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "update",
+                    "remove"
+                  ],
+                  "description": "Action for this distribution entry: 'add' (omit item_id), 'update' (include item_id), 'remove' (include item_id)"
+                },
+                "financial_party_account_type_code": {
+                  "description": "Account type code (e.g. Checking, Savings)",
+                  "type": "string"
+                },
+                "financial_institution_routing_number": {
+                  "description": "Bank routing number (ABA)",
+                  "type": "string"
+                },
+                "account_number": {
+                  "description": "Bank account number",
+                  "type": "string"
+                },
+                "distribution_amount": {
+                  "description": "Fixed distribution amount",
+                  "type": "number"
+                },
+                "distribution_percentage": {
+                  "description": "Distribution percentage (0-100)",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "remaining_balance_indicator": {
+                  "description": "Whether this account receives the remainder",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            },
+            "description": "List of distribution changes to apply"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "distributions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "US Tax Profiles": [
+    {
+      "name": "adp_get_worker_us_tax_profile",
+      "description": "Get a worker's US tax profile. `view='summary'` for the profile overview, `'state'` or `'local'` to drill into a specific jurisdiction.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "view": {
+            "description": "View type: 'summary' for the profile overview, 'state' to drill into state instructions, 'local' for local instructions",
+            "type": "string",
+            "enum": [
+              "summary",
+              "state",
+              "local"
+            ]
+          },
+          "state_code": {
+            "description": "State code to filter by when view='state' or 'local'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_manage_worker_us_tax_instruction",
+      "description": "Fire a US tax-instruction event. Supported combos: federal/change, state/(add|change), local/(add|change|remove). Pass `tax_fields` with the ADP-shaped instruction data.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "federal",
+              "state",
+              "local"
+            ],
+            "description": "Tax jurisdiction level"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "change",
+              "add",
+              "remove"
+            ],
+            "description": "Action: federal supports 'change' only; state supports add/change; local supports add/change/remove"
+          },
+          "state_code": {
+            "description": "Required for state and local jurisdictions; ISO 3166-2 state code",
+            "type": "string"
+          },
+          "locality_code": {
+            "description": "Required for local jurisdiction; ADP locality code",
+            "type": "string"
+          },
+          "tax_fields": {
+            "description": "ADP-shaped tax instruction fields to set",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "jurisdiction",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Deduction Configurations": [
+    {
+      "name": "adp_get_deduction_configurations",
+      "description": "Get the client's deduction-configuration catalog from ADP WFN payroll/deduction-configurations v3. Supports OData $filter, $top, and $skip for pagination.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "filter": {
+            "description": "OData $filter expression (e.g. \"codeValue eq 'DENTAL'\")",
+            "type": "string"
+          },
+          "top": {
+            "description": "Maximum number of results to return (OData $top)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250
+          },
+          "skip": {
+            "description": "Number of results to skip (OData $skip)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Time Cards": [
+    {
+      "name": "adp_submit_time_entries",
+      "description": "Submit a batch of time entries for a worker (hours or time-pair). Requires associate_oid; include work_assignment_id when the worker has multiple assignments.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "entries": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "entry_type": {
+                  "type": "string",
+                  "enum": [
+                    "hours",
+                    "time_pair"
+                  ],
+                  "description": "Entry format: 'hours' for a duration, 'time_pair' for in/out timestamps"
+                },
+                "earning_code": {
+                  "description": "ADP earning code for this entry",
+                  "type": "string"
+                },
+                "hours": {
+                  "description": "Hours worked; required when entry_type='hours'",
+                  "type": "number"
+                },
+                "time_in": {
+                  "description": "ISO 8601 clock-in timestamp; required when entry_type='time_pair'",
+                  "type": "string"
+                },
+                "time_out": {
+                  "description": "ISO 8601 clock-out timestamp; required when entry_type='time_pair'",
+                  "type": "string"
+                },
+                "labor_category_code": {
+                  "description": "Labor category or department code",
+                  "type": "string"
+                },
+                "pay_period_start": {
+                  "description": "ISO 8601 pay period start date",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entry_type"
+              ],
+              "additionalProperties": false
+            },
+            "description": "One or more time entries to submit"
+          },
+          "work_assignment_id": {
+            "description": "Work assignment ID; include when worker has multiple assignments",
+            "type": "string"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Team Time Cards": [
+    {
+      "name": "adp_get_team_time_cards",
+      "description": "Get the team time cards for a supervisor by their ADP associate OID. Returns associateOID, workerID, personLegalName, and time entries for each team member.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "supervisor_associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the supervisor whose team to retrieve"
+          },
+          "pay_period_start": {
+            "description": "ISO 8601 pay period start date to filter results",
+            "type": "string"
+          },
+          "pay_period_end": {
+            "description": "ISO 8601 pay period end date to filter results",
+            "type": "string"
+          },
+          "top": {
+            "description": "Maximum number of records to return",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "skip": {
+            "description": "Number of records to skip for pagination",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "supervisor_associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Work Schedules": [
+    {
+      "name": "adp_get_worker_work_schedules",
+      "description": "Get a worker's work schedules (per-worker scope) from ADP WFN time/work-schedules v1. Supports OData $filter, $skip, and $top.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "filter": {
+            "description": "OData $filter expression",
+            "type": "string"
+          },
+          "skip": {
+            "description": "OData $skip for pagination",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "top": {
+            "description": "OData $top for pagination",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_manage_work_schedule",
+      "description": "Fire a work-schedule event at the selected scope and action. Scopes: 'schedule' (whole employee schedule), 'schedule_day' (a single day), 'schedule_shift' (a single shift).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "schedule",
+              "schedule_day",
+              "schedule_shift"
+            ],
+            "description": "Scope of the schedule change"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "change",
+              "remove"
+            ],
+            "description": "Action to perform at the selected scope"
+          },
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "schedule_item_id": {
+            "description": "Required for 'change' and 'remove'; itemID of the schedule entry",
+            "type": "string"
+          },
+          "effective_date": {
+            "description": "ISO 8601 effective date",
+            "type": "string"
+          },
+          "schedule_fields": {
+            "description": "ADP-shaped schedule fields to set; structure varies by scope",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "scope",
+          "action",
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Talent": [
+    {
+      "name": "adp_get_associate_ksaoc_entries",
+      "description": "Get a worker's talent/KSAOC entries for the selected kind (certification, competency, educational_degree, language, license, or skill).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "certification",
+              "competency",
+              "educational_degree",
+              "language",
+              "license",
+              "skill"
+            ],
+            "description": "KSAOC category to retrieve (knowledge, skill, ability, other characteristic)"
+          }
+        },
+        "required": [
+          "associate_oid",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_manage_associate_ksaoc_entry",
+      "description": "Add, change, or remove a worker's talent/KSAOC entry for the selected kind. For 'add': populate `fields` with the entity data. For 'change'/'remove': provide the item_id.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "certification",
+              "competency",
+              "educational_degree",
+              "language",
+              "license",
+              "skill"
+            ],
+            "description": "KSAOC category to manage"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "change",
+              "remove"
+            ],
+            "description": "Action to perform"
+          },
+          "item_id": {
+            "description": "Required for 'change' and 'remove'; itemID of the existing entry",
+            "type": "string"
+          },
+          "fields": {
+            "description": "ADP-shaped entry fields; required for 'add' and 'change'",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "associate_oid",
+          "kind",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Job Applicants": [
+    {
+      "name": "adp_manage_applicant_screening",
+      "description": "Manage screening/assessment events for one or more job applicants. Set `action='initiate_screening'` to start a background check or assessment, `action='update_status'` to post a status update.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "initiate_screening",
+              "update_status"
+            ],
+            "description": "Action: 'initiate_screening' starts a background check or assessment, 'update_status' posts a status update"
+          },
+          "applicants": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "applicant_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "ADP applicant ID"
+                },
+                "package_code": {
+                  "description": "Screening package code to initiate",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "applicant_id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "One or more applicants to process"
+          },
+          "agency_code": {
+            "description": "Screening agency code; required when action is initiate_screening",
+            "type": "string"
+          },
+          "status_code": {
+            "description": "New status code; required when action is update_status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "applicants"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_publish_screening_packages",
+      "description": "Publish or modify one or more screening/assessment packages offered by a screening agency. Each package has a name, description, and associated agency code.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "packages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "package_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Unique screening package code"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Package display name"
+                },
+                "description": {
+                  "description": "Package description",
+                  "type": "string"
+                },
+                "agency_code": {
+                  "description": "Screening agency code",
+                  "type": "string"
+                },
+                "active": {
+                  "description": "Whether the package is active; defaults to true",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "package_code",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "One or more screening packages to publish or update"
+          }
+        },
+        "required": [
+          "packages"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Job Requisitions": [
+    {
+      "name": "adp_get_job_requisitions",
+      "description": "Get ADP job requisitions. If `job_requisition_id` is provided, fetches that single requisition; otherwise lists with optional OData $filter, $top, and $skip.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "job_requisition_id": {
+            "description": "Specific requisition ID to fetch; omit to list all",
+            "type": "string"
+          },
+          "filter": {
+            "description": "OData $filter expression to narrow the list",
+            "type": "string"
+          },
+          "top": {
+            "description": "Maximum number of results to return",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "skip": {
+            "description": "Number of results to skip for pagination",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Applicant Onboarding": [
+    {
+      "name": "adp_initiate_applicant_onboarding",
+      "description": "Start applicant onboarding in ADP. Supports both `inprogress` (minimal fields — finish later in ADP UI) and `complete` (all required fields for a finalized record). Gated: creates a real applicant record.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "inprogress",
+              "complete"
+            ],
+            "description": "'inprogress' creates a minimal record to finish in the ADP UI; 'complete' requires all required fields"
+          },
+          "first_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Applicant's first name"
+          },
+          "last_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Applicant's last name"
+          },
+          "middle_name": {
+            "description": "Applicant's middle name",
+            "type": "string"
+          },
+          "hire_date": {
+            "type": "string",
+            "description": "ISO 8601 hire/start date"
+          },
+          "job_code": {
+            "description": "ADP job code",
+            "type": "string"
+          },
+          "position_id": {
+            "description": "ADP position ID",
+            "type": "string"
+          },
+          "location_code": {
+            "description": "Work location code",
+            "type": "string"
+          },
+          "department_code": {
+            "description": "Department code",
+            "type": "string"
+          },
+          "legal_address_line1": {
+            "description": "Applicant's legal address line 1",
+            "type": "string"
+          },
+          "legal_address_city": {
+            "description": "City",
+            "type": "string"
+          },
+          "legal_address_state": {
+            "description": "State/subdivision code",
+            "type": "string"
+          },
+          "legal_address_postal": {
+            "description": "Postal/ZIP code",
+            "type": "string"
+          },
+          "legal_address_country": {
+            "description": "ISO 3166-1 alpha-2 country code",
+            "type": "string"
+          },
+          "additional_fields": {
+            "description": "Additional ADP onboarding fields (tax profile, WC coverage, custom fields, etc.)",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "status",
+          "first_name",
+          "last_name",
+          "hire_date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Benefits": [
+    {
+      "name": "adp_get_associate_beneficiaries",
+      "description": "Get a worker's benefit beneficiaries by their ADP associate OID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_get_associate_dependents",
+      "description": "Get a worker's benefit dependents (spouse, children, domestic partner, etc.) by ADP associate OID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "associate_oid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP associate OID of the worker"
+          }
+        },
+        "required": [
+          "associate_oid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_publish_external_benefit_plans",
+      "description": "POST external benefit plans to ADP WFN (carrier-to-ADP feed). Unlike ADP event-envelope APIs, this endpoint uses a PassThrough body shape.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "plans": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "plan_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "External benefit plan identifier"
+                },
+                "plan_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Plan display name"
+                },
+                "carrier_code": {
+                  "description": "Insurance carrier code",
+                  "type": "string"
+                },
+                "effective_date": {
+                  "description": "ISO 8601 plan effective date",
+                  "type": "string"
+                },
+                "plan_fields": {
+                  "description": "Additional ADP-shaped plan fields",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "plan_id",
+                "plan_name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "One or more external benefit plans to POST to ADP WFN"
+          }
+        },
+        "required": [
+          "plans"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_confirm_external_benefit_plan_data",
+      "description": "POST a confirmation/response to ADP WFN for an external benefit plan data notification. Body shape is defined by the notification schema.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP event ID from the prior benefit plan data notification"
+          },
+          "confirmation_body": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "ADP-shaped confirmation/response body as defined by the notification schema"
+          }
+        },
+        "required": [
+          "event_id",
+          "confirmation_body"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "Data Collection Entries": [
+    {
+      "name": "adp_get_data_collection_event_result",
+      "description": "Get the result/status of a prior data-collection-entries.process event by its event ID.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ADP event ID returned by a prior data-collection-entries.process call"
+          }
+        },
+        "required": [
+          "event_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adp_process_data_collection_entries",
+      "description": "Fire the ADP data-collection-entries.process event. Pass a full ADP event envelope (`{events: [...]}`) as `event_body`.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "event_body": {
+            "type": "object",
+            "properties": {
+              "events": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "description": "ADP event objects to process"
+              }
+            },
+            "required": [
+              "events"
+            ],
+            "additionalProperties": false,
+            "description": "Full ADP event envelope with an `events` array"
+          }
+        },
+        "required": [
+          "event_body"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

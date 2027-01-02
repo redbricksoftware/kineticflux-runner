@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "componentId": "pinecone.pinecone_query_vectors",
+  "vendor": "pinecone",
+  "componentName": "pinecone_query_vectors",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "indexName",
+      "vector",
+      "topK",
+      "namespace",
+      "includeMetadata",
+      "filter"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "indexName": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "vector": {
+        "kind": "array",
+        "element": {
+          "kind": "number",
+          "errors": {
+            "type": "Invalid input: expected number, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      },
+      "topK": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 10,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0"
+        }
+      },
+      "namespace": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "includeMetadata": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "filter": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

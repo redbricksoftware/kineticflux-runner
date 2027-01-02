@@ -1,0 +1,77 @@
+{
+  "format": "kf-probe-recording-v1",
+  "runnerCommit": "805aa64",
+  "fixedNow": "2026-01-01T00:00:00.000Z",
+  "endpoint": "ANY <unknown>",
+  "needsConnectorCode": false,
+  "cases": [
+    {
+      "name": "get_unknown_path",
+      "kind": "unknown",
+      "request": {
+        "method": "GET",
+        "path": "/does-not-exist",
+        "headers": [],
+        "body": ""
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 404,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "42"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"code\":\"NOT_FOUND\",\"message\":\"Not found\"}"
+      }
+    },
+    {
+      "name": "post_unknown_probe_path",
+      "kind": "unknown",
+      "request": {
+        "method": "POST",
+        "path": "/probe/other",
+        "headers": [],
+        "body": "{}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 404,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "42"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"code\":\"NOT_FOUND\",\"message\":\"Not found\"}"
+      }
+    }
+  ]
+}

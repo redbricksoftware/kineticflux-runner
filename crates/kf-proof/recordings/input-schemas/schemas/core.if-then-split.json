@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.if-then-split",
+  "vendor": "core",
+  "componentName": "if-then-split",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "data",
+      "predicate"
+    ],
+    "fields": {
+      "data": {
+        "kind": "unknown"
+      },
+      "predicate": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "field",
+          "operator",
+          "value"
+        ],
+        "fields": {
+          "field": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "operator": {
+            "kind": "enum",
+            "values": [
+              "eq",
+              "neq",
+              "contains",
+              "gt",
+              "lt",
+              "in",
+              "exists"
+            ],
+            "errors": {
+              "enum": "Invalid option: expected one of \"eq\"|\"neq\"|\"contains\"|\"gt\"|\"lt\"|\"in\"|\"exists\""
+            }
+          },
+          "value": {
+            "kind": "unknown",
+            "optional": true
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

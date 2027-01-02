@@ -1,0 +1,243 @@
+{
+  "formatVersion": 1,
+  "componentId": "freshdesk.freshdesk_list_tickets",
+  "vendor": "freshdesk",
+  "vendorDisplayName": "Freshdesk",
+  "vendorIcon": "Headphones",
+  "componentName": "freshdesk_list_tickets",
+  "displayName": "List Tickets",
+  "description": "List Freshdesk support tickets with pagination",
+  "icon": "Headphones",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "subdomain-template",
+    "credentialField": "subdomain",
+    "label": "subdomain",
+    "template": "https://{subdomain}.freshdesk.com/api/v2"
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "apiKey",
+    "passwordField": null,
+    "passwordLiteral": "X"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/tickets",
+    "pathParams": {},
+    "query": {
+      "per_page": {
+        "from": "input",
+        "name": "perPage",
+        "default": 10,
+        "omitIfEmpty": false
+      },
+      "page": {
+        "from": "input",
+        "name": "page",
+        "default": 1,
+        "omitIfEmpty": false
+      },
+      "order_by": {
+        "from": "input",
+        "name": "orderBy",
+        "default": "created_at",
+        "omitIfEmpty": false
+      },
+      "order_type": {
+        "from": "input",
+        "name": "orderType",
+        "default": "desc",
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Freshdesk Connection",
+      "required": true,
+      "default": null,
+      "info": "Freshdesk connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "perPage",
+      "type": "NUMBER",
+      "displayName": "Per Page",
+      "required": false,
+      "default": null,
+      "info": "Number of tickets per page (1–100). Defaults to 30.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "page",
+      "type": "NUMBER",
+      "displayName": "Page",
+      "required": false,
+      "default": null,
+      "info": "Page number (1-indexed). Defaults to 1.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "orderBy",
+      "type": "STRING",
+      "displayName": "Order By",
+      "required": false,
+      "default": null,
+      "info": "Field to sort by (e.g. \"created_at\", \"updated_at\", \"due_by\"). Defaults to \"created_at\".",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "orderType",
+      "type": "DROPDOWN",
+      "displayName": "Order",
+      "required": false,
+      "default": null,
+      "info": "Sort direction — \"asc\" or \"desc\". Defaults to \"desc\".",
+      "advanced": false,
+      "options": [
+        "asc",
+        "desc"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "tickets",
+      "displayName": "Tickets",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": {
+        "id": {
+          "paths": [
+            "$.id"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "subject": {
+          "paths": [
+            "$.subject"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "status": {
+          "paths": [
+            "$.status"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "priority": {
+          "paths": [
+            "$.priority"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "createdAt": {
+          "paths": [
+            "$.created_at"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        }
+      }
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

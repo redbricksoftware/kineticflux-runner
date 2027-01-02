@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "componentId": "s3.s3_upload",
+  "vendor": "s3",
+  "componentName": "s3_upload",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "bucket",
+      "file",
+      "key",
+      "contentType"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "bucket": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "file": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              },
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              }
+            ],
+            "errors": {
+              "union": "Invalid input"
+            }
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "key": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "contentType": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "file.bytes|0",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/s3/s3-upload.component.ts:33"
+    },
+    {
+      "kind": "custom",
+      "path": "file.bytes|1",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/s3/s3-upload.component.ts:33"
+    }
+  ]
+}

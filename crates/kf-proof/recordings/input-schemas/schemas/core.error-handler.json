@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.error-handler",
+  "vendor": "core",
+  "componentName": "error-handler",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "caughtError",
+      "fallbackValue"
+    ],
+    "fields": {
+      "caughtError": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "vertexId",
+          "componentId",
+          "errorType",
+          "message",
+          "timestamp",
+          "details"
+        ],
+        "fields": {
+          "vertexId": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "componentId": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "errorType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "message": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "timestamp": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "details": {
+            "kind": "unknown",
+            "optional": true
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "fallbackValue": {
+        "kind": "unknown",
+        "optional": true
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

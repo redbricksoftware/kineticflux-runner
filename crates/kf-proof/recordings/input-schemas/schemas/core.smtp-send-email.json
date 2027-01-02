@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.smtp-send-email",
+  "vendor": "core",
+  "componentName": "smtp-send-email",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "smtpConnection",
+      "from",
+      "to",
+      "subject",
+      "body",
+      "cc",
+      "bcc",
+      "replyTo",
+      "htmlBody",
+      "attachments",
+      "file"
+    ],
+    "fields": {
+      "smtpConnection": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "from": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "to": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "subject": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "body": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "cc": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "bcc": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "replyTo": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "htmlBody": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "attachments": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "filename",
+            "content",
+            "contentType"
+          ],
+          "fields": {
+            "filename": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "content": {
+              "kind": "custom",
+              "customKind": "bytes"
+            },
+            "contentType": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "file": {
+        "kind": "object",
+        "optional": true,
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "custom",
+            "customKind": "bytes"
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "attachments[].content",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/smtp-send-email/smtp-send-email.component.ts:64"
+    },
+    {
+      "kind": "custom",
+      "path": "file.bytes",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/smtp-send-email/smtp-send-email.component.ts:64"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "componentId": "pinecone.pinecone_upsert_vectors",
+  "vendor": "pinecone",
+  "componentName": "pinecone_upsert_vectors",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "indexName",
+      "vectors",
+      "namespace"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "indexName": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "vectors": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "id",
+            "values",
+            "metadata"
+          ],
+          "fields": {
+            "id": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "values": {
+              "kind": "array",
+              "element": {
+                "kind": "number",
+                "errors": {
+                  "type": "Invalid input: expected number, received <type>"
+                }
+              },
+              "errors": {
+                "type": "Invalid input: expected array, received <type>"
+              }
+            },
+            "metadata": {
+              "kind": "record",
+              "optional": true,
+              "key": {
+                "kind": "string",
+                "errors": {
+                  "type": "Invalid input: expected string, received <type>"
+                }
+              },
+              "value": {
+                "kind": "unknown"
+              },
+              "errors": {
+                "type": "Invalid input: expected record, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      },
+      "namespace": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

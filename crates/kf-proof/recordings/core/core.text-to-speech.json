@@ -1,0 +1,441 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "core",
+  "component": "core.text-to-speech",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "(inputs) => (inputs['provider'] === 'openai' ? 'read-only' : 'unsafe')",
+  "cases": [
+    {
+      "name": "openai_mp3_ordinary",
+      "kind": "ordinary",
+      "inputs": "{\"provider\":\"openai\",\"model\":\"tts-1\",\"voice\":\"alloy\",\"text\":\"Hello world!\",\"format\":\"mp3\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000101\",\"speed\":1}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-openai-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "audio/mpeg"
+            ]
+          ],
+          "bodyBase64": "SUQzAwAAAAAAAFNZTlRIX01QM19BVURJT19CWVRFU18wMTIzNDU2Nzg5QUJDREVG"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/audio/speech",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6InR0cy0xIiwiaW5wdXQiOiJIZWxsbyB3b3JsZCEiLCJ2b2ljZSI6ImFsbG95IiwicmVzcG9uc2VfZm9ybWF0IjoibXAzIiwic3BlZWQiOjF9"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "provider": "openai",
+          "model": "tts-1",
+          "characterCount": 12
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "info",
+          "message": "TTS synthesis complete via openai/tts-1 — 48 bytes (audio/mpeg)"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"SUQzAwAAAAAAAFNZTlRIX01QM19BVURJT19CWVRFU18wMTIzNDU2Nzg5QUJDREVG\",\"filename\":\"speech.mp3\",\"mimeType\":\"audio/mpeg\",\"sizeBytes\":48},\"mimeType\":\"audio/mpeg\",\"byteLength\":48}"
+      }
+    },
+    {
+      "name": "elevenlabs_ordinary",
+      "kind": "ordinary",
+      "inputs": "{\"provider\":\"elevenlabs\",\"model\":\"eleven_monolingual_v1\",\"voice\":\"voice-rec-1\",\"text\":\"Hello from ElevenLabs.\",\"format\":\"mp3\",\"elevenlabsCredential\":\"01950000-0000-7000-8000-000000000108\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-elevenlabs-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "audio/mpeg"
+            ]
+          ],
+          "bodyBase64": "SUQzAwAAAAAAAFNZTlRIX01QM19BVURJT19CWVRFU18wMTIzNDU2Nzg5QUJDREVG"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.elevenlabs.io/v1/text-to-speech/voice-rec-1?output_format=mp3_44100_128",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xi-api-key",
+              "inv-elevenlabs-key-0001"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0IjoiSGVsbG8gZnJvbSBFbGV2ZW5MYWJzLiIsIm1vZGVsX2lkIjoiZWxldmVuX21vbm9saW5ndWFsX3YxIn0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "provider": "elevenlabs",
+          "model": "eleven_monolingual_v1",
+          "characterCount": 22
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "info",
+          "message": "TTS synthesis complete via elevenlabs/eleven_monolingual_v1 — 48 bytes (audio/mpeg)"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"SUQzAwAAAAAAAFNZTlRIX01QM19BVURJT19CWVRFU18wMTIzNDU2Nzg5QUJDREVG\",\"filename\":\"speech.mp3\",\"mimeType\":\"audio/mpeg\",\"sizeBytes\":48},\"mimeType\":\"audio/mpeg\",\"byteLength\":48}"
+      }
+    },
+    {
+      "name": "openai_chunked_audio",
+      "kind": "ordinary",
+      "inputs": "{\"provider\":\"openai\",\"model\":\"tts-1\",\"voice\":\"alloy\",\"text\":\"Streamed audio\",\"format\":\"mp3\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000101\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-openai-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "audio/mpeg"
+            ]
+          ],
+          "bodyChunksBase64": [
+            "SUQzAwAAAAAAAFNZ",
+            "TlRIX01QM19BVURJ",
+            "T19CWVRFU18wMTIz",
+            "NDU2Nzg5QUJDREVG"
+          ]
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/audio/speech",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6InR0cy0xIiwiaW5wdXQiOiJTdHJlYW1lZCBhdWRpbyIsInZvaWNlIjoiYWxsb3kiLCJyZXNwb25zZV9mb3JtYXQiOiJtcDMiLCJzcGVlZCI6MX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "provider": "openai",
+          "model": "tts-1",
+          "characterCount": 14
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [
+        {
+          "level": "info",
+          "message": "TTS synthesis complete via openai/tts-1 — 48 bytes (audio/mpeg)"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"SUQzAwAAAAAAAFNZTlRIX01QM19BVURJT19CWVRFU18wMTIzNDU2Nzg5QUJDREVG\",\"filename\":\"speech.mp3\",\"mimeType\":\"audio/mpeg\",\"sizeBytes\":48},\"mimeType\":\"audio/mpeg\",\"byteLength\":48}"
+      }
+    },
+    {
+      "name": "openai_audio_drop_midway",
+      "kind": "vendor error",
+      "inputs": "{\"provider\":\"openai\",\"model\":\"tts-1\",\"voice\":\"alloy\",\"text\":\"Broken stream\",\"format\":\"mp3\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000101\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-openai-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "audio/mpeg"
+            ]
+          ],
+          "bodyChunksBase64": [
+            "SUQzAwAAAAAAAFNZ",
+            "TlRIX01QM19BVURJ",
+            "T19CWVRFU18wMTIz"
+          ],
+          "dropMidway": true
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/audio/speech",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6InR0cy0xIiwiaW5wdXQiOiJCcm9rZW4gc3RyZWFtIiwidm9pY2UiOiJhbGxveSIsInJlc3BvbnNlX2Zvcm1hdCI6Im1wMyIsInNwZWVkIjoxfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "provider": "openai",
+          "model": "tts-1",
+          "characterCount": 13
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": "ECONNRESET",
+          "message": "Premature close",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "openai_429",
+      "kind": "vendor error",
+      "inputs": "{\"provider\":\"openai\",\"model\":\"tts-1\",\"voice\":\"alloy\",\"text\":\"Limit\",\"format\":\"mp3\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000101\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-openai-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJtZXNzYWdlIjoicmF0ZSBsaW1pdCJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/audio/speech",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6InR0cy0xIiwiaW5wdXQiOiJMaW1pdCIsInZvaWNlIjoiYWxsb3kiLCJyZXNwb25zZV9mb3JtYXQiOiJtcDMiLCJzcGVlZCI6MX0="
+        }
+      ],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "OpenAI TTS failed: 429 {\"error\":{\"message\":\"rate limit\"}}",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "elevenlabs_500",
+      "kind": "vendor error",
+      "inputs": "{\"provider\":\"elevenlabs\",\"model\":\"eleven_monolingual_v1\",\"voice\":\"voice-rec-1\",\"text\":\"Fail\",\"format\":\"mp3\",\"elevenlabsCredential\":\"01950000-0000-7000-8000-000000000108\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-elevenlabs-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkZXRhaWwiOiJpbnRlcm5hbCBlcnJvciJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.elevenlabs.io/v1/text-to-speech/voice-rec-1?output_format=mp3_44100_128",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xi-api-key",
+              "inv-elevenlabs-key-0001"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0IjoiRmFpbCIsIm1vZGVsX2lkIjoiZWxldmVuX21vbm9saW5ndWFsX3YxIn0="
+        }
+      ],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "ElevenLabs TTS failed: 500 {\"detail\":\"internal error\"}",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "openai_cancelled",
+      "kind": "vendor error",
+      "inputs": "{\"provider\":\"openai\",\"model\":\"tts-1\",\"voice\":\"alloy\",\"text\":\"Cancel\",\"format\":\"mp3\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000101\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "inv-openai-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Cancelled before start",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "wrong_cred",
+      "kind": "sign-in",
+      "inputs": "{\"provider\":\"openai\",\"model\":\"tts-1\",\"voice\":\"alloy\",\"text\":\"Bad auth\",\"format\":\"mp3\",\"openaiCredential\":\"01950000-0000-7000-8000-000000000198\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "token": "inv-wrong-token-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "OpenAI credential resolved to authType='BOT_TOKEN', expected API_KEY.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

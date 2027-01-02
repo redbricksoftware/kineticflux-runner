@@ -1,0 +1,798 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g8",
+  "component": "xero.xero-list-invoices",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_list",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJJbnZvaWNlcyI6W3siSW52b2ljZUlEIjoiYWU2ZjM5ZjYtMmVhNS00YjNjLTliNmUtNmM5ZjlhMGYxZTdlIiwiU3RhdHVzIjoiQVVUSE9SSVNFRCJ9XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"invoices\":[{\"InvoiceID\":\"ae6f39f6-2ea5-4b3c-9b6e-6c9f9a0f1e7e\",\"Status\":\"AUTHORISED\"}]}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"where\":\"opt-value\",\"page\":2}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJJbnZvaWNlcyI6W3siSW52b2ljZUlEIjoiYWU2ZjM5ZjYtMmVhNS00YjNjLTliNmUtNmM5ZjlhMGYxZTdlIiwiU3RhdHVzIjoiQVVUSE9SSVNFRCJ9XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices?page=2&where=opt-value",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"invoices\":[{\"InvoiceID\":\"ae6f39f6-2ea5-4b3c-9b6e-6c9f9a0f1e7e\",\"Status\":\"AUTHORISED\"}]}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"where\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJJbnZvaWNlcyI6W3siSW52b2ljZUlEIjoiYWU2ZjM5ZjYtMmVhNS00YjNjLTliNmUtNmM5ZjlhMGYxZTdlIiwiU3RhdHVzIjoiQVVUSE9SSVNFRCJ9XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices?where=Caf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"invoices\":[{\"InvoiceID\":\"ae6f39f6-2ea5-4b3c-9b6e-6c9f9a0f1e7e\",\"Status\":\"AUTHORISED\"}]}"
+      }
+    },
+    {
+      "name": "odd_invalid_where",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"where\":12345}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): where: Invalid input: expected string, received number",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "where"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Xero authentication failed — the access token may be expired. Reconnect via the OAuth flow. Xero request failed",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Xero request failed",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Xero request failed",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Xero request failed",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of Xero could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Xero could not be read: it is not what Xero documents. Something between the runner and Xero may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Xero could not be read: it is not what Xero documents. Something between the runner and Xero may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Xero could not be read: it is not what Xero documents. Something between the runner and Xero may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "XERO_OAUTH2",
+        "creds": {
+          "accessToken": "xero_invented",
+          "tenantId": "11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.xero.com/api.xro/2.0/Invoices",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xero_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "xero-tenant-id",
+              "11111111-1111-4111-8111-111111111111"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "TypeError",
+          "code": null,
+          "message": "Cannot read properties of null (reading 'Invoices')",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType XERO_OAUTH2, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

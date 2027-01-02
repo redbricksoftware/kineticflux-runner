@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.connector_toolset",
+  "vendor": "kineticflux",
+  "componentName": "connector_toolset",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "vendor",
+      "connectorInstanceId",
+      "actions"
+    ],
+    "fields": {
+      "vendor": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "actions": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "componentName",
+            "nameOverride",
+            "descriptionOverride"
+          ],
+          "fields": {
+            "componentName": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "nameOverride": {
+              "kind": "string",
+              "optional": true,
+              "format": "regex",
+              "pattern": {
+                "source": "^[a-zA-Z0-9_-]+$",
+                "flags": ""
+              },
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "format": "Invalid string: must match pattern /^[a-zA-Z0-9_-]+$/"
+              }
+            },
+            "descriptionOverride": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

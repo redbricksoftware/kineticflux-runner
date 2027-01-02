@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "componentId": "docparser.docparser_upload_document",
+  "vendor": "docparser",
+  "componentName": "docparser_upload_document",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "parserId",
+      "documentUrl"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "parserId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "documentUrl": {
+        "kind": "string",
+        "format": "url",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid URL"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

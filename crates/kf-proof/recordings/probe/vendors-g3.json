@@ -1,0 +1,6008 @@
+{
+  "format": "kf-probe-recording-v1",
+  "runnerCommit": "805aa64",
+  "fixedNow": "2026-01-01T00:00:00.000Z",
+  "endpoint": "POST /probe/credential-test",
+  "needsConnectorCode": true,
+  "cases": [
+    {
+      "name": "confluence_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0001"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "e7b974be0a1e3b7113703a77e1681a26b5e1a5ec86a8729d23b81edc3bbf7e68"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"confluence\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZX0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/wiki/api/v2/spaces?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "confluence_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0002"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f0f7b3493c474b79954b3fd246443f29cd3f63aaf8ed648c2494c15f96ba979a"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"confluence\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/wiki/api/v2/spaces?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your email and API token\"}"
+      }
+    },
+    {
+      "name": "confluence_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0003"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "bbd85b551096c7470c10960e8b793c75452bab9dfa31ca97ef616dac2f4a7674"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"confluence\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/wiki/api/v2/spaces?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your email and API token\"}"
+      }
+    },
+    {
+      "name": "confluence_not_found_404",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0004"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "33efdb7b75f3c8b7eeda75f9b30fb4c24c377e687695b29af9eafc9a886db7b8"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"confluence\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6Ik5vdCBGb3VuZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/wiki/api/v2/spaces?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "94"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Domain not found — verify your Atlassian Cloud domain\"}"
+      }
+    },
+    {
+      "name": "confluence_bad_domain",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0005"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "48fe5b13bf09a7af1a96de0988decfe0e1ae794a76edbefb4270148140d5b14b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"confluence\",\"fields\":{\"domain\":\"evil.example.com\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "129"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Invalid domain — must be a valid *.atlassian.net hostname (e.g. mycompany.atlassian.net)\"}"
+      }
+    },
+    {
+      "name": "confluence_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0006"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d92ce78149fb0bd7e77a79a4396458efdef677407f835bf8ce882ed2ca2ed033"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"confluence\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/wiki/api/v2/spaces?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "73"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Confluence responded with HTTP 500\"}"
+      }
+    },
+    {
+      "name": "confluence_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0007"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "a559fd6f9d69bc23789c65feafb881e529d86440a38c03aeff68acc065b14ca7"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"confluence\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/wiki/api/v2/spaces?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "99"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Confluence — check your domain and network\"}"
+      }
+    },
+    {
+      "name": "github_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0008"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6e23419cbdad8a66d1fbcd3cb4a21531ef87f8e63cc34d045444c12965011fe4"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"pat\",\"token\":\"ghp_invented000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2dpbiI6Im9jdG8ifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.github.com/user",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented000000000001"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "github_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0009"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "88b63b7aafafb1a17b6d817e38d04634d3db6bb2473a1ce70e0a4fa4286b27fe"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"pat\",\"token\":\"ghp_invented000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.github.com/user",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented000000000001"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "101"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your token or App credentials\"}"
+      }
+    },
+    {
+      "name": "github_pat_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0010"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6cf4fbd4e9ccd90e79203f53e845a5255f6acb7eeaee8d8e68c7f1c30180188b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"pat\",\"token\":\"ghp_invented000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiRm9yYmlkZGVuIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.github.com/user",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented000000000001"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "111"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — check the token scopes or App installation permissions\"}"
+      }
+    },
+    {
+      "name": "github_pat_ratelimit_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0011"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f2012c4516d3e6e2ad05e8be6582111e60fd8b2a64dca14a567b58f1825794ef"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"pat\",\"token\":\"ghp_invented000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiQVBJIHJhdGUgbGltaXQgZXhjZWVkZWQifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.github.com/user",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented000000000001"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "79"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by GitHub — retry shortly\"}"
+      }
+    },
+    {
+      "name": "github_pat_not_found_404",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0012"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "5534c050d8a12ff3d018bc08040c856cf46668195897afe1a958f9f419748269"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"pat\",\"token\":\"ghp_invented000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiTm90IEZvdW5kIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.github.com/user",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented000000000001"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "98"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Resource not found — verify the App ID or Installation ID\"}"
+      }
+    },
+    {
+      "name": "github_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0013"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "37a21a41e76353239305be3e76df61718c21548ea0702f0fab9326a6a8424aae"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"pat\",\"token\":\"ghp_invented000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.github.com/user",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented000000000001"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "111"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"GitHub test failed: Unknown error: {\\\"error\\\":\\\"Internal Server Error\\\"}\"}"
+      }
+    },
+    {
+      "name": "github_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0014"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "07198b42092362c75d6891abac400588f0b570bf0705164998e72bee69ffb0f7"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"pat\",\"token\":\"ghp_invented000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.github.com/user",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented000000000001"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "88"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach GitHub API — check your network\"}"
+      }
+    },
+    {
+      "name": "github_app_good_201",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0015"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "c3fbf9ea5c5990c04588066025a9cd96d04b1c44f3ae61543d3992cdef4988ef"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"app\",\"appId\":\"12345\",\"privateKey\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCwJpkzcTZPl9hL\\nVW6eZWltijQGz1WT5I7xfpKHWsYyu6RnYPrQSaRKuaAiMMRrHSpa9gq5nwGYHgv9\\nw265jLgGMUbti44MHDLjvDpAf6RNjSBLUkn1hMS0h8iAYdJ4kbCYekPkpKgluviK\\nSNs/ZNIuq/3JZ9EpkQ7t2oBK885PPq47GfVJPh1+IRgrgXNWz6kjucJXOJ5b4pkB\\ngq6HW9tr7wdWJ0IqMNQgpMlfGO5oMtR8KPH2s1lRrUK9VHoIrRoiAPoQFpVCJu3F\\nXHwdEjym5aXerKgowT/PFJbMGuh62caksP1lC+iZYhxIU4YuZ4ePIzHaoRqkezPI\\nF/S5d1sXAgMBAAECggEAIVY8ujqbz7ZqDd/OPpXsvPlh3UQR6xpfXx7YNluclO9k\\nLthwv0igmi/FOZNHKQptAKf94aFRGOve0xjQdLdIAIwE42H88RfJHcZ6s8g0XSTv\\nTrH1I00MOSpVbM6WmZDg/gptnPD4jaNz9B/TtoyrJoAQWLSYJii4zZUDoKvBiMeA\\nSWv/LoMn2BWjMwyF9NBpXRWpDrItd4+gFyhF/JJQZdWQcxAPJHtmGSk74WjG6z93\\njmiJcbudvsKftZxIdciHaVk7BIBhz2dcr3Pug0WmoLe0UvUHf/2ik1pISdIxOF+7\\nEf9dxTiPeu+TS+licdrLTGzdasYZr/nmY4TPVRPfUQKBgQDqEOeoD6KbIdD3rKad\\nIBwNNMbnQCh/8N2j59gIUSDtCRnukM6eIewZ3cG1KBXP54IRW9F6hoD0481qRO0/\\nUdUzRpNSA0PF2pUPcqQXnnVcUE4p7IZpHHciydr5hYEjmvO5zBwTUh+BuHsBZlHE\\nn9FZHcwvBFwZ96kw+NisbBTH3wKBgQDAqFflRUhnkJBfuQuRbwVhvQ+VgTXjD/P6\\nTlp62ZyPUHvs5cg3nnSu8FxcF2C8dh1f8/FXkHTIJ5uO52f92FJq9O0kqQpoidQ0\\nQIC/U+eoYAm/TT9wQPXegGiUAZc1dHz7iNb3ucBHhA/n5D4Zv1q8DObF6ifuh+IK\\ndVrsNUszyQKBgQDGbt511At+iQSndG8r9fTSHVQi6HltPb4pHnw/UMghK/4YChug\\nZBHNO/rkob8cKqBSJw1IWo8pDZcv6I9Zhv7AIazzcmEac1y7Y+1JOMU2Jb6ePC8X\\nHVLC424I6+23Sb4mXavPlWewib1+Skg38WWBr4lSsteCDDwbkFvgkSBs8QKBgF9+\\nEbMOmEjdGvKXYeiAQwajE2pjVTZq3d+fnrFt03Al0IcnjgojfGqJsP3kiIphcUXy\\nQBnK/FeJak123dCwvIlPRYv6TbJrPsd3gVlUWWrXz30G6P7W9AeJVkymTTCtwJVc\\nylCXvXq1Nr0WIMHaWzsCmhBXc9uDdsMAUETsVY4hAoGARraNbWyhXGp5spve4DV8\\nEznY1fASG5QoHOxb/aIfaezq8mh2f9+/zu88E/s4EQvNtFrnoGmvYSG1+rycv+f3\\nYHHi9OsSvEM9Jka3RqyQfNTg9v+n0iK+eFxRZDHVQWZHXbNWAqJ+GuPk4N8Sdcc5\\nlslRTlZhgGJ3+ATJdRNTMHs=\\n-----END PRIVATE KEY-----\\n\",\"installationId\":\"67890\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 201,
+          "statusText": "Created",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0b2tlbiI6Imdoc19pbnZfMSIsImV4cGlyZXNfYXQiOiIyMDI2LTAxLTAxVDAxOjAwOjAwWiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.github.com/app/installations/67890/access_tokens",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjcyMjU1NzAsImV4cCI6MTc2NzIyNjE3MCwiaXNzIjoiMTIzNDUifQ.nXUqEGpeeNYy8q3wCHD5ImocO1PQdFgorHJ6LJ4vFNG1V86VbMyMb6qWpBzbXzfcvm7RMs3yv2fvX9u0Bvb3b7_AnT4K2T7zSKMcfgmTmmhTQn5AZueMOIeKhlrUVr1lUhCEf_rCXUepebj_MxL5WLRqv1u5K9qeiv1LuyBNZF2T46toY8n34J6mGmlPKP5sz0aiW-MjbsNJdFZcWGpD2VBc7St5nSOdyi8a6rWj-rxgVQVu5ZG1CxKICTfQwxaPSDH8R6qf9QTJZWdU5mk2IPlU8axK7aJtptmgGyOVOlbdiZ8BMvJKzNskQe1wHRNH42Z0P9SE4uIQHCPyMpSwXw"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "github_app_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0016"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "82ce745faab447d1bc73deb7fe04cf0eb1af226f133d8b092733343e6432a342"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"app\",\"appId\":\"12345\",\"privateKey\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCwJpkzcTZPl9hL\\nVW6eZWltijQGz1WT5I7xfpKHWsYyu6RnYPrQSaRKuaAiMMRrHSpa9gq5nwGYHgv9\\nw265jLgGMUbti44MHDLjvDpAf6RNjSBLUkn1hMS0h8iAYdJ4kbCYekPkpKgluviK\\nSNs/ZNIuq/3JZ9EpkQ7t2oBK885PPq47GfVJPh1+IRgrgXNWz6kjucJXOJ5b4pkB\\ngq6HW9tr7wdWJ0IqMNQgpMlfGO5oMtR8KPH2s1lRrUK9VHoIrRoiAPoQFpVCJu3F\\nXHwdEjym5aXerKgowT/PFJbMGuh62caksP1lC+iZYhxIU4YuZ4ePIzHaoRqkezPI\\nF/S5d1sXAgMBAAECggEAIVY8ujqbz7ZqDd/OPpXsvPlh3UQR6xpfXx7YNluclO9k\\nLthwv0igmi/FOZNHKQptAKf94aFRGOve0xjQdLdIAIwE42H88RfJHcZ6s8g0XSTv\\nTrH1I00MOSpVbM6WmZDg/gptnPD4jaNz9B/TtoyrJoAQWLSYJii4zZUDoKvBiMeA\\nSWv/LoMn2BWjMwyF9NBpXRWpDrItd4+gFyhF/JJQZdWQcxAPJHtmGSk74WjG6z93\\njmiJcbudvsKftZxIdciHaVk7BIBhz2dcr3Pug0WmoLe0UvUHf/2ik1pISdIxOF+7\\nEf9dxTiPeu+TS+licdrLTGzdasYZr/nmY4TPVRPfUQKBgQDqEOeoD6KbIdD3rKad\\nIBwNNMbnQCh/8N2j59gIUSDtCRnukM6eIewZ3cG1KBXP54IRW9F6hoD0481qRO0/\\nUdUzRpNSA0PF2pUPcqQXnnVcUE4p7IZpHHciydr5hYEjmvO5zBwTUh+BuHsBZlHE\\nn9FZHcwvBFwZ96kw+NisbBTH3wKBgQDAqFflRUhnkJBfuQuRbwVhvQ+VgTXjD/P6\\nTlp62ZyPUHvs5cg3nnSu8FxcF2C8dh1f8/FXkHTIJ5uO52f92FJq9O0kqQpoidQ0\\nQIC/U+eoYAm/TT9wQPXegGiUAZc1dHz7iNb3ucBHhA/n5D4Zv1q8DObF6ifuh+IK\\ndVrsNUszyQKBgQDGbt511At+iQSndG8r9fTSHVQi6HltPb4pHnw/UMghK/4YChug\\nZBHNO/rkob8cKqBSJw1IWo8pDZcv6I9Zhv7AIazzcmEac1y7Y+1JOMU2Jb6ePC8X\\nHVLC424I6+23Sb4mXavPlWewib1+Skg38WWBr4lSsteCDDwbkFvgkSBs8QKBgF9+\\nEbMOmEjdGvKXYeiAQwajE2pjVTZq3d+fnrFt03Al0IcnjgojfGqJsP3kiIphcUXy\\nQBnK/FeJak123dCwvIlPRYv6TbJrPsd3gVlUWWrXz30G6P7W9AeJVkymTTCtwJVc\\nylCXvXq1Nr0WIMHaWzsCmhBXc9uDdsMAUETsVY4hAoGARraNbWyhXGp5spve4DV8\\nEznY1fASG5QoHOxb/aIfaezq8mh2f9+/zu88E/s4EQvNtFrnoGmvYSG1+rycv+f3\\nYHHi9OsSvEM9Jka3RqyQfNTg9v+n0iK+eFxRZDHVQWZHXbNWAqJ+GuPk4N8Sdcc5\\nlslRTlZhgGJ3+ATJdRNTMHs=\\n-----END PRIVATE KEY-----\\n\",\"installationId\":\"67890\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiQmFkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.github.com/app/installations/67890/access_tokens",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjcyMjU1NzAsImV4cCI6MTc2NzIyNjE3MCwiaXNzIjoiMTIzNDUifQ.nXUqEGpeeNYy8q3wCHD5ImocO1PQdFgorHJ6LJ4vFNG1V86VbMyMb6qWpBzbXzfcvm7RMs3yv2fvX9u0Bvb3b7_AnT4K2T7zSKMcfgmTmmhTQn5AZueMOIeKhlrUVr1lUhCEf_rCXUepebj_MxL5WLRqv1u5K9qeiv1LuyBNZF2T46toY8n34J6mGmlPKP5sz0aiW-MjbsNJdFZcWGpD2VBc7St5nSOdyi8a6rWj-rxgVQVu5ZG1CxKICTfQwxaPSDH8R6qf9QTJZWdU5mk2IPlU8axK7aJtptmgGyOVOlbdiZ8BMvJKzNskQe1wHRNH42Z0P9SE4uIQHCPyMpSwXw"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "101"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your token or App credentials\"}"
+      }
+    },
+    {
+      "name": "github_app_not_found_404",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0017"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8b810215de4b051ed860f17a2765b4f7018f06fc0563bb02d2e8314f7b197067"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"app\",\"appId\":\"12345\",\"privateKey\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCwJpkzcTZPl9hL\\nVW6eZWltijQGz1WT5I7xfpKHWsYyu6RnYPrQSaRKuaAiMMRrHSpa9gq5nwGYHgv9\\nw265jLgGMUbti44MHDLjvDpAf6RNjSBLUkn1hMS0h8iAYdJ4kbCYekPkpKgluviK\\nSNs/ZNIuq/3JZ9EpkQ7t2oBK885PPq47GfVJPh1+IRgrgXNWz6kjucJXOJ5b4pkB\\ngq6HW9tr7wdWJ0IqMNQgpMlfGO5oMtR8KPH2s1lRrUK9VHoIrRoiAPoQFpVCJu3F\\nXHwdEjym5aXerKgowT/PFJbMGuh62caksP1lC+iZYhxIU4YuZ4ePIzHaoRqkezPI\\nF/S5d1sXAgMBAAECggEAIVY8ujqbz7ZqDd/OPpXsvPlh3UQR6xpfXx7YNluclO9k\\nLthwv0igmi/FOZNHKQptAKf94aFRGOve0xjQdLdIAIwE42H88RfJHcZ6s8g0XSTv\\nTrH1I00MOSpVbM6WmZDg/gptnPD4jaNz9B/TtoyrJoAQWLSYJii4zZUDoKvBiMeA\\nSWv/LoMn2BWjMwyF9NBpXRWpDrItd4+gFyhF/JJQZdWQcxAPJHtmGSk74WjG6z93\\njmiJcbudvsKftZxIdciHaVk7BIBhz2dcr3Pug0WmoLe0UvUHf/2ik1pISdIxOF+7\\nEf9dxTiPeu+TS+licdrLTGzdasYZr/nmY4TPVRPfUQKBgQDqEOeoD6KbIdD3rKad\\nIBwNNMbnQCh/8N2j59gIUSDtCRnukM6eIewZ3cG1KBXP54IRW9F6hoD0481qRO0/\\nUdUzRpNSA0PF2pUPcqQXnnVcUE4p7IZpHHciydr5hYEjmvO5zBwTUh+BuHsBZlHE\\nn9FZHcwvBFwZ96kw+NisbBTH3wKBgQDAqFflRUhnkJBfuQuRbwVhvQ+VgTXjD/P6\\nTlp62ZyPUHvs5cg3nnSu8FxcF2C8dh1f8/FXkHTIJ5uO52f92FJq9O0kqQpoidQ0\\nQIC/U+eoYAm/TT9wQPXegGiUAZc1dHz7iNb3ucBHhA/n5D4Zv1q8DObF6ifuh+IK\\ndVrsNUszyQKBgQDGbt511At+iQSndG8r9fTSHVQi6HltPb4pHnw/UMghK/4YChug\\nZBHNO/rkob8cKqBSJw1IWo8pDZcv6I9Zhv7AIazzcmEac1y7Y+1JOMU2Jb6ePC8X\\nHVLC424I6+23Sb4mXavPlWewib1+Skg38WWBr4lSsteCDDwbkFvgkSBs8QKBgF9+\\nEbMOmEjdGvKXYeiAQwajE2pjVTZq3d+fnrFt03Al0IcnjgojfGqJsP3kiIphcUXy\\nQBnK/FeJak123dCwvIlPRYv6TbJrPsd3gVlUWWrXz30G6P7W9AeJVkymTTCtwJVc\\nylCXvXq1Nr0WIMHaWzsCmhBXc9uDdsMAUETsVY4hAoGARraNbWyhXGp5spve4DV8\\nEznY1fASG5QoHOxb/aIfaezq8mh2f9+/zu88E/s4EQvNtFrnoGmvYSG1+rycv+f3\\nYHHi9OsSvEM9Jka3RqyQfNTg9v+n0iK+eFxRZDHVQWZHXbNWAqJ+GuPk4N8Sdcc5\\nlslRTlZhgGJ3+ATJdRNTMHs=\\n-----END PRIVATE KEY-----\\n\",\"installationId\":\"67890\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiTm90IEZvdW5kIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.github.com/app/installations/67890/access_tokens",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjcyMjU1NzAsImV4cCI6MTc2NzIyNjE3MCwiaXNzIjoiMTIzNDUifQ.nXUqEGpeeNYy8q3wCHD5ImocO1PQdFgorHJ6LJ4vFNG1V86VbMyMb6qWpBzbXzfcvm7RMs3yv2fvX9u0Bvb3b7_AnT4K2T7zSKMcfgmTmmhTQn5AZueMOIeKhlrUVr1lUhCEf_rCXUepebj_MxL5WLRqv1u5K9qeiv1LuyBNZF2T46toY8n34J6mGmlPKP5sz0aiW-MjbsNJdFZcWGpD2VBc7St5nSOdyi8a6rWj-rxgVQVu5ZG1CxKICTfQwxaPSDH8R6qf9QTJZWdU5mk2IPlU8axK7aJtptmgGyOVOlbdiZ8BMvJKzNskQe1wHRNH42Z0P9SE4uIQHCPyMpSwXw"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "98"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Resource not found — verify the App ID or Installation ID\"}"
+      }
+    },
+    {
+      "name": "github_app_invalid_pem",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0018"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "4895308cbdf5b216edd7408003478e7dca62fde70887f30b40c173b42860a5fa"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"github\",\"fields\":{\"authMode\":\"app\",\"appId\":\"12345\",\"privateKey\":\"not-a-pem\",\"installationId\":\"67890\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "104"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Invalid private key — ensure the PEM key matches the GitHub App\"}"
+      }
+    },
+    {
+      "name": "hubspot_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0019"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "52ba482753b79e54f7643ee79f84b888cd835a6deb74534b144e583beed0ae57"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"hubspot\",\"fields\":{\"apiKey\":\"pat-na1-invented-0000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZXN1bHRzIjpbXX0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/owners/?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented-0000001"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "hubspot_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0020"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d1877339a06d39f9f74cacc30253586bec9ebc45a217462c727596bb3f7f56c2"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"hubspot\",\"fields\":{\"apiKey\":\"pat-na1-invented-0000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/owners/?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented-0000001"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "102"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your HubSpot Private App Token\"}"
+      }
+    },
+    {
+      "name": "hubspot_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0021"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "013d92f09e72c77a48af2d07a69a063ca0b529d3b23fd5d52df587cc5babd295"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"hubspot\",\"fields\":{\"apiKey\":\"pat-na1-invented-0000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiRm9yYmlkZGVuIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/owners/?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented-0000001"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "115"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Token lacks the CRM Owners: Read scope — Private App must include CRM read\"}"
+      }
+    },
+    {
+      "name": "hubspot_ratelimit_429",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0022"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "83e938bb7ec970626a611bc33697b74c6b42c281cb00bb37c33872c3a18b8343"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"hubspot\",\"fields\":{\"apiKey\":\"pat-na1-invented-0000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "statusText": "Too Many Requests",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiVG9vIE1hbnkgUmVxdWVzdHMifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/owners/?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented-0000001"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "80"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by HubSpot — retry shortly\"}"
+      }
+    },
+    {
+      "name": "hubspot_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0023"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "3dc109d4f33d339638052eff89710813a910b0c9bb718caacc24390c8e67d5ab"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"hubspot\",\"fields\":{\"apiKey\":\"pat-na1-invented-0000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/owners/?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented-0000001"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "198"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"HubSpot test failed: HTTP-Code: 500\\nMessage: An error occurred.\\nBody: {\\\"error\\\":\\\"Internal Server Error\\\"}\\nHeaders: {\\\"content-type\\\":\\\"application/json\\\"}\"}"
+      }
+    },
+    {
+      "name": "hubspot_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0024"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "9e8e3ec944e55fbe0279d1e2830438fbc702adbac68ead3cfef5caed9dadddd0"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"hubspot\",\"fields\":{\"apiKey\":\"pat-na1-invented-0000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/owners/?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented-0000001"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "80"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach HubSpot — check network\"}"
+      }
+    },
+    {
+      "name": "intercom_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0025"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "14554ba3fedd089d465a9c4104473d9a09a5bdfca92ed8d671324de69b617079"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"intercom\",\"fields\":{\"accessToken\":\"dG9rOmludmVudGVkXzAwMDE=\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjEiLCJ0eXBlIjoiYWRtaW4ifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "intercom_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0026"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8259d955a796af201dff4023e407e5dffdaaf1c5ca57ba2bf079fdee549c8fb8"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"intercom\",\"fields\":{\"accessToken\":\"dG9rOmludmVudGVkXzAwMDE=\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "98"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Intercom access token\"}"
+      }
+    },
+    {
+      "name": "intercom_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0027"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "880b8e539582ab46f780664b6c1f12f1bbc2ca3f4e312c03d9adea288ef70a32"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"intercom\",\"fields\":{\"accessToken\":\"dG9rOmludmVudGVkXzAwMDE=\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvcnMiOlt7Im1lc3NhZ2UiOiJGb3JiaWRkZW4ifV19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the token may lack required permissions\"}"
+      }
+    },
+    {
+      "name": "intercom_not_found_404",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0028"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "48285c83a5f220648bfb81eeb2f387aec8a11203221cb3af254a5800c629bf19"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"intercom\",\"fields\":{\"accessToken\":\"dG9rOmludmVudGVkXzAwMDE=\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvcnMiOlt7Im1lc3NhZ2UiOiJOb3QgRm91bmQifV19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "111"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Admin not found — verify the token is for an active Intercom workspace\"}"
+      }
+    },
+    {
+      "name": "intercom_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0029"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "703622c72c52ee15a664de442596a90612ed8a8e51c30d938bc3cd3f478cb82e"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"intercom\",\"fields\":{\"accessToken\":\"dG9rOmludmVudGVkXzAwMDE=\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        },
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        },
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "129"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Intercom test failed: Status code: 500\\nBody: {\\n  \\\"error\\\": \\\"Internal Server Error\\\"\\n}\"}"
+      }
+    },
+    {
+      "name": "intercom_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0030"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "2e8f32d97ec89af8776a7747d8a7f6ff2c1b0cf361b9420e2af8f13b37327b94"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"intercom\",\"fields\":{\"accessToken\":\"dG9rOmludmVudGVkXzAwMDE=\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        },
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        },
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.intercom.io/me",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "authorization",
+              "Bearer dG9rOmludmVudGVkXzAwMDE="
+            ],
+            [
+              "intercom-version",
+              "2.11"
+            ],
+            [
+              "user-agent",
+              "intercom-client/7.1.0"
+            ],
+            [
+              "x-fern-language",
+              "JavaScript"
+            ],
+            [
+              "x-fern-runtime",
+              "node"
+            ],
+            [
+              "x-fern-runtime-version",
+              "22.0.0"
+            ],
+            [
+              "x-fern-sdk-name",
+              "intercom-client"
+            ],
+            [
+              "x-fern-sdk-version",
+              "7.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "97"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Intercom — check your network connection\"}"
+      }
+    },
+    {
+      "name": "jira_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0031"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "16fe6acd4a965f4111f0c0036fdcd82064e06a77db47cf58f608c6eab534a160"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"jira\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2NvdW50SWQiOiJ1MSJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/rest/api/3/myself",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "jira_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0032"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "578e76ce5d8baf7d8da078f222b00f74884a4abd4e014304e3d3bc24ac501bea"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"jira\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/rest/api/3/myself",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your email and API token\"}"
+      }
+    },
+    {
+      "name": "jira_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0033"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "807801435d1cf93b592ce04a43cec2adf6bff9b564eace39f1feb2a9b3f18bcd"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"jira\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvck1lc3NhZ2VzIjpbIkZvcmJpZGRlbiJdfQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/rest/api/3/myself",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "100"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the API token may lack required permissions\"}"
+      }
+    },
+    {
+      "name": "jira_not_found_404",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0034"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "2c6b284829e3154f5892a79f89af4af00699508737e13a20db08600f87633ddb"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"jira\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvck1lc3NhZ2VzIjpbIk5vdCBGb3VuZCJdfQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/rest/api/3/myself",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "89"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Domain not found — verify your Jira Cloud domain\"}"
+      }
+    },
+    {
+      "name": "jira_bad_domain",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0035"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "17470b74df3c93a0dd79b7b41d0f6edb14b890c15aac16226416a89269b8f6de"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"jira\",\"fields\":{\"domain\":\"evil.example.com\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "129"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Invalid domain — must be a valid *.atlassian.net hostname (e.g. mycompany.atlassian.net)\"}"
+      }
+    },
+    {
+      "name": "jira_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0036"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "fb462a25cf588c09d2828a69b7d01899efc9498d9c60466b91d317d271e3612b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"jira\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/rest/api/3/myself",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "138"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Jira test failed: Request failed: 500 Internal Server Error - {\\\"error\\\":\\\"Internal Server Error\\\"}\"}"
+      }
+    },
+    {
+      "name": "jira_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0037"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "bb2f9fba55504c32439d2519b38f46a6b29fa1d0ab5f637755521f8f62633d8f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"jira\",\"fields\":{\"domain\":\"myco.atlassian.net\",\"email\":\"user@example.com\",\"apiToken\":\"at_invented_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://myco.atlassian.net/rest/api/3/myself",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic dXNlckBleGFtcGxlLmNvbTphdF9pbnZlbnRlZF8wMDAx"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "93"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Jira — check your domain and network\"}"
+      }
+    },
+    {
+      "name": "linear_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0038"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "1508dee638b6b96ea23fa2715d1d62c773cdcf5f843ba9434b816eaa356bfc09"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"linear\",\"fields\":{\"apiKey\":\"lin_api_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7InZpZXdlciI6eyJpZCI6InUxIiwibmFtZSI6IlRlc3QiLCJlbWFpbCI6InRAZS5jb20ifX19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented_000000000001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIHF1ZXJ5IHZpZXdlciB7XG4gIHZpZXdlciB7XG4gICAgLi4uVXNlclxuICB9XG59XG4gICAgZnJhZ21lbnQgVXNlciBvbiBVc2VyIHtcbiAgX190eXBlbmFtZVxuICBkZXNjcmlwdGlvblxuICBjcmVhdGVkSXNzdWVDb3VudFxuICBhdmF0YXJVcmxcbiAgYXZhdGFyQmFja2dyb3VuZENvbG9yXG4gIHN0YXR1c0Vtb2ppXG4gIGluaXRpYWxzXG4gIGxhc3RTZWVuXG4gIGRpc2FibGVSZWFzb25cbiAgaWRcbiAgY3JlYXRlZEF0XG4gIHN0YXR1c0xhYmVsXG4gIHN0YXR1c1VudGlsQXRcbiAgZ2l0SHViVXNlcklkXG4gIGRpc3BsYXlOYW1lXG4gIGVtYWlsXG4gIG5hbWVcbiAgdGl0bGVcbiAgdGltZXpvbmVcbiAgdXJsXG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG4gIGFjdGl2ZVxuICBpc0Fzc2lnbmFibGVcbiAgaXNNZW50aW9uYWJsZVxuICBndWVzdFxuICBhZG1pblxuICBvd25lclxuICBpc01lXG4gIGFwcFxuICBzdXBwb3J0c0FnZW50U2Vzc2lvbnNcbiAgY2FuQWNjZXNzQW55UHVibGljVGVhbVxuICBjYWxlbmRhckhhc2hcbiAgaW52aXRlSGFzaFxufSIsInZhcmlhYmxlcyI6e319"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "linear_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0039"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "1d0ea09f9fa767d8f898a59bacaf44daf39df7f66ff3381add90a11c39c834d9"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"linear\",\"fields\":{\"apiKey\":\"lin_api_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented_000000000001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIHF1ZXJ5IHZpZXdlciB7XG4gIHZpZXdlciB7XG4gICAgLi4uVXNlclxuICB9XG59XG4gICAgZnJhZ21lbnQgVXNlciBvbiBVc2VyIHtcbiAgX190eXBlbmFtZVxuICBkZXNjcmlwdGlvblxuICBjcmVhdGVkSXNzdWVDb3VudFxuICBhdmF0YXJVcmxcbiAgYXZhdGFyQmFja2dyb3VuZENvbG9yXG4gIHN0YXR1c0Vtb2ppXG4gIGluaXRpYWxzXG4gIGxhc3RTZWVuXG4gIGRpc2FibGVSZWFzb25cbiAgaWRcbiAgY3JlYXRlZEF0XG4gIHN0YXR1c0xhYmVsXG4gIHN0YXR1c1VudGlsQXRcbiAgZ2l0SHViVXNlcklkXG4gIGRpc3BsYXlOYW1lXG4gIGVtYWlsXG4gIG5hbWVcbiAgdGl0bGVcbiAgdGltZXpvbmVcbiAgdXJsXG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG4gIGFjdGl2ZVxuICBpc0Fzc2lnbmFibGVcbiAgaXNNZW50aW9uYWJsZVxuICBndWVzdFxuICBhZG1pblxuICBvd25lclxuICBpc01lXG4gIGFwcFxuICBzdXBwb3J0c0FnZW50U2Vzc2lvbnNcbiAgY2FuQWNjZXNzQW55UHVibGljVGVhbVxuICBjYWxlbmRhckhhc2hcbiAgaW52aXRlSGFzaFxufSIsInZhcmlhYmxlcyI6e319"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "84"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your API key\"}"
+      }
+    },
+    {
+      "name": "linear_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0040"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "3767fb5c7f5f78e24fa8bbc9bd2ea18ab9bff1d4e95d99360d16054f220f1260"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"linear\",\"fields\":{\"apiKey\":\"lin_api_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvcnMiOlt7Im1lc3NhZ2UiOiJGb3JiaWRkZW4ifV19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented_000000000001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIHF1ZXJ5IHZpZXdlciB7XG4gIHZpZXdlciB7XG4gICAgLi4uVXNlclxuICB9XG59XG4gICAgZnJhZ21lbnQgVXNlciBvbiBVc2VyIHtcbiAgX190eXBlbmFtZVxuICBkZXNjcmlwdGlvblxuICBjcmVhdGVkSXNzdWVDb3VudFxuICBhdmF0YXJVcmxcbiAgYXZhdGFyQmFja2dyb3VuZENvbG9yXG4gIHN0YXR1c0Vtb2ppXG4gIGluaXRpYWxzXG4gIGxhc3RTZWVuXG4gIGRpc2FibGVSZWFzb25cbiAgaWRcbiAgY3JlYXRlZEF0XG4gIHN0YXR1c0xhYmVsXG4gIHN0YXR1c1VudGlsQXRcbiAgZ2l0SHViVXNlcklkXG4gIGRpc3BsYXlOYW1lXG4gIGVtYWlsXG4gIG5hbWVcbiAgdGl0bGVcbiAgdGltZXpvbmVcbiAgdXJsXG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG4gIGFjdGl2ZVxuICBpc0Fzc2lnbmFibGVcbiAgaXNNZW50aW9uYWJsZVxuICBndWVzdFxuICBhZG1pblxuICBvd25lclxuICBpc01lXG4gIGFwcFxuICBzdXBwb3J0c0FnZW50U2Vzc2lvbnNcbiAgY2FuQWNjZXNzQW55UHVibGljVGVhbVxuICBjYWxlbmRhckhhc2hcbiAgaW52aXRlSGFzaFxufSIsInZhcmlhYmxlcyI6e319"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "98"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the API key may lack required permissions\"}"
+      }
+    },
+    {
+      "name": "linear_bad_prefix",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0041"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "06d085c5b33269722bbad5c6e646e17faec761e85dbdea26d497fd1feb819a80"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"linear\",\"fields\":{\"apiKey\":\"bad_prefix_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "71"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"API key must start with lin_api_\"}"
+      }
+    },
+    {
+      "name": "linear_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0042"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "1e35c50248990fa39a981df7a5c344d462c0750c0a76827c1f7efcd57d781dd4"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"linear\",\"fields\":{\"apiKey\":\"lin_api_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented_000000000001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIHF1ZXJ5IHZpZXdlciB7XG4gIHZpZXdlciB7XG4gICAgLi4uVXNlclxuICB9XG59XG4gICAgZnJhZ21lbnQgVXNlciBvbiBVc2VyIHtcbiAgX190eXBlbmFtZVxuICBkZXNjcmlwdGlvblxuICBjcmVhdGVkSXNzdWVDb3VudFxuICBhdmF0YXJVcmxcbiAgYXZhdGFyQmFja2dyb3VuZENvbG9yXG4gIHN0YXR1c0Vtb2ppXG4gIGluaXRpYWxzXG4gIGxhc3RTZWVuXG4gIGRpc2FibGVSZWFzb25cbiAgaWRcbiAgY3JlYXRlZEF0XG4gIHN0YXR1c0xhYmVsXG4gIHN0YXR1c1VudGlsQXRcbiAgZ2l0SHViVXNlcklkXG4gIGRpc3BsYXlOYW1lXG4gIGVtYWlsXG4gIG5hbWVcbiAgdGl0bGVcbiAgdGltZXpvbmVcbiAgdXJsXG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG4gIGFjdGl2ZVxuICBpc0Fzc2lnbmFibGVcbiAgaXNNZW50aW9uYWJsZVxuICBndWVzdFxuICBhZG1pblxuICBvd25lclxuICBpc01lXG4gIGFwcFxuICBzdXBwb3J0c0FnZW50U2Vzc2lvbnNcbiAgY2FuQWNjZXNzQW55UHVibGljVGVhbVxuICBjYWxlbmRhckhhc2hcbiAgaW52aXRlSGFzaFxufSIsInZhcmlhYmxlcyI6e319"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "108"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Linear test failed: GraphQL Error (Code: 500) - Internal Server Error\"}"
+      }
+    },
+    {
+      "name": "linear_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0043"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6507f3c9ddcf941359fedbbb12fba6be8a9e9716d67d7924e12d5a6dac965f90"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"linear\",\"fields\":{\"apiKey\":\"lin_api_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented_000000000001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIHF1ZXJ5IHZpZXdlciB7XG4gIHZpZXdlciB7XG4gICAgLi4uVXNlclxuICB9XG59XG4gICAgZnJhZ21lbnQgVXNlciBvbiBVc2VyIHtcbiAgX190eXBlbmFtZVxuICBkZXNjcmlwdGlvblxuICBjcmVhdGVkSXNzdWVDb3VudFxuICBhdmF0YXJVcmxcbiAgYXZhdGFyQmFja2dyb3VuZENvbG9yXG4gIHN0YXR1c0Vtb2ppXG4gIGluaXRpYWxzXG4gIGxhc3RTZWVuXG4gIGRpc2FibGVSZWFzb25cbiAgaWRcbiAgY3JlYXRlZEF0XG4gIHN0YXR1c0xhYmVsXG4gIHN0YXR1c1VudGlsQXRcbiAgZ2l0SHViVXNlcklkXG4gIGRpc3BsYXlOYW1lXG4gIGVtYWlsXG4gIG5hbWVcbiAgdGl0bGVcbiAgdGltZXpvbmVcbiAgdXJsXG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG4gIGFjdGl2ZVxuICBpc0Fzc2lnbmFibGVcbiAgaXNNZW50aW9uYWJsZVxuICBndWVzdFxuICBhZG1pblxuICBvd25lclxuICBpc01lXG4gIGFwcFxuICBzdXBwb3J0c0FnZW50U2Vzc2lvbnNcbiAgY2FuQWNjZXNzQW55UHVibGljVGVhbVxuICBjYWxlbmRhckhhc2hcbiAgaW52aXRlSGFzaFxufSIsInZhcmlhYmxlcyI6e319"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "95"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Linear — check your network connection\"}"
+      }
+    },
+    {
+      "name": "notion_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0044"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "4c030582a2980c011125d115498cf1c616d3c88bb54df7cbc716b9525c59b2ea"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"notion\",\"fields\":{\"token\":\"secret_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJ1c2VyIiwiaWQiOiJ1MSJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.notion.com/v1/users/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer secret_invented_000000000001"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "notion_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0045"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f1cff690b8584ff938c724b6f6be6a61956603714d29ca69cfadc72ee486aabe"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"notion\",\"fields\":{\"token\":\"secret_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.notion.com/v1/users/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer secret_invented_000000000001"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "94"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your integration token\"}"
+      }
+    },
+    {
+      "name": "notion_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0046"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "017c87bdb37abd3eb0525acf53c61585782d6a83e5253c84ee266c165a11089a"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"notion\",\"fields\":{\"token\":\"secret_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJlcnJvciIsInN0YXR1cyI6NDAzLCJjb2RlIjoicmVzdHJpY3RlZF9yZXNvdXJjZSIsIm1lc3NhZ2UiOiJGb3JiaWRkZW4ifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.notion.com/v1/users/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer secret_invented_000000000001"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "97"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the token may lack required capabilities\"}"
+      }
+    },
+    {
+      "name": "notion_not_found_404",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0047"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8179a79ea4e8ac55151c93454d76f8887e80958356967baac1cd62345c007aa4"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"notion\",\"fields\":{\"token\":\"secret_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJlcnJvciIsInN0YXR1cyI6NDA0LCJjb2RlIjoib2JqZWN0X25vdF9mb3VuZCIsIm1lc3NhZ2UiOiJOb3QgRm91bmQifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.notion.com/v1/users/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer secret_invented_000000000001"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "112"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Integration not found — verify the token is for an existing integration\"}"
+      }
+    },
+    {
+      "name": "notion_bad_prefix",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0048"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "bbcafb07d195fa5a1d3a8fa2878e22ceaca53dba8f770010ac5aaa726ac4790f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"notion\",\"fields\":{\"token\":\"bad_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "118"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Token must start with secret_ (classic integrations) or ntn_ (new integrations)\"}"
+      }
+    },
+    {
+      "name": "notion_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0049"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "08233a18363823f29079d58acdc256fda76a51ff6d391d6ec31e6e971e292943"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"notion\",\"fields\":{\"token\":\"secret_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.notion.com/v1/users/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer secret_invented_000000000001"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "104"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Notion test failed: Request to Notion API failed with status: 500\"}"
+      }
+    },
+    {
+      "name": "notion_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0050"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8b5f43baf815984c36589188ac6e880a7d6de14ca3e84e3d7226e9f402a06ec3"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"notion\",\"fields\":{\"token\":\"secret_invented_000000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.notion.com/v1/users/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer secret_invented_000000000001"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "95"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Notion — check your network connection\"}"
+      }
+    },
+    {
+      "name": "slack_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0051"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "a6563829a8a3001f818c942060356747a0e10c1b71ba0e9024164a72f5081f00"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"slack\",\"fields\":{\"botToken\":\"xoxb-invented-0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXNlcl9pZCI6IlUxIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/auth.test",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-0000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "slack_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0052"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "964019c6c265df981953140b5e5378456863afede3ef6b34e213e6b5f6810b12"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"slack\",\"fields\":{\"botToken\":\"xoxb-invented-0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/auth.test",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-0000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "92"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Slack bot token\"}"
+      }
+    },
+    {
+      "name": "slack_invalid_auth_200",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0053"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "c350b699a028039ed9a06f1d2c135b4e7d6369c1c072ba066361910761934c6f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"slack\",\"fields\":{\"botToken\":\"xoxb-invented-0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6ZmFsc2UsImVycm9yIjoiaW52YWxpZF9hdXRoIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/auth.test",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-0000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "92"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Slack bot token\"}"
+      }
+    },
+    {
+      "name": "slack_missing_scope_200",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0054"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "4050ed57f949cf25769390856fb7ecbdb65b6b5e2e52e16f81a4daa489df0867"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"slack\",\"fields\":{\"botToken\":\"xoxb-invented-0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6ZmFsc2UsImVycm9yIjoibWlzc2luZ19zY29wZSJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/auth.test",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-0000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "107"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Token lacks required scopes — verify your Slack app has bot scopes\"}"
+      }
+    },
+    {
+      "name": "slack_bad_prefix",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0055"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "3807acfd580c12e163920d2b4f171a14683b5e65f4c768dab6d1bf465b3284fa"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"slack\",\"fields\":{\"botToken\":\"xoxp-invented-0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "92"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Slack bot token\"}"
+      }
+    },
+    {
+      "name": "slack_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0056"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "14070ff923afc25c6fcd05c149063e9280b2279ae4a778e4638a25c0ab8b5b89"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"slack\",\"fields\":{\"botToken\":\"xoxb-invented-0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/auth.test",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-0000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "107"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Slack test failed: An HTTP protocol error occurred: statusCode = 500\"}"
+      }
+    },
+    {
+      "name": "slack_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0057"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "a1bd04d168c2564dd8194bfb3d48a2e31397f098bd2d01552ea1f21675c71e53"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"slack\",\"fields\":{\"botToken\":\"xoxb-invented-0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/auth.test",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-0000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "78"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Slack — check network\"}"
+      }
+    },
+    {
+      "name": "stripe_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0058"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "a992ccbf0907571cf55a392ab3b70c3415359d1db635eb3d1c6dcf0a4ea0caca"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"stripe\",\"fields\":{\"apiKey\":\"sk_test_invented_000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJsaXN0IiwiZGF0YSI6W119"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "stripe_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0059"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "e12b8534fc4f886d58ebd76beaaeabbf2108f1ef4bea205e43846bd91655c6da"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"stripe\",\"fields\":{\"apiKey\":\"sk_test_invented_000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJ0eXBlIjoiaW52YWxpZF9yZXF1ZXN0X2Vycm9yIiwibWVzc2FnZSI6IkludmFsaWQgQVBJIEtleSJ9fQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "91"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Stripe API key\"}"
+      }
+    },
+    {
+      "name": "stripe_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0060"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "84199a96cda87b2ae1cd8d560457c131b480e1dbc221ca42e5d2cde1b47b502f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"stripe\",\"fields\":{\"apiKey\":\"sk_test_invented_000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJ0eXBlIjoicGVybWlzc2lvbl9lcnJvciIsIm1lc3NhZ2UiOiJObyBwZXJtIn19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "114"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"API key lacks the Customers: Read scope — restricted keys must include it\"}"
+      }
+    },
+    {
+      "name": "stripe_bad_prefix",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0061"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f400a47fbd42511589915f733ed109bbe8a173669ad70d21905ac7f04dacc45d"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"stripe\",\"fields\":{\"apiKey\":\"bad_stripe_0000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "91"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Stripe API key\"}"
+      }
+    },
+    {
+      "name": "stripe_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0062"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "0b0349c06f000c94e1ddd72439badae2eee800411136a7aa7f4b98411938579f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"stripe\",\"fields\":{\"apiKey\":\"sk_test_invented_000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6IlNlcnZlciBlcnJvciJ9fQ=="
+        },
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6IlNlcnZlciBlcnJvciJ9fQ=="
+        },
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6IlNlcnZlciBlcnJvciJ9fQ=="
+        },
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6IlNlcnZlciBlcnJvciJ9fQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "71"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Stripe test failed: Server error\"}"
+      }
+    },
+    {
+      "name": "stripe_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g3-0063"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6a56629728508cdca30bc2a5edb4b41c079ed49b5cdeec75fe1d956dbe8af9a1"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"stripe\",\"fields\":{\"apiKey\":\"sk_test_invented_000000001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        },
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        },
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        },
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented_000000001"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "79"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Stripe — check network\"}"
+      }
+    }
+  ]
+}

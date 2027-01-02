@@ -1,0 +1,1129 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g7",
+  "component": "cohere.cohere_embed",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_embed",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "odd_missing_texts",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): texts: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "texts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordinary_special_text_json",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"Café 🚀 \\\\\\\"a&b/c%20\\\\\\\"\\\\nline2\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJDYWbDqSDwn5qAIFwiYSZiL2MlMjBcIlxubGluZTIiXSwibW9kZWwiOiJlbWJlZC12NC4wIiwiaW5wdXRfdHlwZSI6InNlYXJjaF9kb2N1bWVudCIsImVtYmVkZGluZ190eXBlcyI6WyJmbG9hdCJdfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"model\":\"embed-english-v3.0\",\"inputType\":\"search_query\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLWVuZ2xpc2gtdjMuMCIsImlucHV0X3R5cGUiOiJzZWFyY2hfcXVlcnkiLCJlbWJlZGRpbmdfdHlwZXMiOlsiZmxvYXQiXX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_model_embed-v4_0",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"model\":\"embed-v4.0\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_model_embed-multilingual-v3_0",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"model\":\"embed-multilingual-v3.0\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLW11bHRpbGluZ3VhbC12My4wIiwiaW5wdXRfdHlwZSI6InNlYXJjaF9kb2N1bWVudCIsImVtYmVkZGluZ190eXBlcyI6WyJmbG9hdCJdfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_model_embed-english-light-v3_0",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"model\":\"embed-english-light-v3.0\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLWVuZ2xpc2gtbGlnaHQtdjMuMCIsImlucHV0X3R5cGUiOiJzZWFyY2hfZG9jdW1lbnQiLCJlbWJlZGRpbmdfdHlwZXMiOlsiZmxvYXQiXX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_model_embed-multilingual-light-v3_0",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"model\":\"embed-multilingual-light-v3.0\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLW11bHRpbGluZ3VhbC1saWdodC12My4wIiwiaW5wdXRfdHlwZSI6InNlYXJjaF9kb2N1bWVudCIsImVtYmVkZGluZ190eXBlcyI6WyJmbG9hdCJdfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_inputType_search_document",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"inputType\":\"search_document\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_inputType_classification",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"inputType\":\"classification\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoiY2xhc3NpZmljYXRpb24iLCJlbWJlZGRpbmdfdHlwZXMiOlsiZmxvYXQiXX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_inputType_clustering",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"inputType\":\"clustering\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoiY2x1c3RlcmluZyIsImVtYmVkZGluZ190eXBlcyI6WyJmbG9hdCJdfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_enum_inputType_image",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\",\"inputType\":\"image\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImUxIiwiZW1iZWRkaW5ncyI6eyJmbG9hdCI6W1swLjEsMC4yXV19LCJtZXRhIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjF9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoiaW1hZ2UiLCJlbWJlZGRpbmdfdHlwZXMiOlsiZmxvYXQiXX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"embeddings\":[[0.1,0.2]],\"count\":1}"
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Cohere API error: Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Cohere API error: Too many requests",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Cohere API error: Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Cohere API error: Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of Cohere could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Cohere could not be read: it is not what Cohere documents. Something between the runner and Cohere may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Cohere could not be read: it is not what Cohere documents. Something between the runner and Cohere may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Cohere could not be read: it is not what Cohere documents. Something between the runner and Cohere may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "cohere_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.cohere.com/v2/embed",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer cohere_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZXh0cyI6WyJoZWxsbyJdLCJtb2RlbCI6ImVtYmVkLXY0LjAiLCJpbnB1dF90eXBlIjoic2VhcmNoX2RvY3VtZW50IiwiZW1iZWRkaW5nX3R5cGVzIjpbImZsb2F0Il19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Cohere could not be read: it is not what Cohere documents. Something between the runner and Cohere may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"texts\":\"[\\\"hello\\\"]\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

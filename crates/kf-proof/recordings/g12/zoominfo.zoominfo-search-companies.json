@@ -1,0 +1,763 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g12",
+  "component": "zoominfo.zoominfo-search-companies",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_search",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYXhSZXN1bHRzIjoxLCJ0b3RhbFJlc3VsdHMiOjEsImRhdGEiOlt7ImlkIjoxLCJuYW1lIjoiQWNtZSJ9XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"results\":[{\"id\":1,\"name\":\"Acme\"}],\"totalResults\":1,\"currentPage\":1,\"rpp\":10}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"companyName\":\"opt-value\",\"industry\":\"opt-value\",\"country\":\"opt-value\",\"state\":\"opt-value\",\"employeeCountMin\":2,\"employeeCountMax\":2,\"revenueMin\":2,\"revenueMax\":2,\"rpp\":2,\"page\":2}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYXhSZXN1bHRzIjoxLCJ0b3RhbFJlc3VsdHMiOjEsImRhdGEiOlt7ImlkIjoxLCJuYW1lIjoiQWNtZSJ9XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjIsInBhZ2UiOjIsImNvbXBhbnlOYW1lIjoib3B0LXZhbHVlIiwiaW5kdXN0cnlLZXl3b3JkcyI6Im9wdC12YWx1ZSIsImNvdW50cnkiOiJvcHQtdmFsdWUiLCJzdGF0ZSI6Im9wdC12YWx1ZSIsImVtcGxveWVlUmFuZ2VNaW4iOiIyIiwiZW1wbG95ZWVSYW5nZU1heCI6IjIiLCJyZXZlbnVlTWluIjoyLCJyZXZlbnVlTWF4IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"results\":[{\"id\":1,\"name\":\"Acme\"}],\"totalResults\":1,\"currentPage\":2,\"rpp\":2}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"companyName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYXhSZXN1bHRzIjoxLCJ0b3RhbFJlc3VsdHMiOjEsImRhdGEiOlt7ImlkIjoxLCJuYW1lIjoiQWNtZSJ9XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxLCJjb21wYW55TmFtZSI6IkNhZsOpIPCfmoAgXCJhJmIvYyUyMFwiXG5saW5lMiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"results\":[{\"id\":1,\"name\":\"Acme\"}],\"totalResults\":1,\"currentPage\":1,\"rpp\":10}"
+      }
+    },
+    {
+      "name": "odd_invalid_companyName",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"companyName\":12345}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): companyName: Invalid input: expected string, received number",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "companyName"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "ZoomInfo authentication failed — verify the username, client ID, and private key are correct. Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of ZoomInfo could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of ZoomInfo could not be read: it is not what ZoomInfo documents. Something between the runner and ZoomInfo may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of ZoomInfo could not be read: it is not what ZoomInfo documents. Something between the runner and ZoomInfo may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of ZoomInfo could not be read: it is not what ZoomInfo documents. Something between the runner and ZoomInfo may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZOOMINFO_PKI",
+        "creds": {
+          "username": "ada@example.com",
+          "clientId": "zi_cid",
+          "accessToken": "zi_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.zoominfo.com/search/company",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zi_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJycHAiOjEwLCJwYWdlIjoxfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of ZoomInfo could not be read: it is not what ZoomInfo documents. Something between the runner and ZoomInfo may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "ZoominfoSearchCompaniesComponent: expected ZOOMINFO_PKI, got WRONG_AUTH_TYPE",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

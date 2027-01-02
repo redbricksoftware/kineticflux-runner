@@ -1,0 +1,181 @@
+{
+  "formatVersion": 1,
+  "componentId": "shopware.shopware_list_orders",
+  "vendor": "shopware",
+  "vendorDisplayName": "Shopware",
+  "vendorIcon": "ShoppingCart",
+  "componentName": "shopware_list_orders",
+  "displayName": "List Orders",
+  "description": "List orders from your Shopware store",
+  "icon": "ShoppingCart",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 3,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": true,
+      "summary": "The step works with the Admin API of Shopware. The connection needs a Secret Access Key.",
+      "details": "Shopware refused every request, because the connection had no access token. It now gets one for the Access Key ID and the Secret Access Key of an integration. Add the Secret Access Key to your Shopware connection. In Shopware you find both under Settings > System > Integrations. No input/output contract change.",
+      "releasedAt": "2026-12-22"
+    },
+    {
+      "version": 3,
+      "breaking": true,
+      "summary": "Total is the number of all orders.",
+      "details": "Until now it was the number of orders on the page. If you used it for that, take the length of the list.",
+      "releasedAt": "2026-12-23"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "baseUrl",
+    "pathSuffix": "/api",
+    "prependHttps": false
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "POST",
+    "pathTemplate": "/search/order",
+    "pathParams": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "json",
+      "fields": {
+        "limit": {
+          "from": "input",
+          "name": "limit",
+          "default": 10,
+          "omitIfEmpty": false
+        },
+        "page": {
+          "from": "input",
+          "name": "page",
+          "default": 1,
+          "omitIfEmpty": false
+        },
+        "total-count-mode": {
+          "from": "literal",
+          "value": 1
+        }
+      },
+      "omitNullOrUndefined": true
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.data"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": "Shopware Admin API /search/order uses POST strictly for read-only search queries."
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Shopware Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Limit",
+      "required": false,
+      "default": null,
+      "info": "Maximum number of orders to return (default: 25).",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "page",
+      "type": "NUMBER",
+      "displayName": "Page",
+      "required": false,
+      "default": null,
+      "info": "Page number for pagination (default: 1).",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "orders",
+      "displayName": "Orders",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "total",
+      "displayName": "Total",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.total"
+      ],
+      "value": null,
+      "fallbackCountOf": "$.data",
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

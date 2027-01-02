@@ -1,0 +1,1990 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "69ec52683570b3dd6e6c3c49f62497716c74210e",
+  "group": "g3",
+  "component": "slack.slack_upload_file",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_upload_three_steps",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS9BQkMiLCJmaWxlX2lkIjoiRjEyM0FCQzQ1NiJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjEyM0FCQzQ1NiIsInRpdGxlIjoiYS50eHQifV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/ABC",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMTIzQUJDNDU2JTIyJTJDJTIydGl0bGUlMjIlM0ElMjJhLnR4dCUyMiU3RCU1RCZjaGFubmVsX2lkPUMxMjNBQkM0NTY="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"fileId\":\"F123ABC456\",\"files\":[{\"fileId\":\"F123ABC456\"}]}"
+      }
+    },
+    {
+      "name": "odd_missing_file",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): file: Invalid input: expected object, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "file"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordinary_upload_multi_channel",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C111, C222, C333\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS8xIiwiZmlsZV9pZCI6IkYxIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjEiLCJ0aXRsZSI6ImEudHh0IiwicGVybWFsaW5rIjoiaHR0cHM6Ly9hY21lLnNsYWNrLmNvbS9maWxlcy9GMSJ9XX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS8yIiwiZmlsZV9pZCI6IkYyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjIiLCJ0aXRsZSI6ImEudHh0IiwicGVybWFsaW5rIjoiaHR0cHM6Ly9hY21lLnNsYWNrLmNvbS9maWxlcy9GMiJ9XX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS8zIiwiZmlsZV9pZCI6IkYzIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjMiLCJ0aXRsZSI6ImEudHh0IiwicGVybWFsaW5rIjoiaHR0cHM6Ly9hY21lLnNsYWNrLmNvbS9maWxlcy9GMyJ9XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMSUyMiUyQyUyMnRpdGxlJTIyJTNBJTIyYS50eHQlMjIlN0QlNUQmY2hhbm5lbF9pZD1DMTEx"
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMiUyMiUyQyUyMnRpdGxlJTIyJTNBJTIyYS50eHQlMjIlN0QlNUQmY2hhbm5lbF9pZD1DMjIy"
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/3",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMyUyMiUyQyUyMnRpdGxlJTIyJTNBJTIyYS50eHQlMjIlN0QlNUQmY2hhbm5lbF9pZD1DMzMz"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"fileId\":\"F1\",\"permalink\":\"https://acme.slack.com/files/F1\",\"files\":[{\"fileId\":\"F1\",\"permalink\":\"https://acme.slack.com/files/F1\"},{\"fileId\":\"F2\",\"permalink\":\"https://acme.slack.com/files/F2\"},{\"fileId\":\"F3\",\"permalink\":\"https://acme.slack.com/files/F3\"}]}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\",\"initialComment\":\"opt-value\",\"threadTs\":\"opt-value\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS9BQkMiLCJmaWxlX2lkIjoiRjEyM0FCQzQ1NiJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjEyM0FCQzQ1NiIsInRpdGxlIjoiYS50eHQifV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/ABC",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMTIzQUJDNDU2JTIyJTJDJTIydGl0bGUlMjIlM0ElMjJhLnR4dCUyMiU3RCU1RCZjaGFubmVsX2lkPUMxMjNBQkM0NTYmaW5pdGlhbF9jb21tZW50PW9wdC12YWx1ZSZ0aHJlYWRfdHM9b3B0LXZhbHVl"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"fileId\":\"F123ABC456\",\"files\":[{\"fileId\":\"F123ABC456\"}]}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS9BQkMiLCJmaWxlX2lkIjoiRjEyM0FCQzQ1NiJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjEyM0FCQzQ1NiIsInRpdGxlIjoiYS50eHQifV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9Q2FmJUMzJUE5JTIwJUYwJTlGJTlBJTgwJTIwJTIyYSUyNmIlMkZjJTI1MjAlMjIlMEFsaW5lMiZsZW5ndGg9Mw=="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/ABC",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMTIzQUJDNDU2JTIyJTJDJTIydGl0bGUlMjIlM0ElMjJDYWYlQzMlQTklMjAlRjAlOUYlOUElODAlMjAlNUMlMjJhJTI2YiUyRmMlMjUyMCU1QyUyMiU1Q25saW5lMiUyMiU3RCU1RCZjaGFubmVsX2lkPUMxMjNBQkM0NTY="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"fileId\":\"F123ABC456\",\"files\":[{\"fileId\":\"F123ABC456\"}]}"
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "HTTP 401",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "rate_limited",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Retry header did not contain a valid timeout (url: https://slack.com/api/files.getUploadURLExternal, retry-after header: Thu, 01 Jan 2026 00:00:05 GMT)",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "HTTP 500",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_slack_ok_false",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6ZmFsc2UsImVycm9yIjoiY2hhbm5lbF9ub3RfZm91bmQifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "channel_not_found",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "err_partial_1_of_3",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C111, C222, C333\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS8xIiwiZmlsZV9pZCI6IkYxIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjEiLCJ0aXRsZSI6ImEudHh0In1dfQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6ZmFsc2UsImVycm9yIjoiY2hhbm5lbF9ub3RfZm91bmQifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMSUyMiUyQyUyMnRpdGxlJTIyJTNBJTIyYS50eHQlMjIlN0QlNUQmY2hhbm5lbF9pZD1DMTEx"
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The file is in C111 (F1). The upload to C222 failed, and C333 was not tried: channel_not_found",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "err_partial_1_of_4",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C111, C222, C333, C444\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS8xIiwiZmlsZV9pZCI6IkYxIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjEiLCJ0aXRsZSI6ImEudHh0In1dfQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6ZmFsc2UsImVycm9yIjoiY2hhbm5lbF9ub3RfZm91bmQifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMSUyMiUyQyUyMnRpdGxlJTIyJTNBJTIyYS50eHQlMjIlN0QlNUQmY2hhbm5lbF9pZD1DMTEx"
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The file is in C111 (F1). The upload to C222 failed, and C333, C444 were not tried: channel_not_found",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "err_partial_2_of_2",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C111, C222\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwidXBsb2FkX3VybCI6Imh0dHBzOi8vZmlsZXMuc2xhY2suY29tL3VwbG9hZC92MS8xIiwiZmlsZV9pZCI6IkYxIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ]
+          ],
+          "bodyBase64": "T0sgLSAz"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6dHJ1ZSwiZmlsZXMiOlt7ImlkIjoiRjEiLCJ0aXRsZSI6ImEudHh0In1dfQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvayI6ZmFsc2UsImVycm9yIjoiY2hhbm5lbF9ub3RfZm91bmQifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        },
+        {
+          "method": "POST",
+          "url": "https://files.slack.com/upload/v1/1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "multipart/form-data; boundary=----formdata-undici-000000000000"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "LS0tLS0tZm9ybWRhdGEtdW5kaWNpLTAwMDAwMDAwMDAwMA0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJib2R5IjsgZmlsZW5hbWU9IlVudGl0bGVkIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KYWJjDQotLS0tLS1mb3JtZGF0YS11bmRpY2ktMDAwMDAwMDAwMDAwLS0NCg=="
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.completeUploadExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZXM9JTVCJTdCJTIyaWQlMjIlM0ElMjJGMSUyMiUyQyUyMnRpdGxlJTIyJTNBJTIyYS50eHQlMjIlN0QlNUQmY2hhbm5lbF9pZD1DMTEx"
+        },
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The file is in C111 (F1). The upload to C222 failed: channel_not_found",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Slack could not be read, so the request may have been carried out. Look in Slack before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Slack could not be read, so the request may have been carried out. Look in Slack before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Slack could not be read, so the request may have been carried out. Look in Slack before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Slack could not be read, so the request may have been carried out. Look in Slack before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "BOT_TOKEN",
+        "creds": {
+          "botToken": "xoxb-invented-token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slack.com/api/files.getUploadURLExternal",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer xoxb-invented-token"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "user-agent",
+              "@slack:web-api/8.10.0 node/22.0.0 linux/6.1.0"
+            ]
+          ],
+          "bodyBase64": "ZmlsZW5hbWU9YS50eHQmbGVuZ3RoPTM="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "HTTP 204",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"channels\":\"C123ABC456\",\"filename\":\"a.txt\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType BOT_TOKEN, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

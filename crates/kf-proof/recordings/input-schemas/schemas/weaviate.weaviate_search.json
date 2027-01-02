@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "componentId": "weaviate.weaviate_search",
+  "vendor": "weaviate",
+  "componentName": "weaviate_search",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "className",
+      "mode",
+      "properties",
+      "vector",
+      "query",
+      "alpha",
+      "certainty",
+      "distance",
+      "limit"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "className": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "mode": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "nearVector",
+        "values": [
+          "nearVector",
+          "hybrid"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"nearVector\"|\"hybrid\""
+        }
+      },
+      "properties": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "vector": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "number",
+          "errors": {
+            "type": "Invalid input: expected number, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "query": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "alpha": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "certainty": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "distance": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "limit": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 10,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "refine",
+      "path": "<root>",
+      "canonical": "(v) => v.mode !== 'nearVector' || (v.vector && v.vector.length > 0)",
+      "message": "vector is required for nearVector mode",
+      "source": "src/connectors/weaviate/weaviate-search.component.ts:30"
+    },
+    {
+      "kind": "refine",
+      "path": "<root>",
+      "canonical": "(v) => v.mode !== 'hybrid' || (v.query && v.query.trim() !== '')",
+      "message": "query is required for hybrid mode",
+      "source": "src/connectors/weaviate/weaviate-search.component.ts:33"
+    },
+    {
+      "kind": "refine",
+      "path": "<root>",
+      "canonical": "(v) => !(v.certainty !== undefined && v.certainty !== '' && v.distance !== undefined && v.distance !== '')",
+      "message": "certainty and distance are mutually exclusive",
+      "source": "src/connectors/weaviate/weaviate-search.component.ts:36"
+    }
+  ]
+}

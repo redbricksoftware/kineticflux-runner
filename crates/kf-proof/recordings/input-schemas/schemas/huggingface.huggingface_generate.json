@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "componentId": "huggingface.huggingface_generate",
+  "vendor": "huggingface",
+  "componentName": "huggingface_generate",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "prompt",
+      "model",
+      "maxNewTokens",
+      "temperature",
+      "topP"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "prompt": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "model": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "Qwen/Qwen3-4B-Instruct-2507",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "maxNewTokens": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0"
+        }
+      },
+      "temperature": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "topP": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

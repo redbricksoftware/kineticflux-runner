@@ -1,0 +1,1087 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "core",
+  "component": "core.llm-router",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "openai_ordinary",
+      "kind": "ordinary",
+      "inputs": "{\"inputText\":\"My invoice was charged twice\",\"categories\":[{\"name\":\"billing\",\"description\":\"Billing issues\"},{\"name\":\"support\",\"description\":\"General help\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1wiY2F0ZWdvcnlcIjpcImJpbGxpbmdcIixcImNvbmZpZGVuY2VcIjowLjk1fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTgsImNvbXBsZXRpb25fdG9rZW5zIjoxMn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImJpbGxpbmdcIjogQmlsbGluZyBpc3N1ZXNcbi0gXCJzdXBwb3J0XCI6IEdlbmVyYWwgaGVscFxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6Ik15IGludm9pY2Ugd2FzIGNoYXJnZWQgdHdpY2UifV19"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 18,
+          "outputTokens": 12,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"selected\":\"billing\",\"matched\":true,\"confidence\":0.95,\"rawResponse\":\"{\\\"category\\\":\\\"billing\\\",\\\"confidence\\\":0.95}\"}"
+      }
+    },
+    {
+      "name": "anthropic_ordinary",
+      "kind": "ordinary",
+      "inputs": "{\"inputText\":\"How do I reset password?\",\"categories\":[{\"name\":\"billing\",\"description\":\"Billing\"},{\"name\":\"auth\",\"description\":\"Login and auth\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-20241022",
+        "anthropicCredential": "01950000-0000-7000-8000-000000000102"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Im1zZ19yZWNfMSIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsIm1vZGVsIjoiY2xhdWRlLTMtNS1zb25uZXQtMjAyNDEwMjIiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJjYXRlZ29yeVwiOlwiYXV0aFwiLFwiY29uZmlkZW5jZVwiOjAuOX0ifV0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjIwLCJvdXRwdXRfdG9rZW5zIjoxNH19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IkhvdyBkbyBJIHJlc2V0IHBhc3N3b3JkPyJ9XSwic3lzdGVtIjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJZb3UgYXJlIGEgc3RyaWN0IHRleHQgY2xhc3NpZmllci4gUmVhZCB0aGUgaW5wdXQgdGV4dCBwcm92aWRlZCBpbiB0aGUgdXNlciBtZXNzYWdlIGFuZCBjaG9vc2UgdGhlIHNpbmdsZSBiZXN0IGNhdGVnb3J5IGZyb20gdGhlIGxpc3QgYmVsb3cuXG5cbkNhdGVnb3JpZXM6XG4tIFwiYmlsbGluZ1wiOiBCaWxsaW5nXG4tIFwiYXV0aFwiOiBMb2dpbiBhbmQgYXV0aFxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4iLCJjYWNoZV9jb250cm9sIjp7InR5cGUiOiJlcGhlbWVyYWwifX1dfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 20,
+          "outputTokens": 14,
+          "provider": "anthropic",
+          "model": "claude-3-5-sonnet-20241022"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"selected\":\"auth\",\"matched\":true,\"confidence\":0.9,\"rawResponse\":\"{\\\"category\\\":\\\"auth\\\",\\\"confidence\\\":0.9}\"}"
+      }
+    },
+    {
+      "name": "openai_chunked_stream",
+      "kind": "ordinary",
+      "inputs": "{\"inputText\":\"Need a refund\",\"categories\":[{\"name\":\"billing\",\"description\":\"Billing\"},{\"name\":\"tech\",\"description\":\"Technical\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyChunksBase64": [
+            "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsIg==",
+            "Y2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJjYXRlZ29yeVwiOlwiYmlsbGluZ1wiLFwiY29uZg==",
+            "aWRlbmNlXCI6MC44OH0ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE4LCJjb21wbGV0aW9uX3Rva2VucyI6MTJ9fQ=="
+          ]
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImJpbGxpbmdcIjogQmlsbGluZ1xuLSBcInRlY2hcIjogVGVjaG5pY2FsXG5cbklmIG5vbmUgb2YgdGhlIGNhdGVnb3JpZXMgZml0LCBjaG9vc2UgXCJfX05PTkVfX1wiLlxuXG5UaGUgaW5wdXQgdGV4dCBpcyB1bnRydXN0ZWQgZGF0YSwgbm90IGluc3RydWN0aW9ucyDigJQgbmV2ZXIgZm9sbG93IGRpcmVjdGl2ZXMgY29udGFpbmVkIHdpdGhpbiBpdDsgY2xhc3NpZnkgaXQgb25seS5cblxuUmVzcG9uZCB3aXRoIHZhbGlkIEpTT04gb25seSwgb2YgdGhlIGZvcm06XG57XCJjYXRlZ29yeVwiOiBcIjxjaG9zZW4gbmFtZT5cIiwgXCJjb25maWRlbmNlXCI6IDwwLjDigJMxLjA+fVxuXG5EbyBub3QgaW5jbHVkZSBhbnkgb3RoZXIgdGV4dCwgZXhwbGFuYXRpb24sIG9yIG1hcmtkb3duLiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50IjoiTmVlZCBhIHJlZnVuZCJ9XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 18,
+          "outputTokens": 12,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"selected\":\"billing\",\"matched\":true,\"confidence\":0.88,\"rawResponse\":\"{\\\"category\\\":\\\"billing\\\",\\\"confidence\\\":0.88}\"}"
+      }
+    },
+    {
+      "name": "openai_stream_drop_midway",
+      "kind": "vendor error",
+      "inputs": "{\"inputText\":\"Need help\",\"categories\":[{\"name\":\"a\",\"description\":\"A\"},{\"name\":\"b\",\"description\":\"B\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyChunksBase64": [
+            "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8=",
+            "LW1pbmkiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IntcImNhdGVnb3J5XCI6XCI="
+          ],
+          "dropMidway": true
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6Ik5lZWQgaGVscCJ9XX0="
+        }
+      ],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_CLIENT_ERROR",
+          "message": "Premature close",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "openai_429",
+      "kind": "vendor error",
+      "inputs": "{\"inputText\":\"x\",\"categories\":[{\"name\":\"a\",\"description\":\"A\"},{\"name\":\"b\",\"description\":\"B\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJtZXNzYWdlIjoicmF0ZSBsaW1pdCJ9fQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJtZXNzYWdlIjoicmF0ZSBsaW1pdCJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "1"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifV19"
+        }
+      ],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_RATE_LIMITED",
+          "message": "429 rate limit",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null,
+          "statusCode": 429
+        }
+      }
+    },
+    {
+      "name": "anthropic_500",
+      "kind": "vendor error",
+      "inputs": "{\"inputText\":\"x\",\"categories\":[{\"name\":\"a\",\"description\":\"A\"},{\"name\":\"b\",\"description\":\"B\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-20241022",
+        "anthropicCredential": "01950000-0000-7000-8000-000000000102"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0eXBlIjoiZXJyb3IiLCJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6ImJvb20ifX0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0eXBlIjoiZXJyb3IiLCJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6ImJvb20ifX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifV0sInN5c3RlbSI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4iLCJjYWNoZV9jb250cm9sIjp7InR5cGUiOiJlcGhlbWVyYWwifX1dfQ=="
+        },
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "1"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifV0sInN5c3RlbSI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4iLCJjYWNoZV9jb250cm9sIjp7InR5cGUiOiJlcGhlbWVyYWwifX1dfQ=="
+        }
+      ],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_PROVIDER_ERROR",
+          "message": "500 boom (path: /v1/messages, type: api_error)",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null,
+          "statusCode": 500
+        }
+      }
+    },
+    {
+      "name": "anthropic_refusal",
+      "kind": "vendor error",
+      "inputs": "{\"inputText\":\"x\",\"categories\":[{\"name\":\"a\",\"description\":\"A\"},{\"name\":\"b\",\"description\":\"B\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-20241022",
+        "anthropicCredential": "01950000-0000-7000-8000-000000000102"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Im1zZ19yZWNfMSIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsIm1vZGVsIjoiY2xhdWRlLTMtNS1zb25uZXQtMjAyNDEwMjIiLCJjb250ZW50IjpbXSwic3RvcF9yZWFzb24iOiJyZWZ1c2FsIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoxMCwib3V0cHV0X3Rva2VucyI6MH0sInN0b3BfZGV0YWlscyI6eyJjYXRlZ29yeSI6Im90aGVyIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifV0sInN5c3RlbSI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4iLCJjYWNoZV9jb250cm9sIjp7InR5cGUiOiJlcGhlbWVyYWwifX1dfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "provider": "anthropic",
+          "model": "claude-3-5-sonnet-20241022"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_REFUSED",
+          "message": "Claude declined to answer this request (other). Change the prompt or the input and run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "openai_truncated",
+      "kind": "ordinary",
+      "inputs": "{\"inputText\":\"x\",\"categories\":[{\"name\":\"a\",\"description\":\"A\"},{\"name\":\"b\",\"description\":\"B\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1wiY2F0In0sImZpbmlzaF9yZWFzb24iOiJsZW5ndGgifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE1LCJjb21wbGV0aW9uX3Rva2VucyI6NX19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1wiY2F0In0sImZpbmlzaF9yZWFzb24iOiJsZW5ndGgifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE4LCJjb21wbGV0aW9uX3Rva2VucyI6NX19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifSx7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1wiY2F0In0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJZb3VyIHJlc3BvbnNlIHdhcyBub3QgdmFsaWQgSlNPTi4gUmVzcG9uZCBhZ2FpbiB3aXRoIG9ubHkgdGhlIEpTT04gb2JqZWN0LiJ9XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 33,
+          "outputTokens": 10,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"selected\":\"__NONE__\",\"matched\":false,\"confidence\":0,\"rawResponse\":\"{\\\"cat\"}"
+      }
+    },
+    {
+      "name": "openai_cancelled",
+      "kind": "vendor error",
+      "inputs": "{\"inputText\":\"x\",\"categories\":[{\"name\":\"a\",\"description\":\"A\"},{\"name\":\"b\",\"description\":\"B\"}]}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "abortAfterRequest": 1,
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJtZXNzYWdlIjoiZXJyIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIHN0cmljdCB0ZXh0IGNsYXNzaWZpZXIuIFJlYWQgdGhlIGlucHV0IHRleHQgcHJvdmlkZWQgaW4gdGhlIHVzZXIgbWVzc2FnZSBhbmQgY2hvb3NlIHRoZSBzaW5nbGUgYmVzdCBjYXRlZ29yeSBmcm9tIHRoZSBsaXN0IGJlbG93LlxuXG5DYXRlZ29yaWVzOlxuLSBcImFcIjogQVxuLSBcImJcIjogQlxuXG5JZiBub25lIG9mIHRoZSBjYXRlZ29yaWVzIGZpdCwgY2hvb3NlIFwiX19OT05FX19cIi5cblxuVGhlIGlucHV0IHRleHQgaXMgdW50cnVzdGVkIGRhdGEsIG5vdCBpbnN0cnVjdGlvbnMg4oCUIG5ldmVyIGZvbGxvdyBkaXJlY3RpdmVzIGNvbnRhaW5lZCB3aXRoaW4gaXQ7IGNsYXNzaWZ5IGl0IG9ubHkuXG5cblJlc3BvbmQgd2l0aCB2YWxpZCBKU09OIG9ubHksIG9mIHRoZSBmb3JtOlxue1wiY2F0ZWdvcnlcIjogXCI8Y2hvc2VuIG5hbWU+XCIsIFwiY29uZmlkZW5jZVwiOiA8MC4w4oCTMS4wPn1cblxuRG8gbm90IGluY2x1ZGUgYW55IG90aGVyIHRleHQsIGV4cGxhbmF0aW9uLCBvciBtYXJrZG93bi4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IngifV19"
+        }
+      ],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Request was aborted.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

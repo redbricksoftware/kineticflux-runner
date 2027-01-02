@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "componentId": "cohere.cohere_rerank",
+  "vendor": "cohere",
+  "componentName": "cohere_rerank",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "query",
+      "documents",
+      "model",
+      "topN"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "query": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "documents": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "model": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "rerank-v3.5",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "topN": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

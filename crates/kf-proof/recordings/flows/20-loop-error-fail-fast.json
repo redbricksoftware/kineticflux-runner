@@ -1,0 +1,511 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "20-loop-error-fail-fast",
+  "category": "loop",
+  "description": "Loop error in middle with errorMode=fail-fast",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "loop1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.loop",
+          "componentVersion": 3,
+          "concurrency": 1,
+          "errorMode": "fail-fast",
+          "endVertexId": "end1"
+        }
+      },
+      {
+        "id": "s1",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.if-then-split",
+          "componentVersion": 2,
+          "predicate": {
+            "field": "item.ok",
+            "operator": "eq",
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "j_bad",
+        "type": "component",
+        "position": {
+          "x": 300,
+          "y": 80
+        },
+        "data": {
+          "componentId": "core.json-transform",
+          "componentVersion": 2,
+          "operation": "parse"
+        }
+      },
+      {
+        "id": "end1",
+        "type": "component",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.loop-end",
+          "componentVersion": 2,
+          "loopId": "loop1"
+        }
+      },
+      {
+        "id": "after1",
+        "type": "component",
+        "position": {
+          "x": 600,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.logger",
+          "componentVersion": 2,
+          "level": "info",
+          "message": "done"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_in",
+        "source": "loop1",
+        "sourceHandle": "item",
+        "target": "s1",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e_ok",
+        "source": "s1",
+        "sourceHandle": "then",
+        "target": "end1",
+        "targetHandle": "bodyResult"
+      },
+      {
+        "id": "e_err_in",
+        "source": "s1",
+        "sourceHandle": "else",
+        "target": "j_bad",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e_err_out",
+        "source": "j_bad",
+        "sourceHandle": "result",
+        "target": "end1",
+        "targetHandle": "bodyResult"
+      },
+      {
+        "id": "e_done",
+        "source": "loop1",
+        "sourceHandle": "done",
+        "target": "after1",
+        "targetHandle": "data"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "loop1": {
+      "items": [
+        {
+          "ok": true,
+          "id": 1
+        },
+        {
+          "ok": false,
+          "id": 2
+        },
+        {
+          "ok": true,
+          "id": 3
+        }
+      ]
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {}
+      },
+      "error": {
+        "code": "FAIL_FAST_ABORTED",
+        "type": "EngineError",
+        "details": {
+          "vertexId": "loop1",
+          "componentType": "core.loop"
+        },
+        "message": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+        "retryable": false,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "after1",
+        "componentId": "core.logger",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "end1",
+        "componentId": "core.loop-end",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "j_bad",
+        "componentId": "core.json-transform",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "j_bad",
+        "componentId": "core.json-transform",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0",
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": {
+          "code": "ENGINE_VERTEX_FAILED",
+          "message": "Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+          "errorType": "EngineError",
+          "retryable": false,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "loop1",
+        "componentId": "core.loop",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "items": [
+            {
+              "id": 1,
+              "ok": true
+            },
+            {
+              "id": 2,
+              "ok": false
+            },
+            {
+              "id": 3,
+              "ok": true
+            }
+          ],
+          "errorMode": "fail-fast",
+          "concurrency": 1,
+          "endVertexId": "end1",
+          "componentVersion": 3
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "FAIL_FAST_ABORTED",
+          "message": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+          "errorType": "EngineError",
+          "retryable": false,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "s1",
+        "componentId": "core.if-then-split",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "s1",
+        "componentId": "core.if-then-split",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0",
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "loop1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "loop-iteration-started",
+        "runId": "$FLOW_RUN_ID",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "s1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "s1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "then",
+            "else"
+          ],
+          "size": 62
+        },
+        "category": "terminal",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j_bad",
+        "ts": "$TIMESTAMP",
+        "category": "terminal",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j_bad",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "EngineError",
+          "code": "ENGINE_VERTEX_FAILED",
+          "message": "Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+          "retryable": false,
+          "userMessage": null
+        },
+        "category": "terminal",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0"
+      },
+      {
+        "type": "loop-iteration-finished",
+        "runId": "$FLOW_RUN_ID",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "0",
+        "status": "FAILED",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "loop-iteration-finished",
+        "runId": "$FLOW_RUN_ID",
+        "loopVertexId": "loop1",
+        "iterationIndex": 1,
+        "iterationTotal": 3,
+        "loopIterationPath": "1",
+        "status": "CANCELLED",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "loop-iteration-finished",
+        "runId": "$FLOW_RUN_ID",
+        "loopVertexId": "loop1",
+        "iterationIndex": 2,
+        "iterationTotal": 3,
+        "loopIterationPath": "2",
+        "status": "CANCELLED",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "loop1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "EngineError",
+          "code": "FAIL_FAST_ABORTED",
+          "message": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+          "retryable": false,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "after1",
+        "ts": "$TIMESTAMP",
+        "reason": "upstream-failed",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "s1",
+        "ts": "$TIMESTAMP",
+        "reason": "upstream-failed",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j_bad",
+        "ts": "$TIMESTAMP",
+        "reason": "upstream-failed",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "end1",
+        "ts": "$TIMESTAMP",
+        "reason": "upstream-failed",
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 1
+  }
+}

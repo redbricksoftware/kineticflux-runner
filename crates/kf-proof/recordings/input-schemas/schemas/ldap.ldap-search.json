@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "componentId": "ldap.ldap-search",
+  "vendor": "ldap",
+  "componentName": "ldap-search",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "baseDN",
+      "filter",
+      "scope",
+      "attributes",
+      "sizeLimit"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "baseDN": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "filter": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "(objectClass=*)",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "scope": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "sub",
+        "values": [
+          "base",
+          "one",
+          "sub"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"base\"|\"one\"|\"sub\""
+        }
+      },
+      "attributes": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "sizeLimit": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 200,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": true
+        },
+        "max": {
+          "value": 10000,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=0",
+          "max": "Too big: expected number to be <=10000"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "joinCases": [
+    {
+      "id": "same-source-value-and-error-is-success-join",
+      "steps": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "t"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "output": "body",
+          "to": "t",
+          "input": "x",
+          "isError": false
+        },
+        {
+          "from": "a",
+          "output": "__error__",
+          "to": "t",
+          "input": "y",
+          "isError": true
+        }
+      ],
+      "expectedSuccessJoins": [
+        "t"
+      ]
+    },
+    {
+      "id": "later-step-error-waits-for-failure",
+      "steps": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        },
+        {
+          "id": "alert"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "output": "body",
+          "to": "b",
+          "input": "trigger",
+          "isError": false
+        },
+        {
+          "from": "a",
+          "output": "body",
+          "to": "alert",
+          "input": "context",
+          "isError": false
+        },
+        {
+          "from": "b",
+          "output": "__error__",
+          "to": "alert",
+          "input": "error",
+          "isError": true
+        }
+      ],
+      "expectedSuccessJoins": []
+    },
+    {
+      "id": "error-through-handler-data-through-downstream",
+      "steps": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "ok1"
+        },
+        {
+          "id": "eh"
+        },
+        {
+          "id": "join"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "output": "body",
+          "to": "ok1",
+          "input": "in",
+          "isError": false
+        },
+        {
+          "from": "a",
+          "output": "__error__",
+          "to": "eh",
+          "input": "caughtError",
+          "isError": true
+        },
+        {
+          "from": "ok1",
+          "output": "out",
+          "to": "join",
+          "input": "x",
+          "isError": false
+        },
+        {
+          "from": "eh",
+          "output": "recoveredValue",
+          "to": "join",
+          "input": "y",
+          "isError": false
+        }
+      ],
+      "expectedSuccessJoins": [
+        "join"
+      ]
+    },
+    {
+      "id": "exclusive-split-both-sides-cannot-all-deliver",
+      "steps": [
+        {
+          "id": "sp",
+          "exclusiveOutputs": [
+            "then",
+            "else"
+          ]
+        },
+        {
+          "id": "eSrc"
+        },
+        {
+          "id": "join"
+        }
+      ],
+      "edges": [
+        {
+          "from": "sp",
+          "output": "then",
+          "to": "join",
+          "input": "a",
+          "isError": false
+        },
+        {
+          "from": "sp",
+          "output": "else",
+          "to": "join",
+          "input": "b",
+          "isError": false
+        },
+        {
+          "from": "eSrc",
+          "output": "__error__",
+          "to": "join",
+          "input": "err",
+          "isError": true
+        }
+      ],
+      "expectedSuccessJoins": []
+    },
+    {
+      "id": "split-then-branch-vs-error-on-same-split",
+      "steps": [
+        {
+          "id": "sp",
+          "exclusiveOutputs": [
+            "then",
+            "else"
+          ]
+        },
+        {
+          "id": "t"
+        }
+      ],
+      "edges": [
+        {
+          "from": "sp",
+          "output": "then",
+          "to": "t",
+          "input": "x",
+          "isError": false
+        },
+        {
+          "from": "sp",
+          "output": "__error__",
+          "to": "t",
+          "input": "y",
+          "isError": true
+        }
+      ],
+      "expectedSuccessJoins": [
+        "t"
+      ]
+    }
+  ],
+  "readsOnlyCases": [
+    {
+      "id": "http-default-get",
+      "kind": "http",
+      "inputs": {
+        "url": "https://api.example.com/items"
+      },
+      "expected": true
+    },
+    {
+      "id": "http-post",
+      "kind": "http",
+      "inputs": {
+        "method": "POST",
+        "url": "https://api.example.com/items"
+      },
+      "expected": false
+    },
+    {
+      "id": "http-open-method-template",
+      "kind": "http",
+      "inputs": {
+        "method": "{{a.body.m}}",
+        "url": "https://api.example.com/items"
+      },
+      "expected": false
+    },
+    {
+      "id": "http-get-open-query-name",
+      "kind": "http",
+      "inputs": {
+        "method": "GET",
+        "url": "https://api.example.com/items?{{a.body.k}}=1"
+      },
+      "expected": false
+    },
+    {
+      "id": "http-get-slack-api",
+      "kind": "http",
+      "inputs": {
+        "method": "GET",
+        "url": "https://slack.com/api/chat.postMessage"
+      },
+      "expected": false
+    },
+    {
+      "id": "http-get-method-override-header",
+      "kind": "http",
+      "inputs": {
+        "method": "GET",
+        "url": "https://api.example.com/x",
+        "headers": {
+          "X-HTTP-Method-Override": "DELETE"
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "http-get-open-headers",
+      "kind": "http",
+      "inputs": {
+        "method": "GET",
+        "url": "https://api.example.com/x",
+        "headers": "{{a.body.h}}"
+      },
+      "expected": false
+    },
+    {
+      "id": "http-get-safe-template-value",
+      "kind": "http",
+      "inputs": {
+        "method": "GET",
+        "url": "https://api.example.com/items?id={{a.body.id}}"
+      },
+      "expected": true
+    },
+    {
+      "id": "sql-select",
+      "kind": "sql",
+      "inputs": {
+        "sql": "SELECT 1"
+      },
+      "expected": true
+    },
+    {
+      "id": "sql-nextval",
+      "kind": "sql",
+      "inputs": {
+        "sql": "SELECT nextval('s')"
+      },
+      "expected": false
+    },
+    {
+      "id": "sql-template",
+      "kind": "sql",
+      "inputs": {
+        "sql": "{{a.body.sql}}"
+      },
+      "expected": false
+    }
+  ]
+}

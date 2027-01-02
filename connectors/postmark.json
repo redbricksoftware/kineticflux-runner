@@ -1,0 +1,46 @@
+{
+  "componentId": "postmark.postmark_list_templates",
+  "vendor": "postmark",
+  "componentName": "postmark_list_templates",
+  "version": 1,
+  "repeatSafety": "read-only",
+  "allowedHosts": ["api.postmarkapp.com"],
+  "baseUrl": "https://api.postmarkapp.com",
+  "auth": {
+    "type": "api_key_header",
+    "credentialField": "serverToken",
+    "headerName": "X-Postmark-Server-Token"
+  },
+  "request": {
+    "method": "GET",
+    "path": "/templates",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "query": [
+      { "param": "count", "input": "count", "default": 25 },
+      { "param": "offset", "input": "offset", "default": 0 }
+    ]
+  },
+  "response": {
+    "kind": "json_object",
+    "fields": [
+      {
+        "output": "templates",
+        "path": "Templates",
+        "default": [],
+        "mapArray": {
+          "templateId": { "path": "TemplateId", "default": null },
+          "name": { "path": "Name", "default": null },
+          "subject": { "path": "Subject", "default": null },
+          "active": { "path": "Active", "default": null }
+        }
+      },
+      {
+        "output": "totalCount",
+        "path": "TotalCount",
+        "default": 0
+      }
+    ]
+  }
+}

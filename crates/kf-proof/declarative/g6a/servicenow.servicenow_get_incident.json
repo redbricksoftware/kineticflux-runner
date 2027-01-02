@@ -1,0 +1,251 @@
+{
+  "formatVersion": 1,
+  "componentId": "servicenow.servicenow_get_incident",
+  "vendor": "servicenow",
+  "vendorDisplayName": "ServiceNow",
+  "vendorIcon": "Headphones",
+  "componentName": "servicenow_get_incident",
+  "displayName": "Get Incident",
+  "description": "Retrieve a ServiceNow incident by sys_id",
+  "icon": "Headphones",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "subdomain-template",
+    "credentialField": "instance",
+    "label": "instance",
+    "template": "https://{subdomain}.service-now.com"
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "username",
+    "passwordField": "password",
+    "passwordLiteral": null
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/api/now/table/incident/{sysId}",
+    "pathParams": {
+      "sysId": {
+        "from": "input",
+        "name": "sysId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.result.sys_id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "ServiceNow Connection",
+      "required": true,
+      "default": null,
+      "info": "ServiceNow connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "sysId",
+      "type": "STRING",
+      "displayName": "Sys ID",
+      "required": true,
+      "default": null,
+      "info": "The sys_id of the ServiceNow incident to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "sysId",
+      "displayName": "Sys ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.sys_id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "number",
+      "displayName": "Incident Number",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.number"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "shortDescription",
+      "displayName": "Short Description",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.short_description"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "description",
+      "displayName": "Description",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.description"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "state",
+      "displayName": "State",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.state"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "urgency",
+      "displayName": "Urgency",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.urgency"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "impact",
+      "displayName": "Impact",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.impact"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "createdOn",
+      "displayName": "Created On",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.sys_created_on"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "updatedOn",
+      "displayName": "Updated On",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result.sys_updated_on"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

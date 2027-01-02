@@ -1,0 +1,823 @@
+{
+  "version": 1,
+  "upstreamOutputs": {
+    "a": {
+      "body": {
+        "id": 42,
+        "name": "Ada \"Lovelace\"\nLine2",
+        "nested": {
+          "x": 7,
+          "arr": [
+            "zero",
+            "one",
+            "two"
+          ]
+        },
+        "content-type": "application/json",
+        "emptyStr": "",
+        "blankStr": "   ",
+        "nullVal": null,
+        "boolVal": true,
+        "numVal": 3.5,
+        "ts": "2026-07-15T18:30:45.987Z",
+        "slash": "x/../../etc",
+        "hash": "123#ignored",
+        "quest": "123?admin=1",
+        "badDate": "not-a-date",
+        "obj": {
+          "k": 1
+        },
+        "arr": [
+          10,
+          20
+        ]
+      },
+      "__error__": {
+        "message": "boom"
+      }
+    },
+    "node-123": {
+      "body": {
+        "value": "hyphen-id"
+      }
+    }
+  },
+  "now": "2026-12-30T15:04:05.678Z",
+  "cases": [
+    {
+      "id": "whole-data-object",
+      "literal": "{{a.body.nested}}",
+      "inputName": "val",
+      "inputType": "DATA",
+      "emptyRule": null,
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": {
+          "x": 7,
+          "arr": [
+            "zero",
+            "one",
+            "two"
+          ]
+        }
+      }
+    },
+    {
+      "id": "whole-data-null",
+      "literal": "  {{a.body.nullVal}}  ",
+      "inputName": "val",
+      "inputType": "DATA",
+      "emptyRule": null,
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": null
+      }
+    },
+    {
+      "id": "whole-string-null-prose",
+      "literal": "{{a.body.nullVal}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": null
+      }
+    },
+    {
+      "id": "whole-string-null-strict",
+      "literal": "{{a.body.nullVal}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_EMPTY_VALUE",
+          "nodeId": "v1",
+          "inputName": "val",
+          "variable": "{{a.body.nullVal}}",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "id": "whole-string-default-empty",
+      "literal": "{{a.body.nullVal | default('')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": ""
+      }
+    },
+    {
+      "id": "whole-string-number",
+      "literal": "{{a.body.id}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "42"
+      }
+    },
+    {
+      "id": "whole-string-bool",
+      "literal": "{{a.body.boolVal}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "true"
+      }
+    },
+    {
+      "id": "interp-basic",
+      "literal": "https://api.example.com/users/{{a.body.id}}/items/{{a.body.nested.arr[1]}}",
+      "inputName": "url",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "https://api.example.com/users/42/items/one"
+      }
+    },
+    {
+      "id": "interp-hyphen-node-quoted-key",
+      "literal": "{{node-123.body.value}} {{a.body[\"content-type\"]}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "hyphen-id application/json"
+      }
+    },
+    {
+      "id": "interp-default-missing-node",
+      "literal": "{{deletedNode.body.x | default('fallback')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "fallback"
+      }
+    },
+    {
+      "id": "interp-default-missing-path",
+      "literal": "{{a.body.missing | default('N/A')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "N/A"
+      }
+    },
+    {
+      "id": "interp-default-null-value",
+      "literal": "{{a.body.nullVal | default('was-null')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "was-null"
+      }
+    },
+    {
+      "id": "interp-default-rescues-array-prop",
+      "literal": "{{a.body.arr.length | default('no-len')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "no-len"
+      }
+    },
+    {
+      "id": "err-array-prop-access",
+      "literal": "{{a.body.arr.length}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_ARRAY_PROP_ACCESS",
+          "nodeId": "v1",
+          "inputName": "val",
+          "referencedNodeId": "a",
+          "path": "body.arr.length",
+          "prop": "length"
+        }
+      }
+    },
+    {
+      "id": "err-object-in-string",
+      "literal": "hi {{a.body.obj}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_OBJECT_IN_STRING",
+          "nodeId": "v1",
+          "inputName": "val",
+          "referencedNodeId": "a",
+          "path": "body.obj",
+          "actualType": "object"
+        }
+      }
+    },
+    {
+      "id": "err-unknown-node",
+      "literal": "{{ghost.body.x}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_UNKNOWN_NODE_REF",
+          "nodeId": "v1",
+          "inputName": "val",
+          "referencedNodeId": "ghost"
+        }
+      }
+    },
+    {
+      "id": "err-path-unresolved",
+      "literal": "{{a.body.nope}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_PATH_UNRESOLVED",
+          "nodeId": "v1",
+          "inputName": "val",
+          "referencedNodeId": "a",
+          "path": "body.nope"
+        }
+      }
+    },
+    {
+      "id": "err-proto-guard",
+      "literal": "{{a.body.__proto__.x}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_PARSE_ERROR",
+          "nodeId": "v1",
+          "inputName": "val",
+          "message": "Property name \"__proto__\" is not allowed (prototype-pollution guard)",
+          "offset": 0
+        }
+      }
+    },
+    {
+      "id": "err-constructor-guard",
+      "literal": "{{a.body.constructor.name}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_PARSE_ERROR",
+          "nodeId": "v1",
+          "inputName": "val",
+          "message": "Property name \"constructor\" is not allowed (prototype-pollution guard)",
+          "offset": 0
+        }
+      }
+    },
+    {
+      "id": "err-prototype-guard",
+      "literal": "{{a.body.prototype}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_PARSE_ERROR",
+          "nodeId": "v1",
+          "inputName": "val",
+          "message": "Property name \"prototype\" is not allowed (prototype-pollution guard)",
+          "offset": 0
+        }
+      }
+    },
+    {
+      "id": "err-parse-unclosed",
+      "literal": "hello {{a.body",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_PARSE_ERROR",
+          "nodeId": "v1",
+          "inputName": "val",
+          "message": "Expected \"}}\" to close ref expression",
+          "offset": 14
+        }
+      }
+    },
+    {
+      "id": "err-parse-unknown-filter",
+      "literal": "{{a.body.id | upper('x')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_PARSE_ERROR",
+          "nodeId": "v1",
+          "inputName": "val",
+          "message": "Unknown filter \"upper\" — supported filters: \"default\", \"date\"",
+          "offset": 0
+        }
+      }
+    },
+    {
+      "id": "err-now-with-path",
+      "literal": "{{now.year}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_PARSE_ERROR",
+          "nodeId": "v1",
+          "inputName": "val",
+          "message": "\"now\" is a reserved date/time token and does not take a path",
+          "offset": 0
+        }
+      }
+    },
+    {
+      "id": "data-json-quoted-escape",
+      "literal": "{\"name\":\"{{a.body.name}}\",\"id\":{{a.body.id}},\"ok\":{{a.body.boolVal}},\"n\":{{a.body.nullVal}}}",
+      "inputName": "val",
+      "inputType": "DATA",
+      "emptyRule": null,
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": {
+          "name": "Ada \"Lovelace\"\nLine2",
+          "id": 42,
+          "ok": true,
+          "n": null
+        }
+      }
+    },
+    {
+      "id": "data-json-pollution-dropped",
+      "literal": "{\"safe\":1,\"__proto__\":{\"bad\":1},\"constructor\":2}",
+      "inputName": "val",
+      "inputType": "DATA",
+      "emptyRule": null,
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": {
+          "safe": 1
+        }
+      }
+    },
+    {
+      "id": "data-ndjson-ok",
+      "literal": "{\"a\":{{a.body.id}}}\n{\"b\":\"{{node-123.body.value}}\"}",
+      "inputName": "val",
+      "inputType": "DATA",
+      "emptyRule": null,
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "{\"a\":42}\n{\"b\":\"hyphen-id\"}"
+      }
+    },
+    {
+      "id": "data-json-unquoted-non-json",
+      "literal": "{\"x\":{{node-123.body.value}}}",
+      "inputName": "val",
+      "inputType": "DATA",
+      "emptyRule": null,
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_JSON_PARSE_AFTER_RESOLVE",
+          "nodeId": "v1",
+          "inputName": "val",
+          "message": "the value of {{node-123.body.value}} is not one JSON value"
+        }
+      }
+    },
+    {
+      "id": "err-url-dot-segment",
+      "literal": "https://api.example.com/files/{{a.body.slash}}",
+      "inputName": "url",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_DOT_SEGMENT",
+          "nodeId": "v1",
+          "inputName": "url",
+          "variable": "{{a.body.slash}}"
+        }
+      }
+    },
+    {
+      "id": "err-url-hash-cut",
+      "literal": "https://api.example.com/orders/{{a.body.hash}}",
+      "inputName": "url",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_URL_CUT",
+          "nodeId": "v1",
+          "inputName": "url",
+          "variable": "{{a.body.hash}}",
+          "character": "#"
+        }
+      }
+    },
+    {
+      "id": "err-url-quest-cut-change",
+      "literal": "https://api.example.com/orders/{{a.body.quest}}",
+      "inputName": "url",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": true,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_URL_CUT",
+          "nodeId": "v1",
+          "inputName": "url",
+          "variable": "{{a.body.quest}}",
+          "character": "?"
+        }
+      }
+    },
+    {
+      "id": "err-empty-path-piece",
+      "literal": "https://api.example.com/customers/{{a.body.emptyStr}}",
+      "inputName": "url",
+      "inputType": "STRING",
+      "emptyRule": "strict",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_EMPTY_VALUE",
+          "nodeId": "v1",
+          "inputName": "url",
+          "variable": "{{a.body.emptyStr}}",
+          "isNull": false
+        }
+      }
+    },
+    {
+      "id": "loop-item-index-total",
+      "literal": "{{$loop.item.name}}#{{$loop.index}}/{{$loop.total}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": {
+        "item": {
+          "name": "rowA"
+        },
+        "index": 2,
+        "total": 5,
+        "loopVertexId": "l1"
+      },
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "rowA#2/5"
+      }
+    },
+    {
+      "id": "loop-parent-ref",
+      "literal": "{{$loop.parent.item.group}}-{{$loop.item}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": {
+        "item": "sub",
+        "index": 1,
+        "total": 2,
+        "loopVertexId": "l2",
+        "parent": {
+          "item": {
+            "group": "G1"
+          },
+          "index": 0,
+          "total": 1,
+          "loopVertexId": "l1"
+        }
+      },
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "G1-sub"
+      }
+    },
+    {
+      "id": "err-loop-outside-body",
+      "literal": "{{$loop.item}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TEMPLATE_LOOP_REF_OUTSIDE_BODY",
+          "nodeId": "v1",
+          "inputName": "val"
+        }
+      }
+    },
+    {
+      "id": "now-default-iso",
+      "literal": "{{now | date('iso')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "2026-12-30T15:04:05Z"
+      }
+    },
+    {
+      "id": "now-preset-date-ny",
+      "literal": "{{now | date('date', 'America/New_York')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "2026-12-30"
+      }
+    },
+    {
+      "id": "now-preset-datestamp-tokyo",
+      "literal": "{{now | date('datestamp', 'Asia/Tokyo')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "20261231"
+      }
+    },
+    {
+      "id": "now-preset-datetime",
+      "literal": "{{now | date('datetime')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "2026-12-30 15:04:05"
+      }
+    },
+    {
+      "id": "now-preset-timestamp",
+      "literal": "{{now | date('timestamp')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "20261230_150405"
+      }
+    },
+    {
+      "id": "now-preset-time-ny",
+      "literal": "{{now | date('time', 'America/New_York')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "10:04:05"
+      }
+    },
+    {
+      "id": "now-preset-unix",
+      "literal": "{{now | date('unix')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "1798643045"
+      }
+    },
+    {
+      "id": "now-preset-unixms",
+      "literal": "{{now | date('unixms')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "1798643045678"
+      }
+    },
+    {
+      "id": "ref-date-custom-zone",
+      "literal": "{{a.body.ts | date('yyyy-MM-dd HH:mm', 'America/New_York')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": true,
+        "value": "2026-07-15 14:30"
+      }
+    },
+    {
+      "id": "err-invalid-timezone",
+      "literal": "{{now | date('date', 'Mars/Olympus')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_TIMEZONE",
+          "nodeId": "v1",
+          "inputName": "val",
+          "referencedNodeId": "now",
+          "zone": "Mars/Olympus"
+        }
+      }
+    },
+    {
+      "id": "err-invalid-date-input",
+      "literal": "{{a.body.badDate | date('date')}}",
+      "inputName": "val",
+      "inputType": "STRING",
+      "emptyRule": "prose",
+      "isAddressOfChange": false,
+      "loopContextFrame": null,
+      "now": "2026-12-30T15:04:05.678Z",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_DATE_INPUT",
+          "nodeId": "v1",
+          "inputName": "val",
+          "referencedNodeId": "a",
+          "actualType": "string"
+        }
+      }
+    }
+  ]
+}

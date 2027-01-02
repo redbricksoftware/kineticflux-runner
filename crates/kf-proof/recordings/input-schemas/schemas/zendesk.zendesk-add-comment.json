@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "componentId": "zendesk.zendesk-add-comment",
+  "vendor": "zendesk",
+  "componentName": "zendesk-add-comment",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "ticketId",
+      "body",
+      "public",
+      "authorId"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "ticketId": {
+        "kind": "number",
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "body": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "public": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "authorId": {
+        "kind": "number",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

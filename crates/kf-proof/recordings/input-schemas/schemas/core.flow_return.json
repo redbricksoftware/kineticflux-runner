@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.flow_return",
+  "vendor": "core",
+  "componentName": "flow_return",
+  "version": 2,
+  "kind": "TERMINATOR",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "passthrough",
+    "fieldOrder": [],
+    "fields": {},
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

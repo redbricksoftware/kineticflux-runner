@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "componentId": "intercom.intercom-update-contact",
+  "vendor": "intercom",
+  "componentName": "intercom-update-contact",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "contactId",
+      "email",
+      "name",
+      "phone",
+      "role",
+      "customAttributes"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "contactId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "email": {
+        "kind": "union",
+        "optional": true,
+        "options": [
+          {
+            "kind": "string",
+            "format": "email",
+            "pattern": {
+              "source": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+              "flags": ""
+            },
+            "errors": {
+              "type": "Invalid input: expected string, received <type>",
+              "format": "Invalid email address"
+            }
+          },
+          {
+            "kind": "string",
+            "format": "regex",
+            "pattern": {
+              "source": "^\\s*$",
+              "flags": ""
+            },
+            "errors": {
+              "type": "Invalid input: expected string, received <type>",
+              "format": "Invalid string: must match pattern /^\\s*$/"
+            }
+          }
+        ],
+        "errors": {
+          "union": "Invalid input"
+        }
+      },
+      "name": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "phone": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "role": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "user",
+          "lead"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"user\"|\"lead\""
+        }
+      },
+      "customAttributes": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "componentId": "activecampaign.activecampaign_list_contacts",
+  "vendor": "activecampaign",
+  "componentName": "activecampaign_list_contacts",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "limit",
+      "offset",
+      "email"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "limit": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 20,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "offset": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 0,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "email": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

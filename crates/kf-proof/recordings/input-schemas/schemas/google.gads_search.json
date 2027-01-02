@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "componentId": "google.gads_search",
+  "vendor": "google",
+  "componentName": "gads_search",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "customerId",
+      "query",
+      "loginCustomerId",
+      "pageToken"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "customerId": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^\\d+$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Customer ID must contain only digits"
+        }
+      },
+      "query": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "loginCustomerId": {
+        "kind": "string",
+        "optional": true,
+        "format": "regex",
+        "pattern": {
+          "source": "^\\d+$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Login Customer ID must contain only digits"
+        }
+      },
+      "pageToken": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

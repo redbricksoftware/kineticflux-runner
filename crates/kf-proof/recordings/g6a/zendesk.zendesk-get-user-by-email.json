@@ -1,0 +1,739 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g6a",
+  "component": "zendesk.zendesk-get-user-by-email",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_get",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1c2VycyI6W3siaWQiOjEsIm5hbWUiOiJBZGEiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInJvbGUiOiJlbmQtdXNlciJ9XSwiY291bnQiOjF9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"user\":{\"id\":1,\"name\":\"Ada\",\"email\":\"ada@example.com\",\"role\":\"end-user\"},\"userId\":1}"
+      }
+    },
+    {
+      "name": "odd_missing_email",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): email: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "email"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordinary_oauth2",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_OAUTH2",
+        "creds": {
+          "subdomain": "acme",
+          "accessToken": "zd_oauth_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1c2VycyI6W3siaWQiOjEsIm5hbWUiOiJBZGEiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInJvbGUiOiJlbmQtdXNlciJ9XSwiY291bnQiOjF9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zd_oauth_invented_token"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"user\":{\"id\":1,\"name\":\"Ada\",\"email\":\"ada@example.com\",\"role\":\"end-user\"},\"userId\":1}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1c2VycyI6W3siaWQiOjEsIm5hbWUiOiJBZGEiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInJvbGUiOiJlbmQtdXNlciJ9XSwiY291bnQiOjF9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZGVudGl0aWVzIjpbeyJpZCI6MTAsInR5cGUiOiJlbWFpbCIsInZhbHVlIjoiQ2Fmw6kg8J+agCBcImEmYi9jJTIwXCJcbmxpbmUyIn1dfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Acaf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/1/identities",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"user\":{\"id\":1,\"name\":\"Ada\",\"email\":\"ada@example.com\",\"role\":\"end-user\"},\"userId\":1}"
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Unauthorized",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": 5000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Internal Server Error",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read: it is not what Zendesk documents. Something between the runner and Zendesk may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read: it is not what Zendesk documents. Something between the runner and Zendesk may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read: it is not what Zendesk documents. Something between the runner and Zendesk may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read: it is not what Zendesk documents. Something between the runner and Zendesk may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.zendesk.com/api/v2/users/search?query=email%3Aada%40example.com",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read: it is not what Zendesk documents. Something between the runner and Zendesk may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected ZENDESK_API_TOKEN or ZENDESK_OAUTH2 auth, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

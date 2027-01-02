@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "componentId": "linkedin.linkedin-get-post",
+  "vendor": "linkedin",
+  "vendorDisplayName": "LinkedIn",
+  "vendorIcon": "Linkedin",
+  "componentName": "linkedin-get-post",
+  "displayName": "Get Post",
+  "description": "Retrieve a single LinkedIn post by its URN. Works only with an app that LinkedIn approved for reading posts",
+  "icon": "Linkedin",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "LINKEDIN_OAUTH2"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "LinkedIn-Version": "202611",
+    "X-Restli-Protocol-Version": "2.0.0"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.linkedin.com"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/rest/posts/{postUrn}",
+    "pathParams": {
+      "postUrn": {
+        "from": "input",
+        "name": "postUrn",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "LinkedIn Connection",
+      "required": true,
+      "default": null,
+      "info": "LinkedIn connection to use for this node. Reading the posts of a member needs the permission r_member_social, which LinkedIn gives only to approved apps. Without it, the step ends with an error.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "postUrn",
+      "type": "STRING",
+      "displayName": "Post URN",
+      "required": true,
+      "default": null,
+      "info": "The LinkedIn post URN. Example: urn:li:share:7012345678901234567",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "post",
+      "displayName": "Post",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": {},
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

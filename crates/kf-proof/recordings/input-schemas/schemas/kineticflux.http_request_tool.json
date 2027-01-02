@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.http_request_tool",
+  "vendor": "kineticflux",
+  "componentName": "http_request_tool",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "toolName",
+      "toolDescription",
+      "method",
+      "url",
+      "headers",
+      "bodyDescription",
+      "timeout",
+      "connectorInstanceId"
+    ],
+    "fields": {
+      "toolName": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "http_request",
+        "format": "regex",
+        "pattern": {
+          "source": "^[a-zA-Z0-9_-]+$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid string: must match pattern /^[a-zA-Z0-9_-]+$/"
+        }
+      },
+      "toolDescription": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "method": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "GET",
+        "values": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"GET\"|\"POST\"|\"PUT\"|\"PATCH\"|\"DELETE\""
+        }
+      },
+      "url": {
+        "kind": "string",
+        "format": "url",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid URL"
+        }
+      },
+      "headers": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "bodyDescription": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "timeout": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 30,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 300,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=300"
+        }
+      },
+      "connectorInstanceId": {
+        "kind": "string",
+        "optional": true,
+        "format": "uuid",
+        "pattern": {
+          "source": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid UUID"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

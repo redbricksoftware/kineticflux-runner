@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "componentId": "gusto.gusto-list-employees",
+  "vendor": "gusto",
+  "componentName": "gusto-list-employees",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "companyUuid",
+      "terminated",
+      "include",
+      "page",
+      "per"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "companyUuid": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "terminated": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "include": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "page": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 1,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1"
+        }
+      },
+      "per": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 25,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 100,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=100"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

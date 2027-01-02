@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "componentId": "monday.monday_list_boards",
+  "vendor": "monday",
+  "vendorDisplayName": "Monday.com",
+  "vendorIcon": "Layout",
+  "componentName": "monday_list_boards",
+  "displayName": "List Boards",
+  "description": "List boards in your Monday.com account",
+  "icon": "Layout",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY",
+    "MONDAY_OAUTH2"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.monday.com"
+  },
+  "signIn": {
+    "kind": "by-auth",
+    "selectFrom": "authType",
+    "field": null,
+    "defaultKey": null,
+    "modes": {
+      "API_KEY": {
+        "kind": "raw-header",
+        "credentialField": "apiToken",
+        "headerName": "Authorization"
+      },
+      "MONDAY_OAUTH2": {
+        "kind": "bearer",
+        "credentialField": "accessToken"
+      }
+    },
+    "retry401Mode": null
+  },
+  "request": {
+    "method": "POST",
+    "pathTemplate": "/v2",
+    "pathParams": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "graphql",
+      "query": "\n      query ListBoards($limit: Int) {\n        boards(limit: $limit) {\n          id\n          name\n          state\n          board_kind\n        }\n      }\n    ",
+      "variables": {
+        "limit": {
+          "from": "input",
+          "name": "limit",
+          "default": 25,
+          "omitIfEmpty": false
+        }
+      },
+      "operationName": null
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.data.boards"
+      ]
+    },
+    "errorIn200": [
+      {
+        "kind": "graphql-errors",
+        "errorsPaths": [
+          "$.errors"
+        ]
+      }
+    ]
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": "GraphQL query operation over HTTP POST; reads boards without mutating account state."
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Monday.com Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Limit",
+      "required": false,
+      "default": 25,
+      "info": "Maximum number of boards to return (default 25).",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "boards",
+      "displayName": "Boards",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data.boards"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data.boards"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

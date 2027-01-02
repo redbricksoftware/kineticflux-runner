@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "componentId": "airtable.airtable-list-records",
+  "vendor": "airtable",
+  "componentName": "airtable-list-records",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "baseId",
+      "tableIdOrName",
+      "maxRecords",
+      "filterByFormula",
+      "sort",
+      "view"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "baseId": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^app[a-zA-Z0-9]{14,17}$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "baseId must match ^app[a-zA-Z0-9]{14,17}$ (e.g. appXXXXXXXXXXXXXX)"
+        }
+      },
+      "tableIdOrName": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=255 characters"
+        }
+      },
+      "maxRecords": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 10000,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=10000"
+        }
+      },
+      "filterByFormula": {
+        "kind": "string",
+        "optional": true,
+        "maxLength": 4096,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "maxLength": "Too big: expected string to have <=4096 characters"
+        }
+      },
+      "sort": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "field",
+            "direction"
+          ],
+          "fields": {
+            "field": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "direction": {
+              "kind": "enum",
+              "values": [
+                "asc",
+                "desc"
+              ],
+              "errors": {
+                "enum": "Invalid option: expected one of \"asc\"|\"desc\""
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "view": {
+        "kind": "string",
+        "optional": true,
+        "minLength": 1,
+        "maxLength": 255,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=255 characters"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

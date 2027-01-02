@@ -1,0 +1,1647 @@
+{
+  "$id": "https://kineticflux.local/contracts/v1/RunEventStreamEntryV1.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "event": {
+      "oneOf": [
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "run-started",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-started",
+              "type": "string"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "attempt": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "error": {
+              "properties": {
+                "code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "errorType": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                },
+                "userMessage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "errorType",
+                "code",
+                "message",
+                "retryable",
+                "userMessage"
+              ],
+              "type": "object"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "maxTries": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-retrying",
+              "type": "string"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts",
+            "attempt",
+            "maxTries",
+            "error"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "connectorApiCalls": {
+              "items": {
+                "properties": {
+                  "callSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "connectorSlug": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "statusCode": {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connectorSlug",
+                  "method",
+                  "endpoint",
+                  "statusCode",
+                  "occurredAt",
+                  "vertexId",
+                  "callSeq"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "droppedUsage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "componentType": {
+                    "type": "string"
+                  },
+                  "dropSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "const": "missing-provider-or-model",
+                    "type": "string"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vertexId",
+                  "componentType",
+                  "dropSeq",
+                  "reason",
+                  "inputTokens",
+                  "outputTokens",
+                  "occurredAt"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "outputSummary": {
+              "properties": {
+                "keys": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "size": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "keys",
+                "size"
+              ],
+              "type": "object"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-built",
+              "type": "string"
+            },
+            "usage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "provider": {
+                    "type": "string"
+                  },
+                  "providerSource": {
+                    "type": "string"
+                  },
+                  "tierKey": {
+                    "type": "string"
+                  },
+                  "tierVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "inputTokens",
+                  "outputTokens",
+                  "provider",
+                  "model"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "connectorApiCalls": {
+              "items": {
+                "properties": {
+                  "callSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "connectorSlug": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "statusCode": {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connectorSlug",
+                  "method",
+                  "endpoint",
+                  "statusCode",
+                  "occurredAt",
+                  "vertexId",
+                  "callSeq"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "droppedUsage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "componentType": {
+                    "type": "string"
+                  },
+                  "dropSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "const": "missing-provider-or-model",
+                    "type": "string"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vertexId",
+                  "componentType",
+                  "dropSeq",
+                  "reason",
+                  "inputTokens",
+                  "outputTokens",
+                  "occurredAt"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "error": {
+              "properties": {
+                "code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "errorType": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                },
+                "userMessage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "errorType",
+                "code",
+                "message",
+                "retryable",
+                "userMessage"
+              ],
+              "type": "object"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-failed",
+              "type": "string"
+            },
+            "usage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "provider": {
+                    "type": "string"
+                  },
+                  "providerSource": {
+                    "type": "string"
+                  },
+                  "tierKey": {
+                    "type": "string"
+                  },
+                  "tierVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "inputTokens",
+                  "outputTokens",
+                  "provider",
+                  "model"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts",
+            "error"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "connectorApiCalls": {
+              "items": {
+                "properties": {
+                  "callSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "connectorSlug": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "statusCode": {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connectorSlug",
+                  "method",
+                  "endpoint",
+                  "statusCode",
+                  "occurredAt",
+                  "vertexId",
+                  "callSeq"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "droppedUsage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "componentType": {
+                    "type": "string"
+                  },
+                  "dropSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "const": "missing-provider-or-model",
+                    "type": "string"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vertexId",
+                  "componentType",
+                  "dropSeq",
+                  "reason",
+                  "inputTokens",
+                  "outputTokens",
+                  "occurredAt"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "error": {
+              "properties": {
+                "code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "errorType": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                },
+                "userMessage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "errorType",
+                "code",
+                "message",
+                "retryable",
+                "userMessage"
+              ],
+              "type": "object"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-failed-handled",
+              "type": "string"
+            },
+            "usage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "provider": {
+                    "type": "string"
+                  },
+                  "providerSource": {
+                    "type": "string"
+                  },
+                  "tierKey": {
+                    "type": "string"
+                  },
+                  "tierVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "inputTokens",
+                  "outputTokens",
+                  "provider",
+                  "model"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts",
+            "error"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "connectorApiCalls": {
+              "items": {
+                "properties": {
+                  "callSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "connectorSlug": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "statusCode": {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connectorSlug",
+                  "method",
+                  "endpoint",
+                  "statusCode",
+                  "occurredAt",
+                  "vertexId",
+                  "callSeq"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "droppedUsage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "componentType": {
+                    "type": "string"
+                  },
+                  "dropSeq": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "occurredAt": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "const": "missing-provider-or-model",
+                    "type": "string"
+                  },
+                  "vertexId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vertexId",
+                  "componentType",
+                  "dropSeq",
+                  "reason",
+                  "inputTokens",
+                  "outputTokens",
+                  "occurredAt"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-cancelled",
+              "type": "string"
+            },
+            "usage": {
+              "items": {
+                "properties": {
+                  "cacheCreationTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "cacheReadTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "characterCount": {
+                    "type": "number"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "inputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "outputTokens": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "provider": {
+                    "type": "string"
+                  },
+                  "providerSource": {
+                    "type": "string"
+                  },
+                  "tierKey": {
+                    "type": "string"
+                  },
+                  "tierVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "inputTokens",
+                  "outputTokens",
+                  "provider",
+                  "model"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "reason": {
+              "enum": [
+                "upstream-failed",
+                "upstream-cancelled",
+                "reused-from-prior-run",
+                "conditional-branch-not-taken"
+              ],
+              "type": "string"
+            },
+            "reusedFromRunId": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-skipped",
+              "type": "string"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "loop-iteration-started",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "loopVertexId",
+            "iterationIndex",
+            "iterationTotal",
+            "loopIterationPath",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "iterationIndex": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterationTotal": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "loopIterationPath": {
+              "maxLength": 256,
+              "pattern": "^(?:L[0-9a-f]{12}\\.)?\\d+(?:\\.\\d+)*$",
+              "type": "string"
+            },
+            "loopVertexId": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "BUILT",
+                "FAILED",
+                "CANCELLED"
+              ],
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "loop-iteration-finished",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "loopVertexId",
+            "iterationIndex",
+            "iterationTotal",
+            "loopIterationPath",
+            "status",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "terminal",
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "SUCCEEDED",
+                "FAILED",
+                "TIMED_OUT",
+                "CANCELLED"
+              ],
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "run-finished",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "ts",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "content",
+              "type": "string"
+            },
+            "level": {
+              "enum": [
+                "debug",
+                "info",
+                "warn",
+                "error"
+              ],
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "meta": {
+              "additionalProperties": {},
+              "propertyNames": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "shortened": {
+              "properties": {
+                "originalBytes": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "originalBytes"
+              ],
+              "type": "object"
+            },
+            "ts": {
+              "type": "number"
+            },
+            "type": {
+              "const": "log",
+              "type": "string"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "level",
+            "message",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "category": {
+              "const": "content",
+              "type": "string"
+            },
+            "dropped": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "ts": {
+              "type": "number"
+            },
+            "type": {
+              "const": "log_truncated",
+              "type": "string"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "dropped",
+            "ts"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "agentDepth": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "block": {
+              "oneOf": [
+                {
+                  "properties": {
+                    "shortened": {
+                      "properties": {
+                        "originalBytes": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "originalBytes"
+                      ],
+                      "type": "object"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "text-delta",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "shortened": {
+                      "properties": {
+                        "originalBytes": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "originalBytes"
+                      ],
+                      "type": "object"
+                    },
+                    "toolCallId": {
+                      "type": "string"
+                    },
+                    "toolInput": {},
+                    "toolName": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "tool-use",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "toolCallId",
+                    "toolName",
+                    "toolInput"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "durationMs": {
+                      "type": "number"
+                    },
+                    "isError": {
+                      "type": "boolean"
+                    },
+                    "output": {},
+                    "shortened": {
+                      "properties": {
+                        "originalBytes": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "originalBytes"
+                      ],
+                      "type": "object"
+                    },
+                    "toolCallId": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "tool-result",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "toolCallId"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "enum": [
+                        "cancelled",
+                        "parsing-error",
+                        "tool-error",
+                        "unknown"
+                      ],
+                      "type": "string"
+                    },
+                    "shortened": {
+                      "properties": {
+                        "originalBytes": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "originalBytes"
+                      ],
+                      "type": "object"
+                    },
+                    "type": {
+                      "const": "error",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "message",
+                    "reason"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "payload": {
+                      "additionalProperties": {},
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "rendererHint": {
+                      "type": "string"
+                    },
+                    "shortened": {
+                      "properties": {
+                        "originalBytes": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "originalBytes"
+                      ],
+                      "type": "object"
+                    },
+                    "type": {
+                      "const": "custom",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "rendererHint",
+                    "payload"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "category": {
+              "const": "content",
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "sessionId": {
+              "type": "string"
+            },
+            "ts": {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "type": "string"
+            },
+            "type": {
+              "const": "vertex-content-block",
+              "type": "string"
+            },
+            "vertexId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "category",
+            "runId",
+            "vertexId",
+            "ts",
+            "block"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "id": {
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event"
+  ],
+  "title": "RunEventStreamEntryV1",
+  "type": "object"
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "componentId": "github.github-list-repos",
+  "vendor": "github",
+  "componentName": "github-list-repos",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "org",
+      "type",
+      "perPage",
+      "page"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "org": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "type": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "all",
+          "owner",
+          "member"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"all\"|\"owner\"|\"member\""
+        }
+      },
+      "perPage": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "max": {
+          "value": 100,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0",
+          "max": "Too big: expected number to be <=100"
+        }
+      },
+      "page": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

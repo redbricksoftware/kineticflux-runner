@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "componentId": "telegram.telegram_send_message",
+  "vendor": "telegram",
+  "componentName": "telegram_send_message",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "chatId",
+      "text",
+      "parseMode"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "chatId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "text": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "parseMode": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "HTML",
+          "Markdown",
+          "MarkdownV2"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"HTML\"|\"Markdown\"|\"MarkdownV2\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

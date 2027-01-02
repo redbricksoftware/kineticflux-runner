@@ -1,0 +1,16 @@
+{
+  "description": "Minimized differential fuzz regression cases found against runner 4170d5162.",
+  "cases": [
+    {
+      "id": "fuzz-26-raw-body-default-content-type",
+      "seed": 20261231,
+      "sourceCase": "fuzz-26",
+      "finding": "The step sends through `request` of undici, which adds no Content-Type to a raw body. `fetch` would add text/plain;charset=UTF-8; an earlier version of this case expected that.",
+      "method": "PUT",
+      "bodyType": "raw",
+      "body": "raw body",
+      "expectedContentType": "",
+      "expectedBody": "raw body"
+    }
+  ]
+}

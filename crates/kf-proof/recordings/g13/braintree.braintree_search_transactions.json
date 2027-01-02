@@ -1,0 +1,824 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g13",
+  "component": "braintree.braintree_search_transactions",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_search",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7InNlYXJjaCI6eyJ0cmFuc2FjdGlvbnMiOnsiZWRnZXMiOlt7Im5vZGUiOnsiaWQiOiJ0eF8xIiwic3RhdHVzIjoiU0VUVExFRCJ9fV0sInBhZ2VJbmZvIjp7Imhhc05leHRQYWdlIjpmYWxzZX19fX19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"transactions\":[{\"id\":\"tx_1\",\"status\":\"SETTLED\"}],\"count\":1,\"hasNextPage\":false,\"endCursor\":null}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"status\":\"opt-value\",\"minAmount\":2,\"maxAmount\":2,\"limit\":51,\"after\":\"2026-01-02T12:00:00Z\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7InNlYXJjaCI6eyJ0cmFuc2FjdGlvbnMiOnsiZWRnZXMiOlt7Im5vZGUiOnsiaWQiOiJ0eF8xIiwic3RhdHVzIjoiU0VUVExFRCJ9fV0sInBhZ2VJbmZvIjp7Imhhc05leHRQYWdlIjpmYWxzZX19fX19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7InN0YXR1cyI6eyJpbiI6WyJvcHQtdmFsdWUiXX0sImFtb3VudCI6eyJ2YWx1ZSI6eyJncmVhdGVyVGhhbk9yRXF1YWxUbyI6IjIiLCJsZXNzVGhhbk9yRXF1YWxUbyI6IjIifX19LCJmaXJzdCI6NTEsImFmdGVyIjoiMjAyNi0wMS0wMlQxMjowMDowMFoifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"transactions\":[{\"id\":\"tx_1\",\"status\":\"SETTLED\"}],\"count\":1,\"hasNextPage\":false,\"endCursor\":null}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"status\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7InNlYXJjaCI6eyJ0cmFuc2FjdGlvbnMiOnsiZWRnZXMiOlt7Im5vZGUiOnsiaWQiOiJ0eF8xIiwic3RhdHVzIjoiU0VUVExFRCJ9fV0sInBhZ2VJbmZvIjp7Imhhc05leHRQYWdlIjpmYWxzZX19fX19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7InN0YXR1cyI6eyJpbiI6WyJDYWbDqSDwn5qAIFwiYSZiL2MlMjBcIlxubGluZTIiXX19LCJmaXJzdCI6NTB9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"transactions\":[{\"id\":\"tx_1\",\"status\":\"SETTLED\"}],\"count\":1,\"hasNextPage\":false,\"endCursor\":null}"
+      }
+    },
+    {
+      "name": "odd_invalid_status",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"status\":12345}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): status: Invalid input: expected string, received number",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Braintree API error: HTTP 401",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Braintree API error: HTTP 429",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Braintree API error: HTTP 429",
+          "retryable": true,
+          "retryAfterMs": 5000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Braintree API error: HTTP 500",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of Braintree could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Braintree could not be read: it is not what Braintree documents. Something between the runner and Braintree may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Braintree could not be read: it is not what Braintree documents. Something between the runner and Braintree may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Braintree could not be read: it is not what Braintree documents. Something between the runner and Braintree may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "merchantId": "bt_merch_invented",
+          "publicKey": "bt_pub_invented",
+          "privateKey": "bt_priv_invented",
+          "environment": "sandbox"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://payments.sandbox.braintree-api.com/graphql",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YnRfcHViX2ludmVudGVkOmJ0X3ByaXZfaW52ZW50ZWQ="
+            ],
+            [
+              "braintree-version",
+              "2024-08-01"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgICAgcXVlcnkgU2VhcmNoVHJhbnNhY3Rpb25zKCRpbnB1dDogVHJhbnNhY3Rpb25TZWFyY2hJbnB1dCEsICRmaXJzdDogSW50ISwgJGFmdGVyOiBTdHJpbmcpIHtcbiAgICAgICAgc2VhcmNoIHtcbiAgICAgICAgICB0cmFuc2FjdGlvbnMoaW5wdXQ6ICRpbnB1dCwgZmlyc3Q6ICRmaXJzdCwgYWZ0ZXI6ICRhZnRlcikge1xuICAgICAgICAgICAgcGFnZUluZm8geyBoYXNOZXh0UGFnZSBlbmRDdXJzb3IgfVxuICAgICAgICAgICAgZWRnZXMge1xuICAgICAgICAgICAgICBub2RlIHtcbiAgICAgICAgICAgICAgICBpZFxuICAgICAgICAgICAgICAgIGFtb3VudCB7IHZhbHVlIGN1cnJlbmN5Q29kZSB9XG4gICAgICAgICAgICAgICAgc3RhdHVzXG4gICAgICAgICAgICAgICAgY3JlYXRlZEF0XG4gICAgICAgICAgICAgICAgY3VzdG9tZXIgeyBlbWFpbCBmaXJzdE5hbWUgbGFzdE5hbWUgfVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICB9XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG4gICAgIiwidmFyaWFibGVzIjp7ImlucHV0Ijp7fSwiZmlyc3QiOjUwfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Cannot read properties of undefined (reading 'errors')",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

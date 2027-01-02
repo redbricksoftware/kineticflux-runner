@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "github.github_webhook_trigger",
+  "version": 3,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_push",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"ref\\\":\\\"refs/heads/main\\\",\\\"repository\\\":{\\\"full_name\\\":\\\"org/repo\\\"},\\\"sender\\\":{\\\"login\\\":\\\"octo\\\"}}\",\"headers\":{\"x-github-event\":\"push\"},\"eventTypes\":[\"push\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{\"eventTypes\":[\"push\"]}",
+        "headers": {
+          "x-github-event": "push"
+        },
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"action\":null,\"repository\":null,\"sender\":null,\"raw\":{}}"
+      }
+    },
+    {
+      "name": "ordinary_pull_request_opened",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"action\\\":\\\"opened\\\",\\\"repository\\\":{\\\"full_name\\\":\\\"org/repo\\\"},\\\"sender\\\":{\\\"login\\\":\\\"octo\\\"}}\",\"headers\":{\"x-github-event\":\"pull_request\"}}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {
+          "x-github-event": "pull_request"
+        },
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"action\":\"opened\",\"repository\":\"org/repo\",\"sender\":\"octo\",\"raw\":{\"action\":\"opened\",\"repository\":{\"full_name\":\"org/repo\"},\"sender\":{\"login\":\"octo\"}}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"<<<\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"action\":null,\"repository\":null,\"sender\":null,\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"action\":null,\"repository\":null,\"sender\":null,\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"action\":\"created\",\"repository\":null,\"sender\":null,\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

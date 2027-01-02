@@ -1,0 +1,737 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g2",
+  "component": "todoist.todoist_create_task",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_create",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjZYN3JNODk5N2czUlFtdmgiLCJjb250ZW50IjoiV3JpdGUgZG9jcyIsImRlc2NyaXB0aW9uIjoiIiwicHJvamVjdF9pZCI6InAxIiwicHJpb3JpdHkiOjIsInVybCI6Imh0dHBzOi8vdG9kb2lzdC5jb20vc2hvd1Rhc2s/aWQ9Nlg3ck04OTk3ZzNSUW12aCJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"6X7rM8997g3RQmvh\",\"content\":\"Write docs\",\"description\":\"\",\"projectId\":\"p1\",\"priority\":2,\"url\":\"https://app.todoist.com/app/task/6X7rM8997g3RQmvh\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2,\"description\":\"opt-value\",\"projectId\":\"opt-value\",\"dueString\":\"opt-value\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjZYN3JNODk5N2czUlFtdmgiLCJjb250ZW50IjoiV3JpdGUgZG9jcyIsImRlc2NyaXB0aW9uIjoiIiwicHJvamVjdF9pZCI6InAxIiwicHJpb3JpdHkiOjIsInVybCI6Imh0dHBzOi8vdG9kb2lzdC5jb20vc2hvd1Rhc2s/aWQ9Nlg3ck04OTk3ZzNSUW12aCJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsImRlc2NyaXB0aW9uIjoib3B0LXZhbHVlIiwicHJvamVjdF9pZCI6Im9wdC12YWx1ZSIsInByaW9yaXR5IjoyLCJkdWVfc3RyaW5nIjoib3B0LXZhbHVlIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"6X7rM8997g3RQmvh\",\"content\":\"Write docs\",\"description\":\"\",\"projectId\":\"p1\",\"priority\":2,\"url\":\"https://app.todoist.com/app/task/6X7rM8997g3RQmvh\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjZYN3JNODk5N2czUlFtdmgiLCJjb250ZW50IjoiV3JpdGUgZG9jcyIsImRlc2NyaXB0aW9uIjoiIiwicHJvamVjdF9pZCI6InAxIiwicHJpb3JpdHkiOjIsInVybCI6Imh0dHBzOi8vdG9kb2lzdC5jb20vc2hvd1Rhc2s/aWQ9Nlg3ck04OTk3ZzNSUW12aCJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiQ2Fmw6kg8J+agCBcImEmYi9jJTIwXCJcbmxpbmUyIiwicHJpb3JpdHkiOjJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"6X7rM8997g3RQmvh\",\"content\":\"Write docs\",\"description\":\"\",\"projectId\":\"p1\",\"priority\":2,\"url\":\"https://app.todoist.com/app/task/6X7rM8997g3RQmvh\"}"
+      }
+    },
+    {
+      "name": "odd_missing_content",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): content: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "content"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Todoist API error: HTTP 401 — Unauthorized",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Todoist API error: HTTP 429 — Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Todoist API error: HTTP 429 — Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": 5000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Todoist API error: HTTP 500 — Internal Server Error",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Todoist could not be read, so the request may have been carried out. Look in Todoist before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Todoist could not be read, so the request may have been carried out. Look in Todoist before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Todoist could not be read, so the request may have been carried out. Look in Todoist before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Todoist could not be read, so the request may have been carried out. Look in Todoist before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50IjoiV3JpdGUgZG9jcyIsInByaW9yaXR5IjoyfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Todoist could not be read, so the request may have been carried out. Look in Todoist before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"content\":\"Write docs\",\"priority\":2}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

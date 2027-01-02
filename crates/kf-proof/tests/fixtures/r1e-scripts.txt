@@ -1,0 +1,127 @@
+return value
+return value.subtotal
+return typeof value
+return String(value)
+return value + 1
+return value.length
+return value.trim().toUpperCase()
+return value.map(x => x * 2)
+return value.nope.deeper
+return $source.rows.map(r => r.q ?? null)
+return $source.rows.reduce((s, r) => s + Number(r.q || 0), 0)
+return $source.o
+return $source.big
+return $source.d.slice(0, 10)
+return new Date($source.d)
+return new Date($source.d).getTime()
+return new Date('nope')
+return new Date('nope').toISOString()
+return new Date(2025, 0, 1, 12).toISOString()
+return new Date(0).toString()
+return new Date(0).toLocaleDateString()
+return new Date(0).toLocaleString('en-US')
+return (1234567.891).toLocaleString()
+return (1234567.891).toLocaleString('de-DE')
+return $source.f.toFixed(3)
+return 0.1 + 0.2
+return 1e300 * 1e10
+return -0
+return [NaN, -0, undefined, () => 1, Symbol('x')]
+return { a: undefined, f() {}, n: NaN }
+return () => 1
+return Symbol('x')
+return 10n
+return { x: 10n }
+return new Map([[1, 2]])
+return new Set([1])
+return new Uint8Array([1, 2, 3])
+return /a/g
+return new Error('as a value')
+return { toJSON() { return 'mine' } }
+return { toJSON() { throw new Error('in toJSON') } }
+return Promise.resolve(1)
+return (async () => 1)()
+const o = {}; o.self = o; return o
+throw new Error('boom')
+throw new TypeError('t')
+throw 'text'
+throw null
+throw undefined
+throw 42
+throw { message: 'obj' }
+throw { a: 1 }
+throw Object.assign(new Error('m'), { name: 'SyntaxError' })
+return JSON.parse('{')
+return eval('1+')
+return eval('1+1')
+return new Function('return 7')()
+return (
+}
+}; return 1; {
+return 1; }) (); (function() { return 2
+return await 1
+yield 1
+return this === undefined
+return typeof this
+return typeof globalThis
+return Object.getOwnPropertyNames(globalThis).sort().join()
+return typeof console + typeof setTimeout + typeof fetch + typeof structuredClone + typeof Intl + typeof WebAssembly + typeof URL + typeof TextEncoder + typeof queueMicrotask + typeof btoa + typeof navigator + typeof performance
+console.log(1); return 1
+return typeof Iterator + typeof WeakRef + typeof Temporal + typeof Float16Array
+return Object.groupBy($source.a, x => x % 2 ? 'odd' : 'even')
+return $source.a.toSorted()
+return $source.a.with(0, 9)
+return new Set([1, 2]).union(new Set([3])).size
+return Array.fromAsync ? 1 : 0
+return 'a-b-c'.replaceAll('-', '+')
+return 'x'.at(-1)
+return 'ß'.toUpperCase() + 'İ'.toLowerCase()
+return 'é'.normalize('NFD').length
+return 'a'.localeCompare('B')
+return ['b', 'a', 'C', 'é'].sort((a, b) => a.localeCompare(b))
+return '🚀'.length + [...'🚀'].length
+return '\ud83d'
+return 'a\u0000b\u2028c'
+return /\p{L}+/u.exec('Café 1')[0]
+return 'x'.match(/(?<n>x)/).groups.n
+return 'aBc'.replace(/b/i, m => m + m)
+return /(a+)+$/.test('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!')
+while (true) {}
+const a = []; while (true) a.push('x'.repeat(1000))
+return 'x'.repeat(3000000).length
+return 'x'.repeat(3000000)
+return Array(200000).fill(1).length
+return Array(100000).fill('ab')
+function f(n) { return n ? f(n - 1) : 0 } return f(500)
+function f() { return f() } return f()
+let d = {}; for (let i = 0; i < 300; i++) d = { d }; return d
+value.x = 1; return value
+$source.n = 5; return $source.n
+value = 3; return value
+const value = 3; return value
+var value = 3; return value
+let $source = 1; return $source
+Object.prototype.polluted = 1; return {}
+Object.prototype.toJSON = () => 'p'; return { a: 1 }
+JSON.stringify = () => '"fake"'; return { a: 1 }
+Array.prototype.map = null; return 1
+return { __proto__: { a: 1 }, b: 2 }
+return JSON.parse('{"__proto__": 5, "a": 1}')
+return { constructor: 1, prototype: 2 }
+return { '10': 1, '9': 2, b: 3, a: 4 }
+return Math.max(...$source.a)
+return parseInt('08') + parseFloat('1.5e3x')
+return encodeURIComponent('a b&ü') + escape('ü')
+return decodeURIComponent('%')
+return 'abc'.padStart(5, '*') + [1, [2, [3]]].flat(Infinity)
+return 1_000 + 0b11 + 0o17
+return $source?.o?.a?.c?.[0]?.k ?? 'none'
+label: for (const x of [1, 2]) { for (;;) { continue label } } return 'ok'
+with ({ q: 1 }) { return q }
+return arguments.length
+return new.target
+'use strict'; undefinedVar = 1; return 1
+undefinedVar = 1; return undefinedVar
+// only a comment
+return 1 // comment at the end
+/* open

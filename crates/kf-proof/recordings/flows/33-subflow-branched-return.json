@@ -1,0 +1,446 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "33-subflow-branched-return",
+  "category": "subflow",
+  "description": "Callable flow with if-then-split returning one of two values",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "in1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "generic.flow_input_trigger",
+          "componentVersion": 1,
+          "__inputs": [
+            {
+              "name": "payload",
+              "type": "OBJECT",
+              "required": true
+            }
+          ],
+          "__outputs": [
+            {
+              "name": "grade",
+              "type": "STRING",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s1",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.if-then-split",
+          "componentVersion": 2,
+          "predicate": {
+            "field": "score",
+            "operator": "gt",
+            "value": 50
+          }
+        }
+      },
+      {
+        "id": "p",
+        "type": "component",
+        "position": {
+          "x": 400,
+          "y": -80
+        },
+        "data": {
+          "componentId": "core.template-render",
+          "componentVersion": 3,
+          "template": "PASS"
+        }
+      },
+      {
+        "id": "f",
+        "type": "component",
+        "position": {
+          "x": 400,
+          "y": 80
+        },
+        "data": {
+          "componentId": "core.template-render",
+          "componentVersion": 3,
+          "template": "FAIL"
+        }
+      },
+      {
+        "id": "ret",
+        "type": "component",
+        "position": {
+          "x": 600,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.flow_return",
+          "componentVersion": 2,
+          "__fields": [
+            {
+              "name": "grade",
+              "type": "STRING",
+              "required": true
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "in1",
+        "sourceHandle": "payload",
+        "target": "s1",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e2",
+        "source": "s1",
+        "sourceHandle": "then",
+        "target": "p",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e3",
+        "source": "s1",
+        "sourceHandle": "else",
+        "target": "f",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e4",
+        "source": "p",
+        "sourceHandle": "rendered",
+        "target": "ret",
+        "targetHandle": "grade"
+      },
+      {
+        "id": "e5",
+        "source": "f",
+        "sourceHandle": "rendered",
+        "target": "ret",
+        "targetHandle": "grade"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "in1": {
+      "payload": {
+        "score": 80
+      }
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "p": {
+            "rendered": "PASS",
+            "byteLength": 4
+          },
+          "s1": {
+            "else": {
+              "__kfBranchNotTaken": true
+            },
+            "then": {
+              "score": 80
+            }
+          },
+          "in1": {
+            "payload": {
+              "score": 80
+            }
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "f",
+        "componentId": "core.template-render",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "in1",
+        "componentId": "generic.flow_input_trigger",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "payload": {
+            "score": 80
+          },
+          "__inputs": [
+            {
+              "name": "payload",
+              "type": "OBJECT",
+              "required": true
+            }
+          ],
+          "__outputs": [
+            {
+              "name": "grade",
+              "type": "STRING",
+              "required": true
+            }
+          ],
+          "componentVersion": 1
+        },
+        "outputPayload": {
+          "payload": {
+            "score": 80
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "p",
+        "componentId": "core.template-render",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "score": 80
+          },
+          "template": "PASS",
+          "componentVersion": 3
+        },
+        "outputPayload": {
+          "rendered": "PASS",
+          "byteLength": 4
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "ret",
+        "componentId": "core.flow_return",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "s1",
+        "componentId": "core.if-then-split",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "score": 80
+          },
+          "predicate": {
+            "field": "score",
+            "value": 50,
+            "operator": "gt"
+          },
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "else": {
+            "__kfBranchNotTaken": true
+          },
+          "then": {
+            "score": 80
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "in1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "in1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "payload"
+          ],
+          "size": 24
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "s1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "s1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "then",
+            "else"
+          ],
+          "size": 56
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "p",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "p",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "rendered",
+            "byteLength"
+          ],
+          "size": 34
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "f",
+        "ts": "$TIMESTAMP",
+        "reason": "conditional-branch-not-taken",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "ret",
+        "ts": "$TIMESTAMP",
+        "reason": "upstream-failed",
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "163f73b6-5372-42ec-9cbd-4b372f8da478",
+        "flowId": "5286de36-9094-4650-a17d-82e8765efde7",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 3
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "zoom.zoom_events_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_meeting_started_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event\":\"meeting.started\",\"event_ts\":1767225600000,\"payload\":{\"account_id\":\"acc1\",\"object\":{\"id\":\"123\",\"topic\":\"Sync\"}}},\"eventTypes\":[\"meeting.started\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"meeting.started\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"meeting.started\",\"meetingId\":\"123\",\"meetingUuid\":\"\",\"topic\":\"Sync\",\"hostId\":\"\",\"accountId\":\"acc1\",\"occurredAt\":\"2026-01-01T00:00:00.000Z\",\"raw\":{\"event\":\"meeting.started\",\"event_ts\":1767225600000,\"payload\":{\"account_id\":\"acc1\",\"object\":{\"id\":\"123\",\"topic\":\"Sync\"}}}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"event\\\":\\\"meeting.started\\\",\\\"event_ts\\\":1767225600000,\\\"payload\\\":{\\\"account_id\\\":\\\"acc1\\\",\\\"object\\\":{\\\"id\\\":\\\"123\\\",\\\"topic\\\":\\\"Sync\\\"}}}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"meeting.started\",\"meetingId\":\"123\",\"meetingUuid\":\"\",\"topic\":\"Sync\",\"hostId\":\"\",\"accountId\":\"acc1\",\"occurredAt\":\"2026-01-01T00:00:00.000Z\",\"raw\":{\"event\":\"meeting.started\",\"event_ts\":1767225600000,\"payload\":{\"account_id\":\"acc1\",\"object\":{\"id\":\"123\",\"topic\":\"Sync\"}}}}"
+      }
+    },
+    {
+      "name": "ordinary_url_validation_always_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event\":\"endpoint.url_validation\",\"payload\":{\"plainToken\":\"abc\"}},\"eventTypes\":[\"meeting.started\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"meeting.started\"]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"endpoint.url_validation\",\"meetingId\":\"\",\"meetingUuid\":\"\",\"topic\":\"\",\"hostId\":\"\",\"accountId\":\"\",\"occurredAt\":\"\",\"raw\":{\"event\":\"endpoint.url_validation\",\"payload\":{\"plainToken\":\"abc\"}}}"
+      }
+    },
+    {
+      "name": "ordinary_filter_declined",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event\":\"meeting.ended\",\"payload\":{}},\"eventTypes\":[\"meeting.started\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"meeting.started\"]}",
+        "headers": {},
+        "accepted": false,
+        "declined": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"meetingId\":\"\",\"meetingUuid\":\"\",\"topic\":\"\",\"hostId\":\"\",\"accountId\":\"\",\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "ordinary_empty_filter_accepts_all",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event\":\"recording.completed\",\"payload\":{}},\"eventTypes\":[]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"recording.completed\",\"meetingId\":\"\",\"meetingUuid\":\"\",\"topic\":\"\",\"hostId\":\"\",\"accountId\":\"\",\"occurredAt\":\"\",\"raw\":{\"event\":\"recording.completed\",\"payload\":{}}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{bad\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"meetingId\":\"\",\"meetingUuid\":\"\",\"topic\":\"\",\"hostId\":\"\",\"accountId\":\"\",\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"meetingId\":\"\",\"meetingUuid\":\"\",\"topic\":\"\",\"hostId\":\"\",\"accountId\":\"\",\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"test.event\",\"meetingId\":\"\",\"meetingUuid\":\"\",\"topic\":\"\",\"hostId\":\"\",\"accountId\":\"\",\"occurredAt\":\"\",\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

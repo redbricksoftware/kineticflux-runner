@@ -1,0 +1,4 @@
+# Tests that compare with the Node runner find its built files here: a clone of
+# kineticflux-runner-node beside this one. Set the variable yourself to use another place.
+[env]
+KF_NODE_RUNNER_DIST = { value = "../kineticflux-runner-node/dist", relative = true }

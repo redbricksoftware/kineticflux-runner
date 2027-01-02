@@ -1,0 +1,1060 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g3",
+  "component": "notion.notion-create-page",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_create",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJwYWdlIiwiaWQiOiIyNDgxMDRjZC00NzdlLTgwZmQtYjc1Ny1lOTQ1ZDM4MDAwYmQiLCJjcmVhdGVkX3RpbWUiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLCJsYXN0X2VkaXRlZF90aW1lIjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwiYXJjaGl2ZWQiOmZhbHNlLCJ1cmwiOiJodHRwczovL3d3dy5ub3Rpb24uc28vMjQ4MTA0Y2Q0NzdlODBmZGI3NTdlOTQ1ZDM4MDAwYmQiLCJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoicDAifSwicHJvcGVydGllcyI6eyJ0aXRsZSI6eyJpZCI6InRpdGxlIiwidHlwZSI6InRpdGxlIiwidGl0bGUiOlt7InBsYWluX3RleHQiOiJEb2MifV19fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"page\":{\"object\":\"page\",\"id\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"created_time\":\"2026-01-01T00:00:00.000Z\",\"last_edited_time\":\"2026-01-01T00:00:00.000Z\",\"archived\":false,\"url\":\"https://www.notion.so/248104cd477e80fdb757e945d38000bd\",\"parent\":{\"type\":\"page_id\",\"page_id\":\"p0\"},\"properties\":{\"title\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"plain_text\":\"Doc\"}]}}}}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\",\"properties\":{\"note\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"children\":[{\"a\":\"1\"},{\"b\":\"2\"}]}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJwYWdlIiwiaWQiOiIyNDgxMDRjZC00NzdlLTgwZmQtYjc1Ny1lOTQ1ZDM4MDAwYmQiLCJjcmVhdGVkX3RpbWUiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLCJsYXN0X2VkaXRlZF90aW1lIjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwiYXJjaGl2ZWQiOmZhbHNlLCJ1cmwiOiJodHRwczovL3d3dy5ub3Rpb24uc28vMjQ4MTA0Y2Q0NzdlODBmZGI3NTdlOTQ1ZDM4MDAwYmQiLCJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoicDAifSwicHJvcGVydGllcyI6eyJ0aXRsZSI6eyJpZCI6InRpdGxlIiwidHlwZSI6InRpdGxlIiwidGl0bGUiOlt7InBsYWluX3RleHQiOiJEb2MifV19fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XSwibm90ZSI6IkNhZsOpIPCfmoAgXCJhJmIvYyUyMFwiXG5saW5lMiJ9LCJjaGlsZHJlbiI6W3siYSI6IjEifSx7ImIiOiIyIn1dfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"page\":{\"object\":\"page\",\"id\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"created_time\":\"2026-01-01T00:00:00.000Z\",\"last_edited_time\":\"2026-01-01T00:00:00.000Z\",\"archived\":false,\"url\":\"https://www.notion.so/248104cd477e80fdb757e945d38000bd\",\"parent\":{\"type\":\"page_id\",\"page_id\":\"p0\"},\"properties\":{\"title\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"plain_text\":\"Doc\"}]}}}}"
+      }
+    },
+    {
+      "name": "ordinary_enum_parentType_database",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"database\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJwYWdlIiwiaWQiOiIyNDgxMDRjZC00NzdlLTgwZmQtYjc1Ny1lOTQ1ZDM4MDAwYmQiLCJjcmVhdGVkX3RpbWUiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLCJsYXN0X2VkaXRlZF90aW1lIjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwiYXJjaGl2ZWQiOmZhbHNlLCJ1cmwiOiJodHRwczovL3d3dy5ub3Rpb24uc28vMjQ4MTA0Y2Q0NzdlODBmZGI3NTdlOTQ1ZDM4MDAwYmQiLCJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoicDAifSwicHJvcGVydGllcyI6eyJ0aXRsZSI6eyJpZCI6InRpdGxlIiwidHlwZSI6InRpdGxlIiwidGl0bGUiOlt7InBsYWluX3RleHQiOiJEb2MifV19fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6ImRhdGFiYXNlX2lkIiwiZGF0YWJhc2VfaWQiOiIyNDgxMDRjZC00NzdlLTgwZmQtYjc1Ny1lOTQ1ZDM4MDAwYmQifSwicHJvcGVydGllcyI6eyJ0aXRsZSI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijp7ImNvbnRlbnQiOiJEb2MifX1dfX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"page\":{\"object\":\"page\",\"id\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"created_time\":\"2026-01-01T00:00:00.000Z\",\"last_edited_time\":\"2026-01-01T00:00:00.000Z\",\"archived\":false,\"url\":\"https://www.notion.so/248104cd477e80fdb757e945d38000bd\",\"parent\":{\"type\":\"page_id\",\"page_id\":\"p0\"},\"properties\":{\"title\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"plain_text\":\"Doc\"}]}}}}"
+      }
+    },
+    {
+      "name": "ordinary_list_empty_children",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\",\"children\":[]}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvYmplY3QiOiJwYWdlIiwiaWQiOiIyNDgxMDRjZC00NzdlLTgwZmQtYjc1Ny1lOTQ1ZDM4MDAwYmQiLCJjcmVhdGVkX3RpbWUiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLCJsYXN0X2VkaXRlZF90aW1lIjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwiYXJjaGl2ZWQiOmZhbHNlLCJ1cmwiOiJodHRwczovL3d3dy5ub3Rpb24uc28vMjQ4MTA0Y2Q0NzdlODBmZGI3NTdlOTQ1ZDM4MDAwYmQiLCJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoicDAifSwicHJvcGVydGllcyI6eyJ0aXRsZSI6eyJpZCI6InRpdGxlIiwidHlwZSI6InRpdGxlIiwidGl0bGUiOlt7InBsYWluX3RleHQiOiJEb2MifV19fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"page\":{\"object\":\"page\",\"id\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"created_time\":\"2026-01-01T00:00:00.000Z\",\"last_edited_time\":\"2026-01-01T00:00:00.000Z\",\"archived\":false,\"url\":\"https://www.notion.so/248104cd477e80fdb757e945d38000bd\",\"parent\":{\"type\":\"page_id\",\"page_id\":\"p0\"},\"properties\":{\"title\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"plain_text\":\"Doc\"}]}}}}"
+      }
+    },
+    {
+      "name": "odd_missing_parentType",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): parentType: Invalid option: expected one of \"page\"|\"database\"",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "parentType"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Request to Notion API failed with status: 401",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Request to Notion API failed with status: 429",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Request to Notion API failed with status: 429",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Request to Notion API failed with status: 500",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Notion could not be read, so the request may have been carried out. Look in Notion before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Notion could not be read, so the request may have been carried out. Look in Notion before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Notion could not be read, so the request may have been carried out. Look in Notion before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Notion could not be read, so the request may have been carried out. Look in Notion before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "NOTION_INTERNAL",
+        "creds": {
+          "token": "ntn_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.notion.com/v1/pages",
+          "headers": [
+            [
+              "authorization",
+              "Bearer ntn_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "notion-version",
+              "2025-09-03"
+            ],
+            [
+              "user-agent",
+              "notionhq-client/5.35.2"
+            ]
+          ],
+          "bodyBase64": "eyJwYXJlbnQiOnsidHlwZSI6InBhZ2VfaWQiLCJwYWdlX2lkIjoiMjQ4MTA0Y2QtNDc3ZS04MGZkLWI3NTctZTk0NWQzODAwMGJkIn0sInByb3BlcnRpZXMiOnsidGl0bGUiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6eyJjb250ZW50IjoiRG9jIn19XX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Notion could not be read, so the request may have been carried out. Look in Notion before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"parentType\":\"page\",\"parentId\":\"248104cd-477e-80fd-b757-e945d38000bd\",\"title\":\"Doc\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "NotionCreatePageComponent: expected NOTION_INTERNAL or NOTION_OAUTH2, got WRONG_AUTH_TYPE",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

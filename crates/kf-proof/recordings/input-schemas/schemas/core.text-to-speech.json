@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.text-to-speech",
+  "vendor": "core",
+  "componentName": "text-to-speech",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "provider",
+      "model",
+      "voice",
+      "text",
+      "format",
+      "openaiCredential",
+      "elevenlabsCredential",
+      "speed"
+    ],
+    "fields": {
+      "provider": {
+        "kind": "enum",
+        "values": [
+          "openai",
+          "elevenlabs"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"openai\"|\"elevenlabs\""
+        }
+      },
+      "model": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "voice": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "text": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "format": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "mp3",
+        "values": [
+          "mp3",
+          "wav",
+          "opus",
+          "flac"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"mp3\"|\"wav\"|\"opus\"|\"flac\""
+        }
+      },
+      "openaiCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "elevenlabsCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "speed": {
+        "kind": "union",
+        "optional": true,
+        "options": [
+          {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        ],
+        "errors": {
+          "union": "Invalid input"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

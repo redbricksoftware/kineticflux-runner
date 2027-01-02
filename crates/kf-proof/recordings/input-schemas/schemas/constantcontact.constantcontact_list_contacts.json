@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "componentId": "constantcontact.constantcontact_list_contacts",
+  "vendor": "constantcontact",
+  "componentName": "constantcontact_list_contacts",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "limit",
+      "cursor",
+      "status"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "limit": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 50,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0"
+        }
+      },
+      "cursor": {
+        "kind": "string",
+        "optional": true,
+        "nullable": true,
+        "trim": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "status": {
+        "kind": "enum",
+        "optional": true,
+        "nullable": true,
+        "values": [
+          "active",
+          "unsubscribed",
+          "pending_confirmation",
+          "not_set",
+          "temp_hold",
+          "deleted",
+          "all"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"active\"|\"unsubscribed\"|\"pending_confirmation\"|\"not_set\"|\"temp_hold\"|\"deleted\"|\"all\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

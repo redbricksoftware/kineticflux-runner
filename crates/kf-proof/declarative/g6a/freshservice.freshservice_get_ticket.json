@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "componentId": "freshservice.freshservice_get_ticket",
+  "vendor": "freshservice",
+  "vendorDisplayName": "Freshservice",
+  "vendorIcon": "Headphones",
+  "componentName": "freshservice_get_ticket",
+  "displayName": "Get Ticket",
+  "description": "Retrieve a Freshservice IT support ticket by ID",
+  "icon": "headphones-logo",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "subdomain-template",
+    "credentialField": "domain",
+    "label": "domain",
+    "template": "https://{subdomain}.freshservice.com/api/v2"
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "apiKey",
+    "passwordField": null,
+    "passwordLiteral": "X"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/tickets/{ticketId}",
+    "pathParams": {
+      "ticketId": {
+        "from": "input",
+        "name": "ticketId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.ticket.id",
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Freshservice Connection",
+      "required": true,
+      "default": null,
+      "info": "Freshservice connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "ticketId",
+      "type": "NUMBER",
+      "displayName": "Ticket ID",
+      "required": true,
+      "default": null,
+      "info": "Numeric ID of the Freshservice ticket to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "ticket",
+      "displayName": "Ticket",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.ticket",
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": {},
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

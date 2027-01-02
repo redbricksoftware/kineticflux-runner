@@ -1,0 +1,203 @@
+{
+  "formatVersion": 1,
+  "componentId": "magento.magento_get_product",
+  "vendor": "magento",
+  "vendorDisplayName": "Magento",
+  "vendorIcon": "ShoppingBag",
+  "componentName": "magento_get_product",
+  "displayName": "Get Product",
+  "description": "Retrieve a single product by SKU from a Magento 2 store",
+  "icon": "ShoppingBag",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "domain",
+    "pathSuffix": "/rest/V1",
+    "prependHttps": true
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/products/{sku}",
+    "pathParams": {
+      "sku": {
+        "from": "input",
+        "name": "sku",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Magento Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "sku",
+      "type": "STRING",
+      "displayName": "SKU",
+      "required": true,
+      "default": null,
+      "info": "The unique SKU of the product to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "Product ID",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "sku",
+      "displayName": "SKU",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.sku"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "name",
+      "displayName": "Name",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.name"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "price",
+      "displayName": "Price",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.price"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "status",
+      "displayName": "Status",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.status"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "type_id",
+      "displayName": "Type",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.type_id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

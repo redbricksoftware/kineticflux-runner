@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "componentId": "auth0.auth0_get_user",
+  "vendor": "auth0",
+  "vendorDisplayName": "Auth0",
+  "vendorIcon": "shield-logo",
+  "componentName": "auth0_get_user",
+  "displayName": "Get User",
+  "description": "Retrieve a single Auth0 user by ID",
+  "icon": "shield-logo",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "domain",
+    "pathSuffix": "/api/v2",
+    "prependHttps": true
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/users/{userId}",
+    "pathParams": {
+      "userId": {
+        "from": "input",
+        "name": "userId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.user_id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Auth0 Connection",
+      "required": true,
+      "default": null,
+      "info": "Auth0 connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "userId",
+      "type": "STRING",
+      "displayName": "User ID",
+      "required": true,
+      "default": null,
+      "info": "Auth0 user ID (e.g. \"auth0|6153b8...\"). Found in the user's profile in the Auth0 Dashboard.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "user",
+      "displayName": "User",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": {},
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

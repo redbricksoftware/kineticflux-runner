@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.merge",
+  "vendor": "core",
+  "componentName": "merge",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "left",
+      "right",
+      "mode",
+      "leftKey",
+      "rightKey"
+    ],
+    "fields": {
+      "left": {
+        "kind": "array",
+        "element": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "right": {
+        "kind": "array",
+        "element": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "mode": {
+        "kind": "enum",
+        "values": [
+          "concat",
+          "inner",
+          "left",
+          "right",
+          "full"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"concat\"|\"inner\"|\"left\"|\"right\"|\"full\""
+        }
+      },
+      "leftKey": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "rightKey": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "superRefine",
+      "path": "<root>",
+      "canonical": "superRefine(multi-field)",
+      "source": "src/components/merge/merge.component.ts:19"
+    }
+  ]
+}

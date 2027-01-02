@@ -1,0 +1,223 @@
+{
+  "formatVersion": 1,
+  "componentId": "square.square-list-customers",
+  "vendor": "square",
+  "vendorDisplayName": "Square",
+  "vendorIcon": "CreditCard",
+  "componentName": "square-list-customers",
+  "displayName": "List Customers",
+  "description": "List customer records from the Square customer directory",
+  "icon": "Users",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "SQUARE_OAUTH2"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Square-Version": "2026-07-15"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "host-selector",
+    "displayName": "Square Environment",
+    "credentialField": "environment",
+    "hosts": {
+      "production": "https://connect.squareup.com",
+      "sandbox": "https://connect.squareupsandbox.com"
+    },
+    "defaultKey": "production"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/v2/customers",
+    "pathParams": {},
+    "query": {
+      "sort_field": {
+        "from": "input",
+        "name": "sortField",
+        "default": "DEFAULT",
+        "omitIfEmpty": false
+      },
+      "sort_order": {
+        "from": "input",
+        "name": "sortOrder",
+        "default": "DESC",
+        "omitIfEmpty": false
+      },
+      "cursor": {
+        "from": "input",
+        "name": "cursor",
+        "default": null,
+        "omitIfEmpty": true
+      },
+      "limit": {
+        "from": "input",
+        "name": "limit",
+        "default": 100,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "single-page-cursor",
+    "nextCursorPaths": [
+      "$.cursor"
+    ],
+    "emptyNextCursorValue": ""
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-or-left-out",
+      "path": "$.customers",
+      "otherKeys": [
+        "cursor"
+      ],
+      "allowEmptyObject": true
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Square Connection",
+      "required": true,
+      "default": null,
+      "info": "Square connection to use for this node.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "sortField",
+      "type": "DROPDOWN",
+      "displayName": "Sort Field",
+      "required": false,
+      "default": null,
+      "info": "Field to sort by. DEFAULT is Square’s own ordering; CREATED_AT sorts by creation time.",
+      "advanced": false,
+      "options": [
+        "DEFAULT",
+        "CREATED_AT"
+      ]
+    },
+    {
+      "name": "sortOrder",
+      "type": "DROPDOWN",
+      "displayName": "Sort Order",
+      "required": false,
+      "default": null,
+      "info": "Sort direction. Defaults to DESC.",
+      "advanced": false,
+      "options": [
+        "DESC",
+        "ASC"
+      ]
+    },
+    {
+      "name": "cursor",
+      "type": "STRING",
+      "displayName": "Cursor",
+      "required": false,
+      "default": null,
+      "info": "Pagination cursor from a previous call’s Cursor output. Leave empty for the first page.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Page Size",
+      "required": false,
+      "default": null,
+      "info": "Customers per page (1-100). Defaults to 100.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "customers",
+      "displayName": "Customers",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.customers"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.customers"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "cursor",
+      "displayName": "Cursor",
+      "type": "string",
+      "nullable": false,
+      "from": "pagination",
+      "paths": [
+        "$.nextCursor"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

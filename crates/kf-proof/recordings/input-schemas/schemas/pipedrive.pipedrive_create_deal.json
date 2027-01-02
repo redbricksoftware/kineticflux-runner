@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "componentId": "pipedrive.pipedrive_create_deal",
+  "vendor": "pipedrive",
+  "componentName": "pipedrive_create_deal",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "domain",
+      "title",
+      "value",
+      "currency",
+      "personId",
+      "orgId",
+      "stageId"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "domain": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "title": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "value": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "currency": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "personId": {
+        "kind": "number",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "orgId": {
+        "kind": "number",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "stageId": {
+        "kind": "number",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

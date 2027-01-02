@@ -1,0 +1,1386 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "aws-sns.aws_sns_list_topics",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_list",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/xml"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "PExpc3RUb3BpY3NSZXNwb25zZSB4bWxucz0iaHR0cHM6Ly9zbnMuYW1hem9uYXdzLmNvbS9kb2MvMjAxMC0wMy0zMS8iPjxMaXN0VG9waWNzUmVzdWx0PjxUb3BpY3M+PG1lbWJlcj48VG9waWNBcm4+YXJuOmF3czpzbnM6dXMtZWFzdC0xOjEyMzQ1Njc4OTAxMjphbGVydHM8L1RvcGljQXJuPjwvbWVtYmVyPjwvVG9waWNzPjwvTGlzdFRvcGljc1Jlc3VsdD48UmVzcG9uc2VNZXRhZGF0YT48UmVxdWVzdElkPmYxODdhM2MxPC9SZXF1ZXN0SWQ+PC9SZXNwb25zZU1ldGFkYXRhPjwvTGlzdFRvcGljc1Jlc3BvbnNlPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "ea22158b-a5f7-443e-8aee-ee4b87440d87"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=6a9d1caaa46813ce0f3691e25ba4eb38fe52b99cf86c39d042081ad101ad3eef"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"topics\":[{\"topicArn\":\"arn:aws:sns:us-east-1:123456789012:alerts\"}],\"count\":1}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"maxItems\":1001}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/xml"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "PExpc3RUb3BpY3NSZXNwb25zZSB4bWxucz0iaHR0cHM6Ly9zbnMuYW1hem9uYXdzLmNvbS9kb2MvMjAxMC0wMy0zMS8iPjxMaXN0VG9waWNzUmVzdWx0PjxUb3BpY3M+PG1lbWJlcj48VG9waWNBcm4+YXJuOmF3czpzbnM6dXMtZWFzdC0xOjEyMzQ1Njc4OTAxMjphbGVydHM8L1RvcGljQXJuPjwvbWVtYmVyPjwvVG9waWNzPjwvTGlzdFRvcGljc1Jlc3VsdD48UmVzcG9uc2VNZXRhZGF0YT48UmVxdWVzdElkPmYxODdhM2MxPC9SZXF1ZXN0SWQ+PC9SZXNwb25zZU1ldGFkYXRhPjwvTGlzdFRvcGljc1Jlc3BvbnNlPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "0a99b4b6-d3fc-44f8-a818-ae9c0812d5a8"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=ad509a965f57f8fd5673af964a8c6c98923dedfe5a2ec6be53e087de6e11eb27"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"topics\":[{\"topicArn\":\"arn:aws:sns:us-east-1:123456789012:alerts\"}],\"count\":1}"
+      }
+    },
+    {
+      "name": "odd_invalid_maxItems",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"maxItems\":\"not-a-number\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): maxItems: Invalid input: expected number, received string",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "maxItems"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a8cdc819-c9a0-4d26-9d28-29d4c5b3813d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=03870f85b3e3fc89ede654141592657af871baf490ac31e7fe4f5a32ce4d8e4a"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "@aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "710eb1fd-85d0-475b-a9bb-a007e72126e2"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=4b5912b20c39b4ce3bd4f2e14860f78db473325842a282831afdc6f378181977"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "710eb1fd-85d0-475b-a9bb-a007e72126e2"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=5edeacb22606549f99ad231b61e583ada0ea011866a4a3c00e26dee6eb65901d"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "710eb1fd-85d0-475b-a9bb-a007e72126e2"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=cf4c5079f8f5ad0f5d12741db285ee5b8d01488e16feb1f2b404ece914af9ef5"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "@aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "b45b8ba5-e53a-449d-8933-3c2acff2583f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=4f4d8ebd5ab60dd5109800f05c3da033a91e591450aedda264f51115d8a76222"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "b45b8ba5-e53a-449d-8933-3c2acff2583f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=735ca5bbbf38637a085364373f28b006dce61925f2b00aae7d910b4a3c8e0173"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "b45b8ba5-e53a-449d-8933-3c2acff2583f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=7cb9cb66a0068610770cfbae84335a74adf59a27eb27ceac1dc9e0c0ef53677e"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "@aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "cc045b68-81bf-4c58-8825-007c39d510ee"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=3f772b4d25e435b7e1d9d5e42ec80bd8d7c075910faebb8e62df17acd0677f7e"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "cc045b68-81bf-4c58-8825-007c39d510ee"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=38565d254e7ea4f95d0ea0909c248bebc2bc720106691985c0b022d1641cf1b7"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "cc045b68-81bf-4c58-8825-007c39d510ee"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=d22b42cb8e87529f5ee332a03f31b5dcfa2042bab0b333967dfc5f648a9aa7a0"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "@aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "ad33b7e7-3a21-495a-97c9-10211d723a43"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=ed7f9d6dcc0561f94a30c3472a16788d4ba04ea45c748135f733fd110a89620c"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS SNS could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "1880eeeb-b3d3-4326-962f-8114cdc0b6e9"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=61dbb9ff0711a3f714415140611731fdae2ed7c19965d5d2042b5f80628950a8"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS SNS could not be read: it is not what AWS SNS documents. Something between the runner and AWS SNS may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "3d60b388-bc84-4623-90d6-bb533f698ab7"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=b21c5159da7de8bdb652cd93d596b463774158c7d41a908d8966e86e8eb77a70"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS SNS could not be read: it is not what AWS SNS documents. Something between the runner and AWS SNS may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "e5ce1f66-fcf5-4884-8dda-ca2b2c93f36f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=46e637edfc1b02a73f3de5a4d0a88828b0631fb8d0b88c323921048bf70a77a9"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS SNS could not be read: it is not what AWS SNS documents. Something between the runner and AWS SNS may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "82a4133d-ad0d-4193-9241-ce83ea70f3c9"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=55637fc3836ab9af2e30942d8c7afb4b6f4673ad2ccb0f6c1c49f3b3740301a0"
+            ],
+            [
+              "content-length",
+              "36"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "55e772bd3d832d8507965af84ab07fd17d9be3cbb788151ceb0d7fc2be442a54"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPUxpc3RUb3BpY3MmVmVyc2lvbj0yMDEwLTAzLTMx"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS SNS could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AWS_SNS, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

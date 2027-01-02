@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "componentId": "power-bi.power-bi-refresh-dataset",
+  "vendor": "power-bi",
+  "componentName": "power-bi-refresh-dataset",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "datasetId",
+      "groupId",
+      "notifyOption"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "datasetId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "groupId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "notifyOption": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "MailOnFailure",
+          "NoNotification"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"MailOnFailure\"|\"NoNotification\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

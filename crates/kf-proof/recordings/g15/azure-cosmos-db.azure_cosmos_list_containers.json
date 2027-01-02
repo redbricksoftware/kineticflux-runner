@@ -1,0 +1,2902 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g15",
+  "component": "azure-cosmos-db.azure_cosmos_list_containers",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_list",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJfcmlkIjoicjE9PSIsIkRvY3VtZW50Q29sbGVjdGlvbnMiOlt7ImlkIjoiY29sMSIsIl9yaWQiOiJjMT09IiwiX3NlbGYiOiJkYnMvcjE9PS9jb2xscy9jMT09LyIsIl9ldGFnIjoiXCJlXCIiLCJfdHMiOjE3MDAwMDAwMDAsInBhcnRpdGlvbktleSI6eyJwYXRocyI6WyIvaWQiXSwia2luZCI6Ikhhc2gifX1dLCJfY291bnQiOjF9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"containers\":[{\"id\":\"col1\",\"_rid\":\"c1==\",\"_self\":\"dbs/r1==/colls/c1==/\",\"_etag\":\"\\\"e\\\"\",\"_ts\":1700000000,\"partitionKey\":{\"paths\":[\"/id\"],\"kind\":\"Hash\"}}]}"
+      }
+    },
+    {
+      "name": "odd_missing_databaseId",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): databaseId: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "databaseId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Cosmos DB could not be read: it is not what Azure Cosmos DB documents. Something between the runner and Azure Cosmos DB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Cosmos DB could not be read: it is not what Azure Cosmos DB documents. Something between the runner and Azure Cosmos DB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Cosmos DB could not be read: it is not what Azure Cosmos DB documents. Something between the runner and Azure Cosmos DB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Cosmos DB could not be read: it is not what Azure Cosmos DB documents. Something between the runner and Azure Cosmos DB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "AZURE_COSMOS_KEY",
+        "creds": {
+          "endpoint": "https://acme.documents.azure.com:443/",
+          "key": "aW52ZW50ZWQtY29zbW9zLWtleS0zMi1ieXRlcy0wMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ3cml0YWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJyZWFkYWJsZUxvY2F0aW9ucyI6W3sibmFtZSI6Ildlc3QgVVMiLCJkYXRhYmFzZUFjY291bnRFbmRwb2ludCI6Imh0dHBzOi8vYWNtZS13ZXN0dXMuZG9jdW1lbnRzLmF6dXJlLmNvbTo0NDMvIn1dLCJlbmFibGVNdWx0aXBsZVdyaXRlTG9jYXRpb25zIjpmYWxzZSwidXNlclJlcGxpY2F0aW9uUG9saWN5Ijp7ImRlZmF1bHRDb25zaXN0ZW5jeUxldmVsIjoiU2Vzc2lvbiJ9fQ=="
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://acme.documents.azure.com/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3Dsdhx8bCh4R0NHYuqsJMOuE64Oj3gGoyEsYDq1btmIfo%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://acme-westus.documents.azure.com/dbs/db1/colls",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "type%3Dmaster%26ver%3D1.0%26sig%3DNnHWbCenbyRt9ZMjOSzjb7Zt37h3157Z%2BMPoTXnqwZM%3D"
+            ],
+            [
+              "cache-control",
+              "no-cache"
+            ],
+            [
+              "host",
+              "acme-westus.documents.azure.com"
+            ],
+            [
+              "user-agent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-cosmos-allow-tentative-writes",
+              "true"
+            ],
+            [
+              "x-ms-cosmos-sdk-supportedcapabilities",
+              "1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-documentdb-query-enablecrosspartition",
+              "true"
+            ],
+            [
+              "x-ms-documentdb-responsecontinuationtokenlimitinkb",
+              "1"
+            ],
+            [
+              "x-ms-useragent",
+              "Node.js/22.0.0 (linux; x64) azure-cosmos-js/4.10.4"
+            ],
+            [
+              "x-ms-version",
+              "2020-07-15"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Cosmos DB could not be read: it is not what Azure Cosmos DB documents. Something between the runner and Azure Cosmos DB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"databaseId\":\"db1\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AZURE_COSMOS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

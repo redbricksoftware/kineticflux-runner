@@ -1,0 +1,260 @@
+{
+  "formatVersion": 1,
+  "componentId": "square.square-list-payments",
+  "vendor": "square",
+  "vendorDisplayName": "Square",
+  "vendorIcon": "CreditCard",
+  "componentName": "square-list-payments",
+  "displayName": "List Payments",
+  "description": "List payments taken through Square",
+  "icon": "CreditCard",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "SQUARE_OAUTH2"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": false,
+      "summary": "An empty Location ID means the primary location of the connection.",
+      "details": "This was already so for an input that was never filled in. An input that was emptied again, or a template without a result, gave the payments of all locations.",
+      "releasedAt": "2026-12-23"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Square-Version": "2026-07-15"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "host-selector",
+    "displayName": "Square Environment",
+    "credentialField": "environment",
+    "hosts": {
+      "production": "https://connect.squareup.com",
+      "sandbox": "https://connect.squareupsandbox.com"
+    },
+    "defaultKey": "production"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/v2/payments",
+    "pathParams": {},
+    "query": {
+      "location_id": {
+        "from": "input",
+        "name": "locationId",
+        "default": null,
+        "omitIfEmpty": true
+      },
+      "begin_time": {
+        "from": "input",
+        "name": "beginTime",
+        "default": null,
+        "omitIfEmpty": true
+      },
+      "end_time": {
+        "from": "input",
+        "name": "endTime",
+        "default": null,
+        "omitIfEmpty": true
+      },
+      "sort_order": {
+        "from": "input",
+        "name": "sortOrder",
+        "default": "DESC",
+        "omitIfEmpty": false
+      },
+      "cursor": {
+        "from": "input",
+        "name": "cursor",
+        "default": null,
+        "omitIfEmpty": true
+      },
+      "limit": {
+        "from": "input",
+        "name": "limit",
+        "default": 100,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "single-page-cursor",
+    "nextCursorPaths": [
+      "$.cursor"
+    ],
+    "emptyNextCursorValue": ""
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-or-left-out",
+      "path": "$.payments",
+      "otherKeys": [
+        "cursor"
+      ],
+      "allowEmptyObject": true
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Square Connection",
+      "required": true,
+      "default": null,
+      "info": "Square connection to use for this node.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "locationId",
+      "type": "STRING",
+      "displayName": "Location ID",
+      "required": false,
+      "default": null,
+      "info": "Limit results to one location. Defaults to the connection’s primary location; leave both unset to search every location.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "beginTime",
+      "type": "STRING",
+      "displayName": "Begin Time",
+      "required": false,
+      "default": null,
+      "info": "Only include payments created at or after this RFC 3339 timestamp, e.g. 2026-08-01T00:00:00Z.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "endTime",
+      "type": "STRING",
+      "displayName": "End Time",
+      "required": false,
+      "default": null,
+      "info": "Only include payments created before this RFC 3339 timestamp.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "sortOrder",
+      "type": "DROPDOWN",
+      "displayName": "Sort Order",
+      "required": false,
+      "default": null,
+      "info": "Order by creation time. Defaults to DESC (newest first).",
+      "advanced": false,
+      "options": [
+        "DESC",
+        "ASC"
+      ]
+    },
+    {
+      "name": "cursor",
+      "type": "STRING",
+      "displayName": "Cursor",
+      "required": false,
+      "default": null,
+      "info": "Pagination cursor from a previous call’s Cursor output. Leave empty for the first page.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Page Size",
+      "required": false,
+      "default": null,
+      "info": "Payments per page (1-100). Defaults to 100.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "payments",
+      "displayName": "Payments",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.payments"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.payments"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "cursor",
+      "displayName": "Cursor",
+      "type": "string",
+      "nullable": false,
+      "from": "pagination",
+      "paths": [
+        "$.nextCursor"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

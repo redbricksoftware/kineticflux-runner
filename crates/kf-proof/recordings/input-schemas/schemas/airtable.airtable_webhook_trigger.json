@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "componentId": "airtable.airtable_webhook_trigger",
+  "vendor": "airtable",
+  "componentName": "airtable_webhook_trigger",
+  "version": 1,
+  "kind": "TRIGGER",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "body",
+      "data"
+    ],
+    "fields": {
+      "body": {
+        "kind": "unknown",
+        "optional": true
+      },
+      "data": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

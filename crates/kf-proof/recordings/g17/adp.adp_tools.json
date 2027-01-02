@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "component": "adp.adp_tools",
+  "version": 1,
+  "kind": "UNDEFINED",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_empty_tiles",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tiles\":[]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"tools\":[],\"status\":\"No tile groups selected — agent will receive 0 ADP tools.\"}"
+      }
+    },
+    {
+      "name": "odd_invalid_tiles",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tiles\":12345}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): tiles: Invalid input: expected array, received number",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "tiles"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordinary_worker_tile",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tiles\":[\"Worker\"],\"raise_on_status\":false}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"tools\":[{\"name\":\"adp_get_worker\",\"description\":\"Fetch a single ADP worker by AOID.\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"aoid\":{\"type\":\"string\",\"minLength\":1,\"description\":\"ADP worker AOID\"}},\"required\":[\"aoid\"],\"additionalProperties\":false}},{\"name\":\"adp_list_workers\",\"description\":\"List ADP workers, optionally filtered.\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"filter\":{\"description\":\"Optional OData $filter expression\",\"type\":\"string\"},\"top\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":100}},\"additionalProperties\":false}}],\"status\":\"PREVIEW: 2 ADP tool descriptor(s) from 1 tile group(s) — NOT yet callable (every invocation rejects; use adp-api-request for working ADP integration).\"}"
+      }
+    },
+    {
+      "name": "ordinary_unknown_tile_skipped",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tiles\":[\"DoesNotExist\"],\"raise_on_status\":true}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"tools\":[],\"status\":\"PREVIEW: 0 ADP tool descriptor(s) from 0 tile group(s) — NOT yet callable (every invocation rejects; use adp-api-request for working ADP integration). Skipped (not yet ported): DoesNotExist.\"}"
+      }
+    }
+  ]
+}

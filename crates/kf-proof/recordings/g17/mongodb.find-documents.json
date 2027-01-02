@@ -1,0 +1,399 @@
+{
+  "formatVersion": 1,
+  "format": "kf-server-recording-v1",
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "vendor": "mongodb",
+  "component": "mongodb.find-documents",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "good_find_all",
+      "kind": "good",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{},\"limit\":20,\"skip\":0}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@g17-server.test:27018/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"documents\":[{\"_id\":\"doc-1\",\"name\":\"Alice\",\"score\":10},{\"_id\":\"doc-2\",\"name\":\"Bob\",\"score\":20}],\"count\":2}"
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "good_find_filtered",
+      "kind": "good",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{\"name\":\"Alice\"},\"limit\":10,\"skip\":0}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@g17-server.test:27018/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"documents\":[{\"_id\":\"doc-1\",\"name\":\"Alice\",\"score\":10}],\"count\":1}"
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_password",
+      "kind": "wrong password",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:wrong_password@g17-server.test:27018/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "MongoDB authentication failed — check your connection string credentials. Authentication failed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "server_away",
+      "kind": "server away",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@g17-server.test:$CLOSED_PORT/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "MongoDB network error — check host reachability and firewall rules. connect ECONNREFUSED 127.0.0.1:$CLOSED_PORT",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "connection_lost_midway",
+      "kind": "connection lost in the middle",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@g17-server.test:$FAULT_PROXY_PORT/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "MongoDB network error — check host reachability and firewall rules. connection 1 to 127.0.0.1:$FAULT_PROXY_PORT closed",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "answer_larger_than_limit",
+      "kind": "answer larger than the limit",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@g17-server.test:$OVERSIZED_PROXY_PORT/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The MongoDB server sent an invalid reply: it is too large.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "cancelled",
+      "kind": "cancelled",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@g17-server.test:$HANG_PROXY_PORT/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "MongoDB query aborted",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "private_behind_public_name",
+      "kind": "private address behind public name",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@private-behind-public.test:27018/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "mongodb.connectionString: host not allowed",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    }
+  ]
+}

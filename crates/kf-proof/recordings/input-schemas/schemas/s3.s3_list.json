@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "componentId": "s3.s3_list",
+  "vendor": "s3",
+  "componentName": "s3_list",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "bucket",
+      "prefix",
+      "maxKeys",
+      "continuationToken"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "bucket": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "prefix": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "maxKeys": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 100,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 1000,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=1000"
+        }
+      },
+      "continuationToken": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,247 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "35-wait-delay-passthrough",
+  "category": "wait",
+  "description": "core.delay waits 150ms and passes payload through",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "d1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.delay",
+          "componentVersion": 4,
+          "mode": "duration",
+          "durationMs": 150,
+          "passthrough": {
+            "after": "wait"
+          }
+        }
+      },
+      {
+        "id": "l1",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.logger",
+          "componentVersion": 2,
+          "level": "info",
+          "message": "resumed"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "d1",
+        "sourceHandle": "passthrough",
+        "target": "l1",
+        "targetHandle": "data"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "d1": {
+            "waitedMs": "$VOLATILE_NUM",
+            "resumedAt": "$TIMESTAMP",
+            "startedAt": "$TIMESTAMP",
+            "passthrough": {
+              "after": "wait"
+            }
+          },
+          "l1": {
+            "data": {
+              "after": "wait"
+            }
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "d1",
+        "componentId": "core.delay",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "mode": "duration",
+          "durationMs": "$VOLATILE_NUM",
+          "passthrough": {
+            "after": "wait"
+          },
+          "componentVersion": 4
+        },
+        "outputPayload": {
+          "waitedMs": "$VOLATILE_NUM",
+          "resumedAt": "$TIMESTAMP",
+          "startedAt": "$TIMESTAMP",
+          "passthrough": {
+            "after": "wait"
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "l1",
+        "componentId": "core.logger",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "after": "wait"
+          },
+          "level": "info",
+          "message": "resumed",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "data": {
+            "after": "wait"
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "waitedMs",
+            "startedAt",
+            "resumedAt",
+            "passthrough"
+          ],
+          "size": 125
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "l1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "l1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "data"
+          ],
+          "size": 25
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "9f82d864-d5ac-4717-9b8e-5bcad3a0ab45",
+        "flowId": "4c93ae34-aa02-4291-b311-9f7b989bbbea",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 2
+  }
+}

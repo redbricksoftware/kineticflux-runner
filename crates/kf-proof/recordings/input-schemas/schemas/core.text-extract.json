@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.text-extract",
+  "vendor": "core",
+  "componentName": "text-extract",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "file",
+      "data",
+      "format",
+      "mimeType",
+      "filename",
+      "maxLength"
+    ],
+    "fields": {
+      "file": {
+        "kind": "object",
+        "optional": true,
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "custom",
+            "customKind": "bytes"
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "data": {
+        "kind": "unknown",
+        "optional": true
+      },
+      "format": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "auto",
+        "values": [
+          "auto",
+          "pdf",
+          "docx",
+          "html",
+          "text"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"auto\"|\"pdf\"|\"docx\"|\"html\"|\"text\""
+        }
+      },
+      "mimeType": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "filename": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "maxLength": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "file.bytes",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/shared/fileHandleSchema.ts:6"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "jira.jira_webhook_trigger",
+  "version": 1,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_issue_created",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"webhookEvent\":\"jira:issue_created\",\"issue\":{\"id\":\"100\",\"key\":\"PRJ-1\",\"fields\":{\"summary\":\"Fix bug\"}},\"user\":{\"displayName\":\"Ada\"}}}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"jira:issue_created\",\"issueKey\":\"PRJ-1\",\"issueId\":\"100\",\"summary\":\"Fix bug\",\"status\":null,\"raw\":{\"webhookEvent\":\"jira:issue_created\",\"issue\":{\"id\":\"100\",\"key\":\"PRJ-1\",\"fields\":{\"summary\":\"Fix bug\"}},\"user\":{\"displayName\":\"Ada\"}}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"webhookEvent\\\":\\\"jira:issue_updated\\\",\\\"issue\\\":{\\\"key\\\":\\\"PRJ-2\\\"}}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"jira:issue_updated\",\"issueKey\":\"PRJ-2\",\"issueId\":null,\"summary\":null,\"status\":null,\"raw\":{\"webhookEvent\":\"jira:issue_updated\",\"issue\":{\"key\":\"PRJ-2\"}}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"not json\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"issueKey\":null,\"issueId\":null,\"summary\":null,\"status\":null,\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"issueKey\":null,\"issueId\":null,\"summary\":null,\"status\":null,\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"issueKey\":null,\"issueId\":null,\"summary\":null,\"status\":null,\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

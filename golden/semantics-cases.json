@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "description": "Golden semantic cases left over from Job B: IF_BLANK whitespace-only, DEFAULT missing-only, and core.loop / core.loop-end behavior when a branch inside the loop is skipped.",
+  "cases": [
+    {
+      "id": "if-blank-whitespace-only",
+      "description": "IF_BLANK only replaces missing, null, or exact empty string ''; whitespace-only strings ('   ', '\\t\\n') pass through untouched. DEFAULT only replaces missing (undefined), preserving null, '', and '   '.",
+      "snapshot": {
+        "runId": "golden-if-blank-whitespace-only",
+        "nodes": [
+          {
+            "id": "src",
+            "componentId": "kineticflux.http_request",
+            "componentVersion": 9,
+            "data": {
+              "method": "GET",
+              "url": "https://api.example.com/rows",
+              "connectorInstanceId": "01950000-0000-7000-8000-000000000001"
+            }
+          },
+          {
+            "id": "map1",
+            "componentId": "core.data-mapper",
+            "componentVersion": 6,
+            "data": {
+              "config": {
+                "mode": "manual",
+                "errorMode": "fail",
+                "target": {
+                  "kind": "object",
+                  "inferred": {
+                    "kind": "object",
+                    "fields": {}
+                  }
+                },
+                "mappings": [
+                  {
+                    "id": "m1",
+                    "scope": "$",
+                    "sourcePath": "$.id",
+                    "targetPath": "$.id",
+                    "transforms": []
+                  },
+                  {
+                    "id": "m2",
+                    "scope": "$",
+                    "sourcePath": "$.note",
+                    "targetPath": "$.ifBlankNote",
+                    "transforms": [
+                      {
+                        "kind": "builtin",
+                        "op": "IF_BLANK",
+                        "args": {
+                          "replacement": "N/A"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "m3",
+                    "scope": "$",
+                    "sourcePath": "$.note",
+                    "targetPath": "$.defaultNote",
+                    "transforms": [
+                      {
+                        "kind": "builtin",
+                        "op": "DEFAULT",
+                        "args": {
+                          "value": "DEF"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "source": "src",
+            "sourceHandle": "body",
+            "target": "map1",
+            "targetHandle": "source"
+          }
+        ],
+        "creds": {
+          "01950000-0000-7000-8000-000000000001": {
+            "authType": "NONE"
+          }
+        }
+      },
+      "replies": {
+        "src": [
+          {
+            "id": 1,
+            "note": "   "
+          },
+          {
+            "id": 2,
+            "note": "\t\n"
+          },
+          {
+            "id": 3,
+            "note": ""
+          },
+          {
+            "id": 4,
+            "note": null
+          },
+          {
+            "id": 5
+          }
+        ]
+      },
+      "expectedStatus": "SUCCEEDED",
+      "expectedOutputs": {
+        "map1": {
+          "result": [
+            {
+              "id": 1,
+              "ifBlankNote": "   ",
+              "defaultNote": "   "
+            },
+            {
+              "id": 2,
+              "ifBlankNote": "\t\n",
+              "defaultNote": "\t\n"
+            },
+            {
+              "id": 3,
+              "ifBlankNote": "N/A",
+              "defaultNote": ""
+            },
+            {
+              "id": 4,
+              "ifBlankNote": "N/A",
+              "defaultNote": null
+            },
+            {
+              "id": 5,
+              "ifBlankNote": "N/A",
+              "defaultNote": "DEF"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loop-skipped-branch-single",
+      "description": "When a single conditional branch inside core.loop feeds loopEnd.bodyResult and is skipped for some items, done.results contains null for skipped items, done.errors is [], each iteration finishes BUILT, and outer split/loopEnd are skipped.",
+      "snapshot": {
+        "runId": "golden-loop-skipped-branch-single",
+        "nodes": [
+          {
+            "id": "src",
+            "componentId": "kineticflux.http_request",
+            "componentVersion": 9,
+            "data": {
+              "method": "GET",
+              "url": "https://api.example.com/items",
+              "connectorInstanceId": "01950000-0000-7000-8000-000000000001"
+            }
+          },
+          {
+            "id": "loop1",
+            "componentId": "core.loop",
+            "componentVersion": 3,
+            "data": {
+              "itemsPath": "",
+              "errorMode": "continue",
+              "endVertexId": "loopEnd",
+              "concurrency": 1
+            }
+          },
+          {
+            "id": "split1",
+            "componentId": "core.if-then-split",
+            "componentVersion": 2,
+            "data": {
+              "predicate": {
+                "field": "keep",
+                "operator": "eq",
+                "value": true
+              }
+            }
+          },
+          {
+            "id": "loopEnd",
+            "componentId": "core.loop-end",
+            "componentVersion": 2,
+            "data": {
+              "loopId": "loop1"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "source": "src",
+            "sourceHandle": "body",
+            "target": "loop1",
+            "targetHandle": "items"
+          },
+          {
+            "source": "loop1",
+            "sourceHandle": "item",
+            "target": "split1",
+            "targetHandle": "data"
+          },
+          {
+            "source": "split1",
+            "sourceHandle": "then",
+            "target": "loopEnd",
+            "targetHandle": "bodyResult"
+          }
+        ],
+        "creds": {
+          "01950000-0000-7000-8000-000000000001": {
+            "authType": "NONE"
+          }
+        }
+      },
+      "replies": {
+        "src": [
+          {
+            "id": 1,
+            "keep": true
+          },
+          {
+            "id": 2,
+            "keep": false
+          },
+          {
+            "id": 3,
+            "keep": true
+          }
+        ]
+      },
+      "expectedStatus": "SUCCEEDED",
+      "expectedOutputs": {
+        "loop1": {
+          "item": {
+            "__kfBranchNotTaken": true
+          },
+          "done": {
+            "results": [
+              {
+                "id": 1,
+                "keep": true
+              },
+              null,
+              {
+                "id": 3,
+                "keep": true
+              }
+            ],
+            "errors": [],
+            "cancelled": false
+          }
+        }
+      },
+      "expectedOuterSkips": [
+        {
+          "vertexId": "split1",
+          "reason": "conditional-branch-not-taken"
+        },
+        {
+          "vertexId": "loopEnd",
+          "reason": "upstream-failed"
+        }
+      ]
+    },
+    {
+      "id": "loop-skipped-branch-dual",
+      "description": "When both then and else branches inside core.loop map values into loopEnd.bodyResult, each iteration returns the value of whichever branch ran.",
+      "snapshot": {
+        "runId": "golden-loop-skipped-branch-dual",
+        "nodes": [
+          {
+            "id": "src",
+            "componentId": "kineticflux.http_request",
+            "componentVersion": 9,
+            "data": {
+              "method": "GET",
+              "url": "https://api.example.com/items",
+              "connectorInstanceId": "01950000-0000-7000-8000-000000000001"
+            }
+          },
+          {
+            "id": "loop1",
+            "componentId": "core.loop",
+            "componentVersion": 3,
+            "data": {
+              "itemsPath": "",
+              "errorMode": "fail-fast",
+              "endVertexId": "loopEnd",
+              "concurrency": 1
+            }
+          },
+          {
+            "id": "split1",
+            "componentId": "core.if-then-split",
+            "componentVersion": 2,
+            "data": {
+              "predicate": {
+                "field": "active",
+                "operator": "eq",
+                "value": true
+              }
+            }
+          },
+          {
+            "id": "mapThen",
+            "componentId": "core.data-mapper",
+            "componentVersion": 6,
+            "data": {
+              "config": {
+                "mode": "manual",
+                "errorMode": "fail",
+                "target": {
+                  "kind": "object",
+                  "inferred": {
+                    "kind": "object",
+                    "fields": {}
+                  }
+                },
+                "mappings": [
+                  {
+                    "id": "t1",
+                    "scope": "$",
+                    "sourcePath": "$.name",
+                    "targetPath": "$.label",
+                    "transforms": [
+                      {
+                        "kind": "builtin",
+                        "op": "UPPERCASE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "mapElse",
+            "componentId": "core.data-mapper",
+            "componentVersion": 6,
+            "data": {
+              "config": {
+                "mode": "manual",
+                "errorMode": "fail",
+                "target": {
+                  "kind": "object",
+                  "inferred": {
+                    "kind": "object",
+                    "fields": {}
+                  }
+                },
+                "mappings": [
+                  {
+                    "id": "e1",
+                    "scope": "$",
+                    "sourcePath": "$.name",
+                    "targetPath": "$.label",
+                    "transforms": [
+                      {
+                        "kind": "builtin",
+                        "op": "LOWERCASE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "loopEnd",
+            "componentId": "core.loop-end",
+            "componentVersion": 2,
+            "data": {
+              "loopId": "loop1"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "source": "src",
+            "sourceHandle": "body",
+            "target": "loop1",
+            "targetHandle": "items"
+          },
+          {
+            "source": "loop1",
+            "sourceHandle": "item",
+            "target": "split1",
+            "targetHandle": "data"
+          },
+          {
+            "source": "split1",
+            "sourceHandle": "then",
+            "target": "mapThen",
+            "targetHandle": "source"
+          },
+          {
+            "source": "split1",
+            "sourceHandle": "else",
+            "target": "mapElse",
+            "targetHandle": "source"
+          },
+          {
+            "source": "mapThen",
+            "sourceHandle": "result",
+            "target": "loopEnd",
+            "targetHandle": "bodyResult"
+          },
+          {
+            "source": "mapElse",
+            "sourceHandle": "result",
+            "target": "loopEnd",
+            "targetHandle": "bodyResult"
+          }
+        ],
+        "creds": {
+          "01950000-0000-7000-8000-000000000001": {
+            "authType": "NONE"
+          }
+        }
+      },
+      "replies": {
+        "src": [
+          {
+            "name": "Alice",
+            "active": true
+          },
+          {
+            "name": "Bob",
+            "active": false
+          },
+          {
+            "name": "Carol",
+            "active": true
+          }
+        ]
+      },
+      "expectedStatus": "SUCCEEDED",
+      "expectedOutputs": {
+        "loop1": {
+          "item": {
+            "__kfBranchNotTaken": true
+          },
+          "done": {
+            "results": [
+              {
+                "label": "ALICE"
+              },
+              {
+                "label": "bob"
+              },
+              {
+                "label": "CAROL"
+              }
+            ],
+            "errors": [],
+            "cancelled": false
+          }
+        }
+      },
+      "expectedOuterSkips": [
+        {
+          "vertexId": "split1",
+          "reason": "conditional-branch-not-taken"
+        },
+        {
+          "vertexId": "mapThen",
+          "reason": "conditional-branch-not-taken"
+        },
+        {
+          "vertexId": "mapElse",
+          "reason": "conditional-branch-not-taken"
+        },
+        {
+          "vertexId": "loopEnd",
+          "reason": "upstream-failed"
+        }
+      ]
+    }
+  ]
+}

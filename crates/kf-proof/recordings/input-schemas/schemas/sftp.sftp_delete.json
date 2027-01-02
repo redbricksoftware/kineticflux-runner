@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "componentId": "sftp.sftp_delete",
+  "vendor": "sftp",
+  "componentName": "sftp_delete",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "remotePath",
+      "recursive"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "remotePath": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "recursive": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

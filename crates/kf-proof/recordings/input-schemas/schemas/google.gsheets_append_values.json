@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "componentId": "google.gsheets_append_values",
+  "vendor": "google",
+  "componentName": "gsheets_append_values",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "spreadsheetId",
+      "range",
+      "values",
+      "valueInputOption",
+      "insertDataOption"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "spreadsheetId": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "format": "regex",
+        "pattern": {
+          "source": "^[a-zA-Z0-9_-]+$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=200 characters",
+          "format": "Invalid string: must match pattern /^[a-zA-Z0-9_-]+$/"
+        }
+      },
+      "range": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=500 characters"
+        }
+      },
+      "values": {
+        "kind": "array",
+        "element": {
+          "kind": "array",
+          "element": {
+            "kind": "unknown"
+          },
+          "errors": {
+            "type": "Invalid input: expected array, received <type>"
+          }
+        },
+        "maxLength": 10000,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "maxLength": "Too big: expected array to have <=10000 items"
+        }
+      },
+      "valueInputOption": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "RAW",
+          "USER_ENTERED"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"RAW\"|\"USER_ENTERED\""
+        }
+      },
+      "insertDataOption": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "INSERT_ROWS",
+          "OVERWRITE"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"INSERT_ROWS\"|\"OVERWRITE\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

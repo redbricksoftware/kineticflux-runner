@@ -1,0 +1,104 @@
+{
+  "formatVersion": 1,
+  "formatStatus": "closed",
+  "componentId": "webflow.webflow_get_site",
+  "vendor": "webflow",
+  "vendorDisplayName": "Webflow",
+  "vendorIcon": "Globe",
+  "componentName": "webflow_get_site",
+  "displayName": "Get Site",
+  "description": "Get details for a specific Webflow site by ID",
+  "icon": "Globe",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": ["API_KEY"],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.webflow.com/v2"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/sites/{siteId}",
+    "pathParams": {
+      "siteId": {
+        "from": "input",
+        "name": "siteId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": [],
+    "body": { "kind": "none" },
+    "passthrough": null
+  },
+  "pages": { "kind": "none" },
+  "successProof": {
+    "allowedStatuses": [200],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": ["$.id"]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": ["$.message"],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Webflow Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "siteId",
+      "type": "STRING",
+      "displayName": "Site ID",
+      "required": true,
+      "default": null,
+      "info": "The unique ID of the Webflow site.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    { "name": "id", "displayName": "ID", "type": "string", "nullable": true, "keepNull": true, "from": "body", "paths": ["$.id"], "value": null, "fallbackCountOf": null, "countOf": false, "default": null, "mapArray": null },
+    { "name": "displayName", "displayName": "Display Name", "type": "string", "nullable": true, "keepNull": true, "from": "body", "paths": ["$.displayName"], "value": null, "fallbackCountOf": null, "countOf": false, "default": null, "mapArray": null },
+    { "name": "shortName", "displayName": "Short Name", "type": "string", "nullable": true, "keepNull": true, "from": "body", "paths": ["$.shortName"], "value": null, "fallbackCountOf": null, "countOf": false, "default": null, "mapArray": null },
+    { "name": "previewUrl", "displayName": "Preview URL", "type": "string", "nullable": true, "keepNull": true, "from": "body", "paths": ["$.previewUrl"], "value": null, "fallbackCountOf": null, "countOf": false, "default": null, "mapArray": null },
+    { "name": "createdOn", "displayName": "Created On", "type": "string", "nullable": true, "keepNull": true, "from": "body", "paths": ["$.createdOn"], "value": null, "fallbackCountOf": null, "countOf": false, "default": null, "mapArray": null },
+    { "name": "lastPublished", "displayName": "Last Published", "type": "string", "nullable": true, "keepNull": true, "from": "body", "paths": ["$.lastPublished"], "value": null, "fallbackCountOf": null, "countOf": false, "default": null, "mapArray": null }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

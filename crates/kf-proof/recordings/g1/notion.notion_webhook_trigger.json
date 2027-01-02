@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "notion.notion_webhook_trigger",
+  "version": 3,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_page_created_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"id\":\"evt-1\",\"type\":\"page.created\",\"entity\":{\"id\":\"pg-1\",\"type\":\"page\"},\"timestamp\":\"2026-01-01T00:00:00.000Z\"},\"eventTypes\":[\"page.created\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"page.created\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"page.created\",\"entityId\":\"pg-1\",\"entityType\":\"page\",\"workspaceId\":\"\",\"raw\":{\"id\":\"evt-1\",\"type\":\"page.created\",\"entity\":{\"id\":\"pg-1\",\"type\":\"page\"},\"timestamp\":\"2026-01-01T00:00:00.000Z\"}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"id\\\":\\\"evt-1\\\",\\\"type\\\":\\\"page.created\\\",\\\"entity\\\":{\\\"id\\\":\\\"pg-1\\\",\\\"type\\\":\\\"page\\\"},\\\"timestamp\\\":\\\"2026-01-01T00:00:00.000Z\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"page.created\",\"entityId\":\"pg-1\",\"entityType\":\"page\",\"workspaceId\":\"\",\"raw\":{\"id\":\"evt-1\",\"type\":\"page.created\",\"entity\":{\"id\":\"pg-1\",\"type\":\"page\"},\"timestamp\":\"2026-01-01T00:00:00.000Z\"}}"
+      }
+    },
+    {
+      "name": "ordinary_filter_declined",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"type\":\"page.deleted\",\"entity\":{}},\"eventTypes\":[\"page.created\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"page.created\"]}",
+        "headers": {},
+        "accepted": false,
+        "declined": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"entityId\":\"\",\"entityType\":\"\",\"workspaceId\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "ordinary_empty_filter_accepts_all",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"type\":\"comment.created\",\"entity\":{}},\"eventTypes\":[]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"comment.created\",\"entityId\":\"\",\"entityType\":\"\",\"workspaceId\":\"\",\"raw\":{\"type\":\"comment.created\",\"entity\":{}}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{{\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"entityId\":\"\",\"entityType\":\"\",\"workspaceId\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"entityId\":\"\",\"entityType\":\"\",\"workspaceId\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"test.event\",\"entityId\":\"\",\"entityType\":\"\",\"workspaceId\":\"\",\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

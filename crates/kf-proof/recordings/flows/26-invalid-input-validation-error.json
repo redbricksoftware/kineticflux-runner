@@ -1,0 +1,187 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "26-invalid-input-validation-error",
+  "category": "error",
+  "description": "merge inner without join keys raises EngineValidationError",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "m1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.merge",
+          "componentVersion": 1,
+          "mode": "inner"
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "m1": {
+      "left": [
+        {
+          "id": 1
+        }
+      ],
+      "right": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {}
+      },
+      "error": {
+        "code": "ENGINE_VALIDATION_FAILED",
+        "type": "EngineValidationError",
+        "details": {
+          "vertexId": "m1",
+          "componentType": "core.merge"
+        },
+        "message": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+        "retryable": false,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "m1",
+        "componentId": "core.merge",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "left": [
+            {
+              "id": 1
+            }
+          ],
+          "mode": "inner",
+          "right": [
+            {
+              "id": 1
+            }
+          ],
+          "componentVersion": 1
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+          "errorType": "EngineValidationError",
+          "retryable": false,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "m1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "m1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+          "retryable": false,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9cab0fe9-074f-426e-953f-bc143f6abb69",
+        "flowId": "7ebd2f2f-f009-4710-960e-0d871317bf59",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "Halt",
+        "errorMessage": "Run halted: {\"vertexId\":\"h1\",\"componentId\":\"kineticflux.http_request\",\"errorType\":\"EngineError\",\"code\":\"CONNECTOR_API_ERROR\",\"message\":\"Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/missing → 404 after 1 attempts: {\\\"error\\\":\\\"not found\\\"}\",\"retryable\":false,\"userMessage\":null,\"timestamp\":\"2026-12-31T18:33:21.659Z\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 1
+  }
+}

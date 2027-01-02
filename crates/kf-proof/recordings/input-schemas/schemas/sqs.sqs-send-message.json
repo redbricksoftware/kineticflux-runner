@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "componentId": "sqs.sqs-send-message",
+  "vendor": "sqs",
+  "componentName": "sqs-send-message",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "messageBody",
+      "messageGroupId",
+      "messageDeduplicationId",
+      "delaySeconds"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "messageBody": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "messageGroupId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "messageDeduplicationId": {
+        "kind": "string",
+        "optional": true,
+        "trim": true,
+        "maxLength": 128,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "maxLength": "Too big: expected string to have <=128 characters"
+        }
+      },
+      "delaySeconds": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": true
+        },
+        "max": {
+          "value": 900,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=0",
+          "max": "Too big: expected number to be <=900"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "typeform.typeform_webhook_trigger",
+  "version": 1,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_form_response",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event_id\":\"01ABC\",\"event_type\":\"form_response\",\"form_response\":{\"form_id\":\"f1\",\"token\":\"tok1\",\"submitted_at\":\"2026-01-01T00:00:00Z\",\"answers\":[]}}}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"form_response\",\"formId\":\"f1\",\"responseId\":\"tok1\",\"submittedAt\":\"2026-01-01T00:00:00Z\",\"raw\":{\"event_id\":\"01ABC\",\"event_type\":\"form_response\",\"form_response\":{\"form_id\":\"f1\",\"token\":\"tok1\",\"submitted_at\":\"2026-01-01T00:00:00Z\",\"answers\":[]}}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"event_type\\\":\\\"form_response\\\",\\\"form_response\\\":{\\\"form_id\\\":\\\"f2\\\",\\\"token\\\":\\\"tok2\\\",\\\"submitted_at\\\":\\\"2026-01-01T00:00:00Z\\\"}}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"form_response\",\"formId\":\"f2\",\"responseId\":\"tok2\",\"submittedAt\":\"2026-01-01T00:00:00Z\",\"raw\":{\"event_type\":\"form_response\",\"form_response\":{\"form_id\":\"f2\",\"token\":\"tok2\",\"submitted_at\":\"2026-01-01T00:00:00Z\"}}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"not-json\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"formId\":null,\"responseId\":null,\"submittedAt\":null,\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"formId\":null,\"responseId\":null,\"submittedAt\":null,\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": false,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"formId\":null,\"responseId\":null,\"submittedAt\":null,\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

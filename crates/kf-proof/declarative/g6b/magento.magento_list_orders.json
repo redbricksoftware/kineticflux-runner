@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "componentId": "magento.magento_list_orders",
+  "vendor": "magento",
+  "vendorDisplayName": "Magento",
+  "vendorIcon": "ShoppingBag",
+  "componentName": "magento_list_orders",
+  "displayName": "List Orders",
+  "description": "Retrieve a paginated list of orders from a Magento 2 store",
+  "icon": "ShoppingBag",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "domain",
+    "pathSuffix": "/rest/V1",
+    "prependHttps": true
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/orders",
+    "pathParams": {},
+    "query": {
+      "searchCriteria[pageSize]": {
+        "from": "input",
+        "name": "pageSize",
+        "default": 10,
+        "omitIfEmpty": false
+      },
+      "searchCriteria[currentPage]": {
+        "from": "input",
+        "name": "page",
+        "default": 1,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.items"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Magento Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "pageSize",
+      "type": "NUMBER",
+      "displayName": "Page Size",
+      "required": false,
+      "default": null,
+      "info": "Number of orders to return per page. Defaults to 20.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "page",
+      "type": "NUMBER",
+      "displayName": "Page",
+      "required": false,
+      "default": null,
+      "info": "Page number to retrieve (1-based). Defaults to 1.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "orders",
+      "displayName": "Orders",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.items"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "totalCount",
+      "displayName": "Total Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.total_count"
+      ],
+      "value": null,
+      "fallbackCountOf": "$.items",
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

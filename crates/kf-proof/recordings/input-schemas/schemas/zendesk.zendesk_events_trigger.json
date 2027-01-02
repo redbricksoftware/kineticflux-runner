@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "componentId": "zendesk.zendesk_events_trigger",
+  "vendor": "zendesk",
+  "componentName": "zendesk_events_trigger",
+  "version": 3,
+  "kind": "TRIGGER",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "data",
+      "eventTypes"
+    ],
+    "fields": {
+      "data": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "eventTypes": {
+        "kind": "array",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": [],
+        "element": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

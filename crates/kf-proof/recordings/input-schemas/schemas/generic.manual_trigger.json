@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "componentId": "generic.manual_trigger",
+  "vendor": "generic",
+  "componentName": "manual_trigger",
+  "version": 1,
+  "kind": "TRIGGER",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [],
+    "fields": {},
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

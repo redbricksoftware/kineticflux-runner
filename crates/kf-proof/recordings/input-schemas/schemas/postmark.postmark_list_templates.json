@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "componentId": "postmark.postmark_list_templates",
+  "vendor": "postmark",
+  "componentName": "postmark_list_templates",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "count",
+      "offset"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "count": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 25,
+        "int": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number"
+        }
+      },
+      "offset": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 0,
+        "int": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"componentId":"core.flow_return","version":2,"goodAccepted":true,"cases":[{"name":"good","input":{},"accepted":true,"data":{}},{"name":"__unknown_probe","input":{"__unknown_probe":123},"accepted":true,"data":{"__unknown_probe":123}}]}

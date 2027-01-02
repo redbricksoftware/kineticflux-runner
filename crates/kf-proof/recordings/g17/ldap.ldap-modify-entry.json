@@ -1,0 +1,372 @@
+{
+  "formatVersion": 1,
+  "format": "kf-server-recording-v1",
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "vendor": "ldap",
+  "component": "ldap.ldap-modify-entry",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "dynamic",
+  "cases": [
+    {
+      "name": "good_modify_alice",
+      "kind": "good",
+      "stateBefore": {
+        "entries": [
+          {
+            "dn": "cn=alice,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "alice"
+              ],
+              "mail": [
+                "alice@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Smith"
+              ]
+            }
+          },
+          {
+            "dn": "cn=bob,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "bob"
+              ],
+              "mail": [
+                "bob@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Jones"
+              ]
+            }
+          },
+          {
+            "dn": "ou=users,dc=example,dc=org",
+            "attributes": {
+              "objectClass": [
+                "organizationalUnit"
+              ],
+              "ou": [
+                "users"
+              ]
+            }
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dn\":\"cn=alice,ou=users,dc=example,dc=org\",\"changes\":[{\"operation\":\"replace\",\"attribute\":\"mail\",\"values\":[\"alice.new@example.org\"]}]}",
+      "connection": {
+        "authType": "LDAP_BIND",
+        "creds": {
+          "url": "ldaps://g17-server.test:20636",
+          "bindDN": "cn=admin,dc=example,dc=org",
+          "bindPassword": "kf_ldap_pass_1"
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"success\":true,\"dn\":\"cn=alice,ou=users,dc=example,dc=org\"}"
+      },
+      "stateAfter": {
+        "entries": [
+          {
+            "dn": "cn=alice,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "alice"
+              ],
+              "mail": [
+                "alice.new@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Smith"
+              ]
+            }
+          },
+          {
+            "dn": "cn=bob,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "bob"
+              ],
+              "mail": [
+                "bob@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Jones"
+              ]
+            }
+          },
+          {
+            "dn": "ou=users,dc=example,dc=org",
+            "attributes": {
+              "objectClass": [
+                "organizationalUnit"
+              ],
+              "ou": [
+                "users"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_password",
+      "kind": "wrong password",
+      "stateBefore": {
+        "entries": [
+          {
+            "dn": "cn=alice,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "alice"
+              ],
+              "mail": [
+                "alice@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Smith"
+              ]
+            }
+          },
+          {
+            "dn": "cn=bob,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "bob"
+              ],
+              "mail": [
+                "bob@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Jones"
+              ]
+            }
+          },
+          {
+            "dn": "ou=users,dc=example,dc=org",
+            "attributes": {
+              "objectClass": [
+                "organizationalUnit"
+              ],
+              "ou": [
+                "users"
+              ]
+            }
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dn\":\"cn=alice,ou=users,dc=example,dc=org\",\"changes\":[{\"operation\":\"replace\",\"attribute\":\"mail\",\"values\":[\"alice.new@example.org\"]}]}",
+      "connection": {
+        "authType": "LDAP_BIND",
+        "creds": {
+          "url": "ldaps://g17-server.test:20636",
+          "bindDN": "cn=admin,dc=example,dc=org",
+          "bindPassword": "wrong_password"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "LDAP authentication failed — verify the bind DN and password. Invalid credentials during a bind operation. Code: 0x31",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "entries": [
+          {
+            "dn": "cn=alice,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "alice"
+              ],
+              "mail": [
+                "alice@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Smith"
+              ]
+            }
+          },
+          {
+            "dn": "cn=bob,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "bob"
+              ],
+              "mail": [
+                "bob@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Jones"
+              ]
+            }
+          },
+          {
+            "dn": "ou=users,dc=example,dc=org",
+            "attributes": {
+              "objectClass": [
+                "organizationalUnit"
+              ],
+              "ou": [
+                "users"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "private_behind_public_name",
+      "kind": "private address behind public name",
+      "stateBefore": {
+        "entries": [
+          {
+            "dn": "cn=alice,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "alice"
+              ],
+              "mail": [
+                "alice@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Smith"
+              ]
+            }
+          },
+          {
+            "dn": "cn=bob,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "bob"
+              ],
+              "mail": [
+                "bob@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Jones"
+              ]
+            }
+          },
+          {
+            "dn": "ou=users,dc=example,dc=org",
+            "attributes": {
+              "objectClass": [
+                "organizationalUnit"
+              ],
+              "ou": [
+                "users"
+              ]
+            }
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dn\":\"cn=alice,ou=users,dc=example,dc=org\",\"changes\":[{\"operation\":\"replace\",\"attribute\":\"mail\",\"values\":[\"alice.new@example.org\"]}]}",
+      "connection": {
+        "authType": "LDAP_BIND",
+        "creds": {
+          "url": "ldaps://private-behind-public.test:20636",
+          "bindDN": "cn=admin,dc=example,dc=org",
+          "bindPassword": "kf_ldap_pass_1"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "ldap.url: host not allowed — loopback, private, link-local, and metadata addresses are blocked.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "entries": [
+          {
+            "dn": "cn=alice,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "alice"
+              ],
+              "mail": [
+                "alice@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Smith"
+              ]
+            }
+          },
+          {
+            "dn": "cn=bob,ou=users,dc=example,dc=org",
+            "attributes": {
+              "cn": [
+                "bob"
+              ],
+              "mail": [
+                "bob@example.org"
+              ],
+              "objectClass": [
+                "inetOrgPerson"
+              ],
+              "sn": [
+                "Jones"
+              ]
+            }
+          },
+          {
+            "dn": "ou=users,dc=example,dc=org",
+            "attributes": {
+              "objectClass": [
+                "organizationalUnit"
+              ],
+              "ou": [
+                "users"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

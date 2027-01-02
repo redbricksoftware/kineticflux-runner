@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "componentId": "pipedrive.pipedrive_create_person",
+  "vendor": "pipedrive",
+  "componentName": "pipedrive_create_person",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "domain",
+      "name",
+      "email",
+      "phone",
+      "orgId"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "domain": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "name": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "email": {
+        "kind": "string",
+        "optional": true,
+        "format": "email",
+        "pattern": {
+          "source": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid email address"
+        }
+      },
+      "phone": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "orgId": {
+        "kind": "number",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "email",
+      "canonical": "blankIsMissing (empty string -> undefined)",
+      "source": "src/connectors/_blankText.ts:28"
+    }
+  ]
+}

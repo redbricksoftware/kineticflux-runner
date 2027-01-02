@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.file-upload",
+  "vendor": "core",
+  "componentName": "file-upload",
+  "version": 7,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "httpConnection",
+      "url",
+      "file",
+      "method",
+      "mode",
+      "fieldName",
+      "filename",
+      "mimeType",
+      "extraHeaders",
+      "maxSizeMb",
+      "timeoutMs"
+    ],
+    "fields": {
+      "httpConnection": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "url": {
+        "kind": "string",
+        "format": "url",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid URL"
+        }
+      },
+      "file": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              },
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              }
+            ],
+            "errors": {
+              "union": "Invalid input"
+            }
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "method": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "POST",
+        "values": [
+          "POST",
+          "PUT"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"POST\"|\"PUT\""
+        }
+      },
+      "mode": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "raw",
+        "values": [
+          "raw",
+          "multipart"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"raw\"|\"multipart\""
+        }
+      },
+      "fieldName": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "file",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "filename": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "mimeType": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "extraHeaders": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "maxSizeMb": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 50,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 50,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=50"
+        }
+      },
+      "timeoutMs": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 60000,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "file.bytes|0",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/file-upload/file-upload.component.ts:48"
+    },
+    {
+      "kind": "custom",
+      "path": "file.bytes|1",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/file-upload/file-upload.component.ts:48"
+    }
+  ]
+}

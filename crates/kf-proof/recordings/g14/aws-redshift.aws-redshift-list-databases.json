@@ -1,0 +1,1541 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "aws-redshift.aws-redshift-list-databases",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_list",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZXMiOlsiZGV2Il19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "b4aef91f-c897-4f32-b979-eec4b816b34f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=72d6054c92ef5178a7e6efa9c82e0713d74a81343eef57d9c11794a9c8bf0c7d"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"databases\":[\"dev\"]}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\",\"clusterIdentifier\":\"opt-value\",\"dbUser\":\"opt-value\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZXMiOlsiZGV2Il19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "7aee87cb-daaf-448f-a811-700697aa0218"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=01a529a7da62d9b07982b07f412692df4ca5b721830bf73087a42cbf253a7725"
+            ],
+            [
+              "content-length",
+              "91"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "f795b18e30367884c93a17fed59d5bf4f1629afe4df5c5922f897a5f57c206c1"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJDbHVzdGVySWRlbnRpZmllciI6Im9wdC12YWx1ZSIsIkRhdGFiYXNlIjoiZGV2IiwiRGJVc2VyIjoib3B0LXZhbHVlIiwiV29ya2dyb3VwTmFtZSI6IncifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"databases\":[\"dev\"]}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZXMiOlsiZGV2Il19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "837fe310-3e6a-430b-b703-3ef859fcd494"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=c727de49a75a44c0ee9282090e785833ca91976e5ff3156fe147dc957109868e"
+            ],
+            [
+              "content-length",
+              "67"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "decc932d02d7a0489a967aadbf75daab0f004448edd9e410e47511f9c9e113e0"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJDYWbDqSDwn5qAIFwiYSZiL2MlMjBcIlxubGluZTIifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"databases\":[\"dev\"]}"
+      }
+    },
+    {
+      "name": "odd_missing_database",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): database: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "database"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "3bc559d5-b4cf-4aaa-afc6-435b0301be4a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=bbeab4fefbe5359f3d3365c893677f0a665c62b248e2b339354a31ecc9235175"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "7c62bf80-a198-4fc4-b584-b90964164537"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=82da6130fbfd0a15c7796ff09e1ab31dd4881c5982156a20f26f1d7a88459288"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "7c62bf80-a198-4fc4-b584-b90964164537"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=a2d91130db5a21fd4149594c599d3febff1441c9f820d3da810c48f276dc128a"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "7c62bf80-a198-4fc4-b584-b90964164537"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=451e09d9c5afbea24177b0b6cb98b116b5210adc93fd4bddbe7b8c70c0724646"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4cd9f4af-eb9f-4a76-85d0-7d28895d2c57"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=1ffe50fa9f28a555efbf22aa64c4aa7803b1acb31f38131173d157d5803f2eb4"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4cd9f4af-eb9f-4a76-85d0-7d28895d2c57"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=f9d43eaf7e6d6ceed688871e37d1f5acc68ee878864f521bcc3d5fdfa8062715"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4cd9f4af-eb9f-4a76-85d0-7d28895d2c57"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=716335801e2de58a1c0c5e5f12845446a13be12608f707eb7930695f313f67fc"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "1984a316-b68a-419b-acc1-881726d58f33"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=d7fd6a1c286af62d442d41394c510bb2a97918d81d86870614bf292306ca5503"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "1984a316-b68a-419b-acc1-881726d58f33"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=545092184c0d38c31edd1a1ebdc8ca3f2ef6f79b516b08deb020f34dd2a5cebe"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "1984a316-b68a-419b-acc1-881726d58f33"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=29bfeae943e509bd1e0656cc75aab432d9e02ec4a7a6e1c1bfba0eb89b90359c"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "b80a2ea3-3276-4ecc-873a-719bbee06c17"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=f5fefca750a7097bcff00c79e65ad8ccc41cd2b0b7909f682378b7581a33a950"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS Redshift Data could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "131e2aa8-3f58-4aa8-9c1f-f4a4caeebdc8"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=f2b7c4999c73f7e928c1f87917298b7f27626298aac3861ed06a6b49e0e8c71a"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Redshift Data could not be read: it is not what AWS Redshift Data documents. Something between the runner and AWS Redshift Data may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "b9ccf7ec-c3f1-423f-9122-f8d8fc630052"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=41632d37ced9c5822d32785cb026846b76d3bf7f535860a192e1d093fdca8c37"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Redshift could not be read: it is not what AWS Redshift documents. Something between the runner and AWS Redshift may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "7d76a2b3-db76-458d-b8c6-cccec5c621ee"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=2c2acbc7c0a8c0dea11e912afee50257f8ff62fea450ab438cd5d236148d1057"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Redshift could not be read: it is not what AWS Redshift documents. Something between the runner and AWS Redshift may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "fcdc19ae-98be-499c-8842-df064acb1a6e"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=2f7971848fc3991f6d048610cfdddd60a7538eb8551a9b4f8a405ea707e2f24e"
+            ],
+            [
+              "content-length",
+              "38"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "cbfa83d2e543673ad241201a8ba36c9657c26ab81546e77546e65cce581ec748"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ListDatabases"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhYmFzZSI6ImRldiIsIldvcmtncm91cE5hbWUiOiJ3In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS Redshift Data could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AWS_ACCESS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

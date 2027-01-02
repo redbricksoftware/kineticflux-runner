@@ -1,0 +1,267 @@
+{
+  "formatVersion": 1,
+  "componentId": "instagram.instagram_get_media",
+  "vendor": "instagram",
+  "vendorDisplayName": "Instagram",
+  "vendorIcon": "Instagram",
+  "componentName": "instagram_get_media",
+  "displayName": "Get Media",
+  "description": "Retrieve details for a single Instagram media object by its Media ID",
+  "icon": "Instagram",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://graph.facebook.com/v19.0"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/{mediaId}",
+    "pathParams": {
+      "mediaId": {
+        "from": "input",
+        "name": "mediaId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "fields": {
+        "from": "literal",
+        "value": "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count,username"
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Instagram Connection",
+      "required": true,
+      "default": null,
+      "info": "Instagram connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "mediaId",
+      "type": "STRING",
+      "displayName": "Media ID",
+      "required": true,
+      "default": null,
+      "info": "The Instagram media object ID (numeric).",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "Media ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "caption",
+      "displayName": "Caption",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.caption"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "mediaType",
+      "displayName": "Media Type",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.media_type"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "mediaUrl",
+      "displayName": "Media URL",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.media_url"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "thumbnailUrl",
+      "displayName": "Thumbnail URL",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.thumbnail_url"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "permalink",
+      "displayName": "Permalink",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.permalink"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "timestamp",
+      "displayName": "Timestamp",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.timestamp"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "likeCount",
+      "displayName": "Like Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.like_count"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    },
+    {
+      "name": "commentsCount",
+      "displayName": "Comments Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.comments_count"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    },
+    {
+      "name": "username",
+      "displayName": "Username",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.username"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

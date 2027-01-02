@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "componentId": "slack.slack_upload_file",
+  "vendor": "slack",
+  "componentName": "slack_upload_file",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "channels",
+      "file",
+      "filename",
+      "initialComment",
+      "threadTs"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "channels": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "file": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              },
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              }
+            ],
+            "errors": {
+              "union": "Invalid input"
+            }
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "filename": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "initialComment": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "threadTs": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "file.bytes|0",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/slack/slack-upload-file.component.ts:40"
+    },
+    {
+      "kind": "custom",
+      "path": "file.bytes|1",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/slack/slack-upload-file.component.ts:40"
+    }
+  ]
+}

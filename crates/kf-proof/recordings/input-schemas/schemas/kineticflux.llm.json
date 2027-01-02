@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.llm",
+  "vendor": "kineticflux",
+  "componentName": "llm",
+  "version": 9,
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "modelSource",
+      "tier",
+      "versionPin",
+      "provider",
+      "model",
+      "anthropicCredential",
+      "openaiCredential",
+      "ollamaConnection",
+      "geminiCredential",
+      "mistralCredential",
+      "azureOpenaiCredential",
+      "azureDeployment",
+      "bedrockCredential",
+      "vertexAiCredential",
+      "perplexityCredential",
+      "groqCredential",
+      "openrouterCredential",
+      "temperature",
+      "maxTokens"
+    ],
+    "fields": {
+      "modelSource": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "KF_TIER",
+          "BYO"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"KF_TIER\"|\"BYO\""
+        }
+      },
+      "tier": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "SWIFT",
+          "FOCUS",
+          "DEEP"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"SWIFT\"|\"FOCUS\"|\"DEEP\""
+        }
+      },
+      "versionPin": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "provider": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "anthropic",
+          "openai",
+          "ollama",
+          "gemini",
+          "mistral",
+          "azure-openai",
+          "aws-bedrock",
+          "vertex-ai",
+          "perplexity",
+          "groq",
+          "openrouter"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"anthropic\"|\"openai\"|\"ollama\"|\"gemini\"|\"mistral\"|\"azure-openai\"|\"aws-bedrock\"|\"vertex-ai\"|\"perplexity\"|\"groq\"|\"openrouter\""
+        }
+      },
+      "model": {
+        "kind": "string",
+        "optional": true,
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "anthropicCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "openaiCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "ollamaConnection": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "geminiCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "mistralCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "azureOpenaiCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "azureDeployment": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "bedrockCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "vertexAiCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "perplexityCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "groqCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "openrouterCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "temperature": {
+        "kind": "number",
+        "optional": true,
+        "min": {
+          "value": 0,
+          "inclusive": true
+        },
+        "max": {
+          "value": 2,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "min": "Too small: expected number to be >=0",
+          "max": "Too big: expected number to be <=2"
+        }
+      },
+      "maxTokens": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

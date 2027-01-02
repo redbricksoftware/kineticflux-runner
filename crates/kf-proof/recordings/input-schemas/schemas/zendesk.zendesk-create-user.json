@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "componentId": "zendesk.zendesk-create-user",
+  "vendor": "zendesk",
+  "componentName": "zendesk-create-user",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "name",
+      "email",
+      "role",
+      "organizationId",
+      "tags"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "name": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "email": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "role": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "end-user",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "organizationId": {
+        "kind": "number",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "tags": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

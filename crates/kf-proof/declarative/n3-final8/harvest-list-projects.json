@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "formatStatus": "closed",
+  "componentId": "harvest.harvest_list_projects",
+  "vendor": "harvest",
+  "vendorDisplayName": "Harvest",
+  "vendorIcon": "Clock",
+  "componentName": "harvest_list_projects",
+  "displayName": "List Projects",
+  "description": "List projects from Harvest with pagination",
+  "icon": "Clock",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": ["API_KEY"],
+  "changelog": [],
+  "defaultHeaders": {},
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.harvestapp.com/v2"
+  },
+  "signIn": {
+    "kind": "none"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/projects",
+    "pathParams": {},
+    "query": {
+      "page": {
+        "from": "input",
+        "name": "page",
+        "default": 1,
+        "omitIfEmpty": false
+      },
+      "per_page": {
+        "from": "input",
+        "name": "perPage",
+        "default": 100,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": [
+      {
+        "kind": "credential",
+        "name": "Authorization",
+        "credentialField": "accessToken",
+        "prefix": "Bearer "
+      },
+      {
+        "kind": "credential",
+        "name": "Harvest-Account-Id",
+        "credentialField": "accountId"
+      },
+      {
+        "kind": "static",
+        "name": "User-Agent",
+        "value": "KineticFlux/1.0"
+      },
+      {
+        "kind": "static",
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "kind": "static",
+        "name": "Accept",
+        "value": "application/json"
+      }
+    ],
+    "body": { "kind": "none" },
+    "passthrough": null
+  },
+  "pages": { "kind": "none" },
+  "successProof": {
+    "allowedStatuses": [200],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": ["$.projects"]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": ["$.message", "$.error_description", "$.error"],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    { "name": "connectorInstanceId", "type": "CONNECTOR_INSTANCE", "displayName": "Harvest Connection", "required": true, "default": null, "info": "", "advanced": false, "options": null },
+    { "name": "page", "type": "NUMBER", "displayName": "Page", "required": false, "default": 1, "info": "", "advanced": false, "options": null },
+    { "name": "perPage", "type": "NUMBER", "displayName": "Per Page", "required": false, "default": 100, "info": "", "advanced": false, "options": null }
+  ],
+  "outputs": [
+    {
+      "name": "projects",
+      "displayName": "Projects",
+      "type": "array",
+      "nullable": false,
+      "keepNull": false,
+      "from": "body",
+      "paths": ["$.projects"],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": {
+        "id": { "paths": ["$.id"], "default": 0, "requiredNonEmpty": false, "allowedValues": null, "omitIfNotType": null, "keepNull": false },
+        "name": { "paths": ["$.name"], "default": "", "requiredNonEmpty": false, "allowedValues": null, "omitIfNotType": null, "keepNull": false },
+        "code": { "paths": ["$.code"], "default": null, "requiredNonEmpty": false, "allowedValues": null, "omitIfNotType": null, "keepNull": true },
+        "is_active": { "paths": ["$.is_active"], "default": false, "requiredNonEmpty": false, "allowedValues": null, "omitIfNotType": null, "keepNull": false },
+        "created_at": { "paths": ["$.created_at"], "default": "", "requiredNonEmpty": false, "allowedValues": null, "omitIfNotType": null, "keepNull": false },
+        "updated_at": { "paths": ["$.updated_at"], "default": "", "requiredNonEmpty": false, "allowedValues": null, "omitIfNotType": null, "keepNull": false }
+      }
+    },
+    {
+      "name": "totalEntries",
+      "displayName": "Total Entries",
+      "type": "number",
+      "nullable": false,
+      "keepNull": false,
+      "from": "body",
+      "paths": ["$.total_entries"],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

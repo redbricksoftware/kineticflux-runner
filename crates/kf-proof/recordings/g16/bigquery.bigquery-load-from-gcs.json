@@ -1,0 +1,3298 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g16",
+  "component": "bigquery.bigquery-load-from-gcs",
+  "version": 4,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_load_poll_done",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJET05FIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_bnaa4ak7gf85s0be2t2t1bu611nf8vim_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_bnaa4ak7gf85s0be2t2t1bu611nf8vim_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"jobId\":\"load-1\",\"status\":\"DONE\"}"
+      }
+    },
+    {
+      "name": "odd_missing_dataset",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): dataset: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "dataset"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/Café🚀\\\"a&b%20.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC1zcCIsImxvY2F0aW9uIjoiVVMifSwic3RhdHVzIjp7InN0YXRlIjoiRE9ORSJ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC1zcCIsImxvY2F0aW9uIjoiVVMifSwic3RhdHVzIjp7InN0YXRlIjoiRE9ORSJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "328"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9DYWbDqfCfmoBcImEmYiUyMC5jc3YiXSwic291cmNlRm9ybWF0IjoiQ1NWIiwid3JpdGVEaXNwb3NpdGlvbiI6IldSSVRFX0FQUEVORCIsImF1dG9kZXRlY3QiOnRydWV9fSwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoia2ZfZmlnc2I3N2Q5bWJmdG5vMDcwMm5zNXJmMzN1b2dxcDlfMCJ9fQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_figsb77d9mbftno0702ns5rf33uogqp9_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"jobId\":\"load-sp\",\"status\":\"DONE\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_sourceFormat_JSON",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"JSON\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJET05FIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "331"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJORVdMSU5FX0RFTElNSVRFRF9KU09OIiwid3JpdGVEaXNwb3NpdGlvbiI6IldSSVRFX0FQUEVORCIsImF1dG9kZXRlY3QiOnRydWV9fSwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoia2ZfOTlpdm0ybGk4YW5lb2VyMGw1aGNxY3A0amFoNTZvYmNfMCJ9fQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_99ivm2li8aneoer0l5hcqcp4jah56obc_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_99ivm2li8aneoer0l5hcqcp4jah56obc_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"jobId\":\"load-1\",\"status\":\"DONE\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_sourceFormat_PARQUET",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"PARQUET\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJET05FIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "316"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJQQVJRVUVUIiwid3JpdGVEaXNwb3NpdGlvbiI6IldSSVRFX0FQUEVORCIsImF1dG9kZXRlY3QiOnRydWV9fSwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoia2ZfOWRoZmxoMjMyMmZydXJmdmwyajM0NDJxczk1OGVmZDhfMCJ9fQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_9dhflh2322frurfvl2j3442qs958efd8_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_9dhflh2322frurfvl2j3442qs958efd8_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"jobId\":\"load-1\",\"status\":\"DONE\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_sourceFormat_AVRO",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"AVRO\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJET05FIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "313"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJBVlJPIiwid3JpdGVEaXNwb3NpdGlvbiI6IldSSVRFX0FQUEVORCIsImF1dG9kZXRlY3QiOnRydWV9fSwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoia2Zfb2Mwb21nN25nZmUzb2s0OTQzaTFhcDU2NjVxa2xxbm1fMCJ9fQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_oc0omg7ngfe3ok4943i1ap5665qklqnm_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_oc0omg7ngfe3ok4943i1ap5665qklqnm_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"jobId\":\"load-1\",\"status\":\"DONE\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_writeDisposition_WRITE_TRUNCATE",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_TRUNCATE\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJET05FIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "314"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfVFJVTkNBVEUiLCJhdXRvZGV0ZWN0Ijp0cnVlfX0sImpvYlJlZmVyZW5jZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJqb2JJZCI6ImtmX3Vpb3MydDc2ZGpja21ibXZkNTZpYXFqbDYxNGZmYWk4XzAifX0="
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_uios2t76djckmbmvd56iaqjl614ffai8_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_uios2t76djckmbmvd56iaqjl614ffai8_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"jobId\":\"load-1\",\"status\":\"DONE\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_writeDisposition_WRITE_EMPTY",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_EMPTY\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC0xIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJET05FIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "311"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfRU1QVFkiLCJhdXRvZGV0ZWN0Ijp0cnVlfX0sImpvYlJlZmVyZW5jZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJqb2JJZCI6ImtmX3NpYnRhdW5tMjk3NGRjNTdhanN1cXByMGJqdjV0dmJvXzAifX0="
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_sibtaunm2974dc57ajsuqpr0bjv5tvbo_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_sibtaunm2974dc57ajsuqpr0bjv5tvbo_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"jobId\":\"load-1\",\"status\":\"DONE\"}"
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Unauthorized",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Internal Server Error",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_load_job_failed",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC1mYWlsIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJSVU5OSU5HIn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiam9iUmVmZXJlbmNlIjp7InByb2plY3RJZCI6ImtmLXRlc3QtcHJvaiIsImpvYklkIjoibG9hZC1mYWlsIiwibG9jYXRpb24iOiJVUyJ9LCJzdGF0dXMiOnsic3RhdGUiOiJET05FIiwiZXJyb3JSZXN1bHQiOnsicmVhc29uIjoiaW52YWxpZFF1ZXJ5IiwibWVzc2FnZSI6IlN5bnRheCBlcnJvciBhdCBbMToxXSJ9LCJlcnJvcnMiOlt7InJlYXNvbiI6ImludmFsaWRRdWVyeSIsIm1lc3NhZ2UiOiJTeW50YXggZXJyb3IgYXQgWzE6MV0ifV19fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs/kf_bnaa4ak7gf85s0be2t2t1bu611nf8vim_0?location=US&prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Syntax error at [1:1]",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of BigQuery could not be read, so the request may have been carried out. Look in BigQuery before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of BigQuery could not be read, so the request may have been carried out. Look in BigQuery before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of BigQuery could not be read, so the request may have been carried out. Look in BigQuery before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of BigQuery could not be read, so the request may have been carried out. Look in BigQuery before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJicV90b2tfaW52ZW50ZWQiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "678"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJKcFozRjFaWEo1SWl3aVlYVmtJam9pYUhSMGNITTZMeTl2WVhWMGFESXVaMjl2WjJ4bFlYQnBjeTVqYjIwdmRHOXJaVzRpTENKbGVIQWlPakUzTmpjeU1qa3lNREFzSW1saGRDSTZNVGMyTnpJeU5UWXdNSDAuV0NMSEFCRFVtMnIyVWxPMVFPdlB2ajllSGhBakFPZXhsQm1kQXU4OWNwR0EzTnp4cHppUFl3ZG51REx6M1BhX3EyZGVLa2x5eDl3Nll2cVF4V2N6aHI1eVpVWVhOS3hPbDBnM3R2STVGWmtUTlFTRDhmQ0p3c0JrTWRoOFplWHFrMGI3QTdjUTBieXBDY1RxSF9DUGR2c0p5SVV1SkJZVWVwSlk1ak4xUnJLbFlnWlZUY2JhMlVOM25YV1NrZi1jNHlUYy1mZzRkbUMwSzNQYlN4dFNlOWFvNFlaUnNGYVVwVFMzSE92Z0ZZUlo3NjZ4RmdtcDZfcnBYTnRzYW92WExsUTBGRDhBcU9fUDc2S3VlWEM2ZmxSVVZKcC1SUmZOY2R5aF92RUlvUDBqdW8xbUNMUXVpWXhmYV9IUVQtd25kaVkyazlJM3Y3MHRRaUxvczFoLWFR"
+        },
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/kf-test-proj/jobs?prettyPrint=false",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer bq_tok_invented"
+            ],
+            [
+              "content-length",
+              "312"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "bigquery.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-bigquery/9.7.2"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.7.2"
+            ]
+          ],
+          "bodyBase64": "eyJjb25maWd1cmF0aW9uIjp7ImxvYWQiOnsiZGVzdGluYXRpb25UYWJsZSI6eyJwcm9qZWN0SWQiOiJrZi10ZXN0LXByb2oiLCJkYXRhc2V0SWQiOiJkcyIsInRhYmxlSWQiOiJ0YmwifSwic291cmNlVXJpcyI6WyJnczovL215LWJ1Y2tldC9hLmNzdiJdLCJzb3VyY2VGb3JtYXQiOiJDU1YiLCJ3cml0ZURpc3Bvc2l0aW9uIjoiV1JJVEVfQVBQRU5EIiwiYXV0b2RldGVjdCI6dHJ1ZX19LCJqb2JSZWZlcmVuY2UiOnsicHJvamVjdElkIjoia2YtdGVzdC1wcm9qIiwiam9iSWQiOiJrZl9ibmFhNGFrN2dmODVzMGJlMnQydDFidTYxMW5mOHZpbV8wIn19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of BigQuery could not be read, so the request may have been carried out. Look in BigQuery before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"dataset\":\"ds\",\"table\":\"tbl\",\"sourceUri\":\"gs://my-bucket/a.csv\",\"sourceFormat\":\"CSV\",\"writeDisposition\":\"WRITE_APPEND\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType GOOGLE_SERVICE_ACCOUNT, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

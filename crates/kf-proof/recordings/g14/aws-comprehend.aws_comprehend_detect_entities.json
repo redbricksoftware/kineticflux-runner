@@ -1,0 +1,1541 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "aws-comprehend.aws_comprehend_detect_entities",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_detect",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJFbnRpdGllcyI6W3siVGV4dCI6IkFkYSIsIlR5cGUiOiJQRVJTT04iLCJTY29yZSI6MC45OSwiQmVnaW5PZmZzZXQiOjAsIkVuZE9mZnNldCI6M31dfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "59fa976c-3ef7-4842-b56c-8eaf3662859d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=fb13566e7dd568b237a2d169530fc7e6145fd7c4dcddd910d4da2106ade0c597"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"entities\":[{\"text\":\"Ada\",\"type\":\"PERSON\",\"score\":0.99,\"beginOffset\":0,\"endOffset\":3}]}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"fr\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJFbnRpdGllcyI6W3siVGV4dCI6IkFkYSIsIlR5cGUiOiJQRVJTT04iLCJTY29yZSI6MC45OSwiQmVnaW5PZmZzZXQiOjAsIkVuZE9mZnNldCI6M31dfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "9bd158ae-9a70-41e6-8842-0163c412d4de"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=301a2f7546293309b2dd18dfff4ddd61241bcf451f78f7c9e64f5ff39f45bbba"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "1ca2594240d19a6870be8130ec043f6883166e6d4ec30871d69192ab4de060d9"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJmciJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"entities\":[{\"text\":\"Ada\",\"type\":\"PERSON\",\"score\":0.99,\"beginOffset\":0,\"endOffset\":3}]}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJFbnRpdGllcyI6W3siVGV4dCI6IkFkYSIsIlR5cGUiOiJQRVJTT04iLCJTY29yZSI6MC45OSwiQmVnaW5PZmZzZXQiOjAsIkVuZE9mZnNldCI6M31dfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "2ea44089-d7d2-477c-853f-f1349f9cbeb6"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=0e0c2dcd70ab05d58c75c1e7a9b19e131b9d6da7a37153c1d07d39eef3d9a685"
+            ],
+            [
+              "content-length",
+              "61"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "2516b9a52dba75e7bcc47e445183e98d56292e0d30c7c3427244971ff8396e8a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQ2Fmw6kg8J+agCBcImEmYi9jJTIwXCJcbmxpbmUyIiwiTGFuZ3VhZ2VDb2RlIjoiZW4ifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"entities\":[{\"text\":\"Ada\",\"type\":\"PERSON\",\"score\":0.99,\"beginOffset\":0,\"endOffset\":3}]}"
+      }
+    },
+    {
+      "name": "odd_missing_text",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): text: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "text"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "cfb95dc5-ec5d-4eca-b366-a826971792be"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=318f187666085e1ac7bf577664226e858f28ce6331adfc200fa99b4ac2b0d73b"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "8c3c636d-da2d-4f32-ace0-d07a6f675202"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=8bab09af0d2422425389f76af3a32972bc7afba2527f18eb1c3fab7ede498536"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "8c3c636d-da2d-4f32-ace0-d07a6f675202"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=b8d426c61db00f7dcf4270af870f9b58fc0abc11f1bc6edf92bcb5bed4ba5d8b"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "8c3c636d-da2d-4f32-ace0-d07a6f675202"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=791c840c7677a5631840979c868bbcf8bd0a282f00b0d0ce4a375b2bce189c16"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "84f3f3ad-78d2-40b0-aed4-fd3f4a268827"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=b652894651f3fdeb534bcd01803bbe100515b194b6b71bc5a50d96492c6d85a7"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "84f3f3ad-78d2-40b0-aed4-fd3f4a268827"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=283e46cd7684409467f0c681dcffa3bcdd0899b0ca8f00692f11f353c903e7cc"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "84f3f3ad-78d2-40b0-aed4-fd3f4a268827"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=dd834a24c1c0bf82fbd48ddb4cfee6f6d887184a22f0bc52f7aa2392c10ab3ed"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "92663d75-5d59-4f4b-80bd-b97259b63944"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=569678218b6e0c4f719cddfab1d29e736f5b436e9268c0211246369a416f6715"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "92663d75-5d59-4f4b-80bd-b97259b63944"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=71e89546427bde9216e23de8d154c0f26f74c22570d6111ec63d9cc921ea6257"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "92663d75-5d59-4f4b-80bd-b97259b63944"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=3dd529f0deb3fdd4df55c1e61379a0c52ed6297ac47984c765017af8be2da289"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d7e5beb9-909d-44fc-89a2-3150ee3b2772"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=aff9803e7a9987267539aedaf469bbe9e699d5f460251989e02ac3e440cb9e63"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS Comprehend could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "cbd987a1-63de-4bf8-afa8-836fad2623bd"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=b7ee8bf30c98a1fa3642e368253a38ac9aefe371905a7c54fb0d4af1232a9788"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Comprehend could not be read: it is not what AWS Comprehend documents. Something between the runner and AWS Comprehend may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "5452698c-1ec3-4e9e-8b85-a79aaf8b6a71"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=508cb4f74b1c6d32f5a80df473ca5a3ec9df65fe340c2b4ef3574db96a039c55"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Comprehend could not be read: it is not what AWS Comprehend documents. Something between the runner and AWS Comprehend may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "ac937505-8c9d-4996-b0c0-dff3ea19b568"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=cdaac8578934f23bec0ec24d02f1b97513c9e922112a904fcdea91ef4ff1dac0"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS Comprehend could not be read: it is not what AWS Comprehend documents. Something between the runner and AWS Comprehend may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "2dacac2b-f6aa-44e0-a936-34bec4454935"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=818f7044e08f22406aa19210943daf5ed58cc617a48db6572f911bc1a8c7b99c"
+            ],
+            [
+              "content-length",
+              "48"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "c8f11c1f4b48a0c49918323f65feb21b2d91b392661cdb0f7851ab10fc16d63d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectEntities"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiQWRhIHdvcmtzIGF0IEFjbWUiLCJMYW5ndWFnZUNvZGUiOiJlbiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS Comprehend could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Ada works at Acme\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AWS_ACCESS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

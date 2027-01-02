@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "componentId": "notion.notion-create-page",
+  "vendor": "notion",
+  "componentName": "notion-create-page",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "parentType",
+      "parentId",
+      "title",
+      "properties",
+      "children"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "parentType": {
+        "kind": "enum",
+        "values": [
+          "page",
+          "database"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"page\"|\"database\""
+        }
+      },
+      "parentId": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$",
+          "flags": "i"
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Must be a valid Notion ID (UUID with or without hyphens)"
+        }
+      },
+      "title": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "properties": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "children": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,546 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "08-diamond-join-merge-inner",
+  "category": "branch",
+  "description": "Diamond fan-out joining at core.merge inner join by id",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "allowedOrders": [
+    {
+      "mode": "unorderedVertices",
+      "vertexIds": [
+        "left",
+        "right"
+      ]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "src",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.logger",
+          "componentVersion": 2,
+          "level": "info",
+          "message": "start"
+        }
+      },
+      {
+        "id": "left",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": -80
+        },
+        "data": {
+          "componentId": "core.json-transform",
+          "componentVersion": 2,
+          "operation": "select",
+          "jsonPath": "$.users"
+        }
+      },
+      {
+        "id": "right",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 80
+        },
+        "data": {
+          "componentId": "core.json-transform",
+          "componentVersion": 2,
+          "operation": "select",
+          "jsonPath": "$.scores"
+        }
+      },
+      {
+        "id": "m1",
+        "type": "component",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.merge",
+          "componentVersion": 1,
+          "mode": "inner",
+          "leftKey": "id",
+          "rightKey": "id"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "src",
+        "sourceHandle": "data",
+        "target": "left",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e2",
+        "source": "src",
+        "sourceHandle": "data",
+        "target": "right",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e3",
+        "source": "left",
+        "sourceHandle": "result",
+        "target": "m1",
+        "targetHandle": "left"
+      },
+      {
+        "id": "e4",
+        "source": "right",
+        "sourceHandle": "result",
+        "target": "m1",
+        "targetHandle": "right"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "src": {
+      "data": {
+        "users": [
+          {
+            "id": 1,
+            "name": "A"
+          },
+          {
+            "id": 2,
+            "name": "B"
+          }
+        ],
+        "scores": [
+          {
+            "id": 1,
+            "score": 99
+          }
+        ]
+      }
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "m1": {
+            "merged": []
+          },
+          "src": {
+            "data": {
+              "users": [
+                {
+                  "id": 1,
+                  "name": "A"
+                },
+                {
+                  "id": 2,
+                  "name": "B"
+                }
+              ],
+              "scores": [
+                {
+                  "id": 1,
+                  "score": 99
+                }
+              ]
+            }
+          },
+          "left": {
+            "valid": true,
+            "errors": [],
+            "result": [
+              [
+                {
+                  "id": 1,
+                  "name": "A"
+                },
+                {
+                  "id": 2,
+                  "name": "B"
+                }
+              ]
+            ]
+          },
+          "right": {
+            "valid": true,
+            "errors": [],
+            "result": [
+              [
+                {
+                  "id": 1,
+                  "score": 99
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "left",
+        "componentId": "core.json-transform",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "users": [
+              {
+                "id": 1,
+                "name": "A"
+              },
+              {
+                "id": 2,
+                "name": "B"
+              }
+            ],
+            "scores": [
+              {
+                "id": 1,
+                "score": 99
+              }
+            ]
+          },
+          "jsonPath": "$.users",
+          "operation": "select",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "valid": true,
+          "errors": [],
+          "result": [
+            [
+              {
+                "id": 1,
+                "name": "A"
+              },
+              {
+                "id": 2,
+                "name": "B"
+              }
+            ]
+          ]
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "m1",
+        "componentId": "core.merge",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "left": [
+            [
+              {
+                "id": 1,
+                "name": "A"
+              },
+              {
+                "id": 2,
+                "name": "B"
+              }
+            ]
+          ],
+          "mode": "inner",
+          "right": [
+            [
+              {
+                "id": 1,
+                "score": 99
+              }
+            ]
+          ],
+          "leftKey": "id",
+          "rightKey": "id",
+          "componentVersion": 1
+        },
+        "outputPayload": {
+          "merged": []
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "right",
+        "componentId": "core.json-transform",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "users": [
+              {
+                "id": 1,
+                "name": "A"
+              },
+              {
+                "id": 2,
+                "name": "B"
+              }
+            ],
+            "scores": [
+              {
+                "id": 1,
+                "score": 99
+              }
+            ]
+          },
+          "jsonPath": "$.scores",
+          "operation": "select",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "valid": true,
+          "errors": [],
+          "result": [
+            [
+              {
+                "id": 1,
+                "score": 99
+              }
+            ]
+          ]
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "src",
+        "componentId": "core.logger",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "users": [
+              {
+                "id": 1,
+                "name": "A"
+              },
+              {
+                "id": 2,
+                "name": "B"
+              }
+            ],
+            "scores": [
+              {
+                "id": 1,
+                "score": 99
+              }
+            ]
+          },
+          "level": "info",
+          "message": "start",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "data": {
+            "users": [
+              {
+                "id": 1,
+                "name": "A"
+              },
+              {
+                "id": 2,
+                "name": "B"
+              }
+            ],
+            "scores": [
+              {
+                "id": 1,
+                "score": 99
+              }
+            ]
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "src",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "src",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "data"
+          ],
+          "size": 91
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "left",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "left",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "result",
+            "valid",
+            "errors"
+          ],
+          "size": 79
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "right",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "right",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "result",
+            "valid",
+            "errors"
+          ],
+          "size": 59
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "m1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "m1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "merged"
+          ],
+          "size": 13
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "e9977045-13fb-4e70-94f6-ab896ae29a18",
+        "flowId": "b6a0e676-8370-4b37-8383-37d82f46dac6",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 4
+  }
+}

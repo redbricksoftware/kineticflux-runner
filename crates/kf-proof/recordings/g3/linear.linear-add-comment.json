@@ -1,0 +1,802 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g3",
+  "component": "linear.linear-add-comment",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_comment",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7ImNvbW1lbnRDcmVhdGUiOnsic3VjY2VzcyI6dHJ1ZSwibGFzdFN5bmNJZCI6MSwiY29tbWVudCI6eyJpZCI6ImMxIn19fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7ImNvbW1lbnQiOnsiaWQiOiJjMSIsImJvZHkiOiJOaWNlIiwicmVhY3Rpb25zIjpbXSwicmVhY3Rpb25EYXRhIjp7fSwiY3JlYXRlZEF0IjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwidXJsIjoiaHR0cHM6Ly9saW5lYXIuYXBwL2MvMSJ9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIHF1ZXJ5IGNvbW1lbnQoJGhhc2g6IFN0cmluZywgJGlkOiBTdHJpbmcpIHtcbiAgY29tbWVudChoYXNoOiAkaGFzaCwgaWQ6ICRpZCkge1xuICAgIC4uLkNvbW1lbnRcbiAgfVxufVxuICAgIGZyYWdtZW50IFN5bmNlZEV4dGVybmFsVGhyZWFkIG9uIFN5bmNlZEV4dGVybmFsVGhyZWFkIHtcbiAgX190eXBlbmFtZVxuICB1cmxcbiAgbmFtZVxuICBkaXNwbGF5TmFtZVxuICBpZFxuICB0eXBlXG4gIHN1YlR5cGVcbiAgaXNQZXJzb25hbEludGVncmF0aW9uUmVxdWlyZWRcbiAgaXNQZXJzb25hbEludGVncmF0aW9uQ29ubmVjdGVkXG4gIGlzQ29ubmVjdGVkXG59XG5mcmFnbWVudCBDb21tZW50IG9uIENvbW1lbnQge1xuICBfX3R5cGVuYW1lXG4gIHJlYWN0aW9uRGF0YVxuICByZWFjdGlvbnMge1xuICAgIC4uLlJlYWN0aW9uXG4gIH1cbiAgZG9jdW1lbnRDb250ZW50SWRcbiAgaW5pdGlhdGl2ZUlkXG4gIGluaXRpYXRpdmVVcGRhdGVJZFxuICBpc3N1ZUlkXG4gIHByb2plY3RJZFxuICBwcm9qZWN0VXBkYXRlSWRcbiAgdXNlciB7XG4gICAgaWRcbiAgfVxuICB1cmxcbiAgYm90QWN0b3Ige1xuICAgIC4uLkFjdG9yQm90XG4gIH1cbiAgYm9keVxuICBkb2N1bWVudENvbnRlbnQge1xuICAgIC4uLkRvY3VtZW50Q29udGVudFxuICB9XG4gIGFnZW50U2Vzc2lvbiB7XG4gICAgaWRcbiAgfVxuICBleHRlcm5hbFRocmVhZCB7XG4gICAgLi4uU3luY2VkRXh0ZXJuYWxUaHJlYWRcbiAgfVxuICBzeW5jZWRXaXRoIHtcbiAgICAuLi5FeHRlcm5hbEVudGl0eUluZm9cbiAgfVxuICBleHRlcm5hbFVzZXIge1xuICAgIGlkXG4gIH1cbiAgaW5pdGlhdGl2ZSB7XG4gICAgaWRcbiAgfVxuICBpbml0aWF0aXZlVXBkYXRlIHtcbiAgICBpZFxuICB9XG4gIGlzc3VlIHtcbiAgICBpZFxuICB9XG4gIHByb2plY3Qge1xuICAgIGlkXG4gIH1cbiAgcHJvamVjdFVwZGF0ZSB7XG4gICAgaWRcbiAgfVxuICByZXNvbHZpbmdDb21tZW50IHtcbiAgICBpZFxuICB9XG4gIGlkXG4gIGNyZWF0ZWRBdFxuICBwYXJlbnQge1xuICAgIGlkXG4gIH1cbiAgcXVvdGVkVGV4dFxuICBlZGl0ZWRBdFxuICByZXNvbHZlZEF0XG4gIG9uQmVoYWxmT2Yge1xuICAgIGlkXG4gIH1cbiAgcmVzb2x2aW5nVXNlciB7XG4gICAgaWRcbiAgfVxuICByZXNvbHZpbmdDb21tZW50SWRcbiAgcGFyZW50SWRcbiAgYXJjaGl2ZWRBdFxuICB1cGRhdGVkQXRcbn1cbmZyYWdtZW50IEV4dGVybmFsRW50aXR5SW5mbyBvbiBFeHRlcm5hbEVudGl0eUluZm8ge1xuICBfX3R5cGVuYW1lXG4gIGlkXG4gIG1ldGFkYXRhIHtcbiAgICAuLi4gb24gRXh0ZXJuYWxFbnRpdHlJbmZvR2l0aHViTWV0YWRhdGEge1xuICAgICAgLi4uRXh0ZXJuYWxFbnRpdHlJbmZvR2l0aHViTWV0YWRhdGFcbiAgICB9XG4gICAgLi4uIG9uIEV4dGVybmFsRW50aXR5SW5mb0ppcmFNZXRhZGF0YSB7XG4gICAgICAuLi5FeHRlcm5hbEVudGl0eUluZm9KaXJhTWV0YWRhdGFcbiAgICB9XG4gICAgLi4uIG9uIEV4dGVybmFsRW50aXR5U2xhY2tNZXRhZGF0YSB7XG4gICAgICAuLi5FeHRlcm5hbEVudGl0eVNsYWNrTWV0YWRhdGFcbiAgICB9XG4gIH1cbiAgc2VydmljZVxufVxuZnJhZ21lbnQgUmVhY3Rpb24gb24gUmVhY3Rpb24ge1xuICBfX3R5cGVuYW1lXG4gIGVtb2ppXG4gIGNvbW1lbnQge1xuICAgIGlkXG4gIH1cbiAgZXh0ZXJuYWxVc2VyIHtcbiAgICBpZFxuICB9XG4gIGluaXRpYXRpdmVVcGRhdGUge1xuICAgIGlkXG4gIH1cbiAgaXNzdWUge1xuICAgIGlkXG4gIH1cbiAgcHJvamVjdFVwZGF0ZSB7XG4gICAgaWRcbiAgfVxuICBpZFxuICBjcmVhdGVkQXRcbiAgdXNlciB7XG4gICAgaWRcbiAgfVxuICBhcmNoaXZlZEF0XG4gIHVwZGF0ZWRBdFxufVxuZnJhZ21lbnQgRXh0ZXJuYWxFbnRpdHlTbGFja01ldGFkYXRhIG9uIEV4dGVybmFsRW50aXR5U2xhY2tNZXRhZGF0YSB7XG4gIF9fdHlwZW5hbWVcbiAgbWVzc2FnZVVybFxuICBjaGFubmVsSWRcbiAgY2hhbm5lbE5hbWVcbiAgaXNGcm9tU2xhY2tcbn1cbmZyYWdtZW50IEFjdG9yQm90IG9uIEFjdG9yQm90IHtcbiAgX190eXBlbmFtZVxuICBhdmF0YXJVcmxcbiAgbmFtZVxuICBpZFxuICBzdWJUeXBlXG4gIHVzZXJEaXNwbGF5TmFtZVxuICB0eXBlXG59XG5mcmFnbWVudCBFeHRlcm5hbEVudGl0eUluZm9KaXJhTWV0YWRhdGEgb24gRXh0ZXJuYWxFbnRpdHlJbmZvSmlyYU1ldGFkYXRhIHtcbiAgX190eXBlbmFtZVxuICBpc3N1ZUtleVxuICBpc3N1ZVR5cGVJZFxuICBwcm9qZWN0SWRcbn1cbmZyYWdtZW50IEV4dGVybmFsRW50aXR5SW5mb0dpdGh1Yk1ldGFkYXRhIG9uIEV4dGVybmFsRW50aXR5SW5mb0dpdGh1Yk1ldGFkYXRhIHtcbiAgX190eXBlbmFtZVxuICBvd25lclxuICBudW1iZXJcbiAgcmVwb1xufVxuZnJhZ21lbnQgQWlQcm9tcHRSdWxlcyBvbiBBaVByb21wdFJ1bGVzIHtcbiAgX190eXBlbmFtZVxuICBpZFxuICBjcmVhdGVkQXRcbiAgdXBkYXRlZEJ5IHtcbiAgICBpZFxuICB9XG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG59XG5mcmFnbWVudCBEb2N1bWVudENvbnRlbnQgb24gRG9jdW1lbnRDb250ZW50IHtcbiAgX190eXBlbmFtZVxuICBhaVByb21wdFJ1bGVzIHtcbiAgICAuLi5BaVByb21wdFJ1bGVzXG4gIH1cbiAgY29udGVudFN0YXRlXG4gIGNvbnRlbnRcbiAgZG9jdW1lbnQge1xuICAgIGlkXG4gIH1cbiAgaW5pdGlhdGl2ZSB7XG4gICAgaWRcbiAgfVxuICBpc3N1ZSB7XG4gICAgaWRcbiAgfVxuICBwcm9qZWN0TWlsZXN0b25lIHtcbiAgICBpZFxuICB9XG4gIHByb2plY3Qge1xuICAgIGlkXG4gIH1cbiAgaWRcbiAgY3JlYXRlZEF0XG4gIHJlc3RvcmVkQXRcbiAgd2VsY29tZU1lc3NhZ2Uge1xuICAgIC4uLldlbGNvbWVNZXNzYWdlXG4gIH1cbiAgYXJjaGl2ZWRBdFxuICB1cGRhdGVkQXRcbn1cbmZyYWdtZW50IFdlbGNvbWVNZXNzYWdlIG9uIFdlbGNvbWVNZXNzYWdlIHtcbiAgX190eXBlbmFtZVxuICB0aXRsZVxuICBpZFxuICBjcmVhdGVkQXRcbiAgdXBkYXRlZEJ5IHtcbiAgICBpZFxuICB9XG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG4gIGVuYWJsZWRcbn0iLCJ2YXJpYWJsZXMiOnsiaWQiOiJjMSJ9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"comment\":{\"body\":\"Nice\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"id\":\"c1\",\"reactionData\":{},\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"url\":\"https://linear.app/c/1\",\"reactions\":[]},\"commentId\":\"c1\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7ImNvbW1lbnRDcmVhdGUiOnsic3VjY2VzcyI6dHJ1ZSwibGFzdFN5bmNJZCI6MSwiY29tbWVudCI6eyJpZCI6ImMxIn19fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJkYXRhIjp7ImNvbW1lbnQiOnsiaWQiOiJjMSIsImJvZHkiOiJOaWNlIiwicmVhY3Rpb25zIjpbXSwicmVhY3Rpb25EYXRhIjp7fSwiY3JlYXRlZEF0IjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwidXJsIjoiaHR0cHM6Ly9saW5lYXIuYXBwL2MvMSJ9fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6IkNhZsOpIPCfmoAgXCJhJmIvYyUyMFwiXG5saW5lMiJ9fX0="
+        },
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIHF1ZXJ5IGNvbW1lbnQoJGhhc2g6IFN0cmluZywgJGlkOiBTdHJpbmcpIHtcbiAgY29tbWVudChoYXNoOiAkaGFzaCwgaWQ6ICRpZCkge1xuICAgIC4uLkNvbW1lbnRcbiAgfVxufVxuICAgIGZyYWdtZW50IFN5bmNlZEV4dGVybmFsVGhyZWFkIG9uIFN5bmNlZEV4dGVybmFsVGhyZWFkIHtcbiAgX190eXBlbmFtZVxuICB1cmxcbiAgbmFtZVxuICBkaXNwbGF5TmFtZVxuICBpZFxuICB0eXBlXG4gIHN1YlR5cGVcbiAgaXNQZXJzb25hbEludGVncmF0aW9uUmVxdWlyZWRcbiAgaXNQZXJzb25hbEludGVncmF0aW9uQ29ubmVjdGVkXG4gIGlzQ29ubmVjdGVkXG59XG5mcmFnbWVudCBDb21tZW50IG9uIENvbW1lbnQge1xuICBfX3R5cGVuYW1lXG4gIHJlYWN0aW9uRGF0YVxuICByZWFjdGlvbnMge1xuICAgIC4uLlJlYWN0aW9uXG4gIH1cbiAgZG9jdW1lbnRDb250ZW50SWRcbiAgaW5pdGlhdGl2ZUlkXG4gIGluaXRpYXRpdmVVcGRhdGVJZFxuICBpc3N1ZUlkXG4gIHByb2plY3RJZFxuICBwcm9qZWN0VXBkYXRlSWRcbiAgdXNlciB7XG4gICAgaWRcbiAgfVxuICB1cmxcbiAgYm90QWN0b3Ige1xuICAgIC4uLkFjdG9yQm90XG4gIH1cbiAgYm9keVxuICBkb2N1bWVudENvbnRlbnQge1xuICAgIC4uLkRvY3VtZW50Q29udGVudFxuICB9XG4gIGFnZW50U2Vzc2lvbiB7XG4gICAgaWRcbiAgfVxuICBleHRlcm5hbFRocmVhZCB7XG4gICAgLi4uU3luY2VkRXh0ZXJuYWxUaHJlYWRcbiAgfVxuICBzeW5jZWRXaXRoIHtcbiAgICAuLi5FeHRlcm5hbEVudGl0eUluZm9cbiAgfVxuICBleHRlcm5hbFVzZXIge1xuICAgIGlkXG4gIH1cbiAgaW5pdGlhdGl2ZSB7XG4gICAgaWRcbiAgfVxuICBpbml0aWF0aXZlVXBkYXRlIHtcbiAgICBpZFxuICB9XG4gIGlzc3VlIHtcbiAgICBpZFxuICB9XG4gIHByb2plY3Qge1xuICAgIGlkXG4gIH1cbiAgcHJvamVjdFVwZGF0ZSB7XG4gICAgaWRcbiAgfVxuICByZXNvbHZpbmdDb21tZW50IHtcbiAgICBpZFxuICB9XG4gIGlkXG4gIGNyZWF0ZWRBdFxuICBwYXJlbnQge1xuICAgIGlkXG4gIH1cbiAgcXVvdGVkVGV4dFxuICBlZGl0ZWRBdFxuICByZXNvbHZlZEF0XG4gIG9uQmVoYWxmT2Yge1xuICAgIGlkXG4gIH1cbiAgcmVzb2x2aW5nVXNlciB7XG4gICAgaWRcbiAgfVxuICByZXNvbHZpbmdDb21tZW50SWRcbiAgcGFyZW50SWRcbiAgYXJjaGl2ZWRBdFxuICB1cGRhdGVkQXRcbn1cbmZyYWdtZW50IEV4dGVybmFsRW50aXR5SW5mbyBvbiBFeHRlcm5hbEVudGl0eUluZm8ge1xuICBfX3R5cGVuYW1lXG4gIGlkXG4gIG1ldGFkYXRhIHtcbiAgICAuLi4gb24gRXh0ZXJuYWxFbnRpdHlJbmZvR2l0aHViTWV0YWRhdGEge1xuICAgICAgLi4uRXh0ZXJuYWxFbnRpdHlJbmZvR2l0aHViTWV0YWRhdGFcbiAgICB9XG4gICAgLi4uIG9uIEV4dGVybmFsRW50aXR5SW5mb0ppcmFNZXRhZGF0YSB7XG4gICAgICAuLi5FeHRlcm5hbEVudGl0eUluZm9KaXJhTWV0YWRhdGFcbiAgICB9XG4gICAgLi4uIG9uIEV4dGVybmFsRW50aXR5U2xhY2tNZXRhZGF0YSB7XG4gICAgICAuLi5FeHRlcm5hbEVudGl0eVNsYWNrTWV0YWRhdGFcbiAgICB9XG4gIH1cbiAgc2VydmljZVxufVxuZnJhZ21lbnQgUmVhY3Rpb24gb24gUmVhY3Rpb24ge1xuICBfX3R5cGVuYW1lXG4gIGVtb2ppXG4gIGNvbW1lbnQge1xuICAgIGlkXG4gIH1cbiAgZXh0ZXJuYWxVc2VyIHtcbiAgICBpZFxuICB9XG4gIGluaXRpYXRpdmVVcGRhdGUge1xuICAgIGlkXG4gIH1cbiAgaXNzdWUge1xuICAgIGlkXG4gIH1cbiAgcHJvamVjdFVwZGF0ZSB7XG4gICAgaWRcbiAgfVxuICBpZFxuICBjcmVhdGVkQXRcbiAgdXNlciB7XG4gICAgaWRcbiAgfVxuICBhcmNoaXZlZEF0XG4gIHVwZGF0ZWRBdFxufVxuZnJhZ21lbnQgRXh0ZXJuYWxFbnRpdHlTbGFja01ldGFkYXRhIG9uIEV4dGVybmFsRW50aXR5U2xhY2tNZXRhZGF0YSB7XG4gIF9fdHlwZW5hbWVcbiAgbWVzc2FnZVVybFxuICBjaGFubmVsSWRcbiAgY2hhbm5lbE5hbWVcbiAgaXNGcm9tU2xhY2tcbn1cbmZyYWdtZW50IEFjdG9yQm90IG9uIEFjdG9yQm90IHtcbiAgX190eXBlbmFtZVxuICBhdmF0YXJVcmxcbiAgbmFtZVxuICBpZFxuICBzdWJUeXBlXG4gIHVzZXJEaXNwbGF5TmFtZVxuICB0eXBlXG59XG5mcmFnbWVudCBFeHRlcm5hbEVudGl0eUluZm9KaXJhTWV0YWRhdGEgb24gRXh0ZXJuYWxFbnRpdHlJbmZvSmlyYU1ldGFkYXRhIHtcbiAgX190eXBlbmFtZVxuICBpc3N1ZUtleVxuICBpc3N1ZVR5cGVJZFxuICBwcm9qZWN0SWRcbn1cbmZyYWdtZW50IEV4dGVybmFsRW50aXR5SW5mb0dpdGh1Yk1ldGFkYXRhIG9uIEV4dGVybmFsRW50aXR5SW5mb0dpdGh1Yk1ldGFkYXRhIHtcbiAgX190eXBlbmFtZVxuICBvd25lclxuICBudW1iZXJcbiAgcmVwb1xufVxuZnJhZ21lbnQgQWlQcm9tcHRSdWxlcyBvbiBBaVByb21wdFJ1bGVzIHtcbiAgX190eXBlbmFtZVxuICBpZFxuICBjcmVhdGVkQXRcbiAgdXBkYXRlZEJ5IHtcbiAgICBpZFxuICB9XG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG59XG5mcmFnbWVudCBEb2N1bWVudENvbnRlbnQgb24gRG9jdW1lbnRDb250ZW50IHtcbiAgX190eXBlbmFtZVxuICBhaVByb21wdFJ1bGVzIHtcbiAgICAuLi5BaVByb21wdFJ1bGVzXG4gIH1cbiAgY29udGVudFN0YXRlXG4gIGNvbnRlbnRcbiAgZG9jdW1lbnQge1xuICAgIGlkXG4gIH1cbiAgaW5pdGlhdGl2ZSB7XG4gICAgaWRcbiAgfVxuICBpc3N1ZSB7XG4gICAgaWRcbiAgfVxuICBwcm9qZWN0TWlsZXN0b25lIHtcbiAgICBpZFxuICB9XG4gIHByb2plY3Qge1xuICAgIGlkXG4gIH1cbiAgaWRcbiAgY3JlYXRlZEF0XG4gIHJlc3RvcmVkQXRcbiAgd2VsY29tZU1lc3NhZ2Uge1xuICAgIC4uLldlbGNvbWVNZXNzYWdlXG4gIH1cbiAgYXJjaGl2ZWRBdFxuICB1cGRhdGVkQXRcbn1cbmZyYWdtZW50IFdlbGNvbWVNZXNzYWdlIG9uIFdlbGNvbWVNZXNzYWdlIHtcbiAgX190eXBlbmFtZVxuICB0aXRsZVxuICBpZFxuICBjcmVhdGVkQXRcbiAgdXBkYXRlZEJ5IHtcbiAgICBpZFxuICB9XG4gIGFyY2hpdmVkQXRcbiAgdXBkYXRlZEF0XG4gIGVuYWJsZWRcbn0iLCJ2YXJpYWJsZXMiOnsiaWQiOiJjMSJ9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"comment\":{\"body\":\"Nice\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"id\":\"c1\",\"reactionData\":{},\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"url\":\"https://linear.app/c/1\",\"reactions\":[]},\"commentId\":\"c1\"}"
+      }
+    },
+    {
+      "name": "odd_missing_issueId",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): issueId: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "issueId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "GraphQL Error (Code: 401) - Unauthorized",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "GraphQL Error (Code: 429) - Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "GraphQL Error (Code: 429) - Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "GraphQL Error (Code: 500) - Internal Server Error",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_graphql_errors_in_200",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvcnMiOlt7Im1lc3NhZ2UiOiJFbnRpdHkgbm90IGZvdW5kIn1dfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Entity not found",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Linear could not be read, so the request may have been carried out. Look in Linear before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Linear could not be read, so the request may have been carried out. Look in Linear before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Linear could not be read, so the request may have been carried out. Look in Linear before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Linear could not be read, so the request may have been carried out. Look in Linear before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "LINEAR_API_KEY",
+        "creds": {
+          "apiKey": "lin_api_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.linear.app/graphql",
+          "headers": [
+            [
+              "authorization",
+              "lin_api_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "@linear/sdk@104.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJxdWVyeSI6IlxuICAgIG11dGF0aW9uIGNyZWF0ZUNvbW1lbnQoJGlucHV0OiBDb21tZW50Q3JlYXRlSW5wdXQhKSB7XG4gIGNvbW1lbnRDcmVhdGUoaW5wdXQ6ICRpbnB1dCkge1xuICAgIC4uLkNvbW1lbnRQYXlsb2FkXG4gIH1cbn1cbiAgICBmcmFnbWVudCBDb21tZW50UGF5bG9hZCBvbiBDb21tZW50UGF5bG9hZCB7XG4gIF9fdHlwZW5hbWVcbiAgbGFzdFN5bmNJZFxuICBjb21tZW50IHtcbiAgICBpZFxuICB9XG4gIHN1Y2Nlc3Ncbn0iLCJ2YXJpYWJsZXMiOnsiaW5wdXQiOnsiaXNzdWVJZCI6Imlzcy0xIiwiYm9keSI6Ik5pY2UifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Linear could not be read, so the request may have been carried out. Look in Linear before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"issueId\":\"iss-1\",\"body\":\"Nice\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Linear connector authType not supported: WRONG_AUTH_TYPE — expected LINEAR_API_KEY or LINEAR_OAUTH2. Reconnect the Linear connection.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

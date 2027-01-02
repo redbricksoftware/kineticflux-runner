@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.memory",
+  "vendor": "kineticflux",
+  "componentName": "memory",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "mode",
+      "sessionId",
+      "n",
+      "tokenCap",
+      "userText",
+      "assistantText",
+      "senderName",
+      "senderPrincipalId",
+      "summarizerLlm",
+      "channelKind",
+      "channelRef"
+    ],
+    "fields": {
+      "mode": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "RETRIEVE",
+        "values": [
+          "RETRIEVE",
+          "STORE"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"RETRIEVE\"|\"STORE\""
+        }
+      },
+      "sessionId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "n": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 200,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=200"
+        }
+      },
+      "tokenCap": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 100,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=100"
+        }
+      },
+      "userText": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "assistantText": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "senderName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "senderPrincipalId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "summarizerLlm": {
+        "kind": "unknown",
+        "optional": true
+      },
+      "channelKind": {
+        "kind": "union",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "SLACK",
+        "options": [
+          {
+            "kind": "enum",
+            "values": [
+              "SLACK",
+              "DISCORD",
+              "TELEGRAM",
+              "HTTP"
+            ],
+            "errors": {
+              "enum": "Invalid option: expected one of \"SLACK\"|\"DISCORD\"|\"TELEGRAM\"|\"HTTP\""
+            }
+          },
+          {
+            "kind": "literal",
+            "values": [
+              ""
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"\""
+            }
+          }
+        ],
+        "errors": {
+          "union": "Invalid input"
+        }
+      },
+      "channelRef": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

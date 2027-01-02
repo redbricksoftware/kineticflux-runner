@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "componentId": "elevenlabs.elevenlabs_text_to_speech",
+  "vendor": "elevenlabs",
+  "componentName": "elevenlabs_text_to_speech",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "voiceId",
+      "text",
+      "modelId",
+      "outputFormat"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "voiceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "text": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "modelId": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "eleven_multilingual_v2",
+        "values": [
+          "eleven_multilingual_v2",
+          "eleven_turbo_v2_5",
+          "eleven_turbo_v2",
+          "eleven_monolingual_v1"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"eleven_multilingual_v2\"|\"eleven_turbo_v2_5\"|\"eleven_turbo_v2\"|\"eleven_monolingual_v1\""
+        }
+      },
+      "outputFormat": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "mp3_44100_128",
+        "values": [
+          "mp3_44100_128",
+          "mp3_22050_32",
+          "pcm_16000",
+          "pcm_24000"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"mp3_44100_128\"|\"mp3_22050_32\"|\"pcm_16000\"|\"pcm_24000\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

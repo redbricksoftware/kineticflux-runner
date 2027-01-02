@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "componentId": "sftp.sftp_list",
+  "vendor": "sftp",
+  "componentName": "sftp_list",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "remotePath",
+      "pattern"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "remotePath": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "pattern": {
+        "kind": "string",
+        "optional": true,
+        "maxLength": 256,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "maxLength": "Too big: expected string to have <=256 characters"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

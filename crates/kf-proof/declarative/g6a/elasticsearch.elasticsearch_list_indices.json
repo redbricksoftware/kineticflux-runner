@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "componentId": "elasticsearch.elasticsearch_list_indices",
+  "vendor": "elasticsearch",
+  "vendorDisplayName": "Elasticsearch",
+  "vendorIcon": "Search",
+  "componentName": "elasticsearch_list_indices",
+  "displayName": "List Indices",
+  "description": "List all indices in the Elasticsearch cluster",
+  "icon": "Search",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "baseUrl",
+    "pathSuffix": "",
+    "prependHttps": false
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "username",
+    "passwordField": "password",
+    "passwordLiteral": null
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/_cat/indices",
+    "pathParams": {},
+    "query": {
+      "format": {
+        "from": "literal",
+        "value": "json"
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Elasticsearch Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "indices",
+      "displayName": "Indices",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

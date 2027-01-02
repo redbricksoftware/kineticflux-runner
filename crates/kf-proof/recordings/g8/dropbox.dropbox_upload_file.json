@@ -1,0 +1,786 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g8",
+  "component": "dropbox.dropbox_upload_file",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "dynamic",
+  "cases": [
+    {
+      "name": "ordinary_upload",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJuYW1lIjoiYS50eHQiLCJpZCI6ImlkOmE0YXljIiwic2l6ZSI6MywicmV2IjoiYTEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"id:a4ayc\",\"name\":\"a.txt\",\"path\":\"/a.txt\",\"size\":3,\"contentHash\":\"\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"mode\":\"overwrite\",\"autorename\":true}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJuYW1lIjoiYS50eHQiLCJpZCI6ImlkOmE0YXljIiwic2l6ZSI6MywicmV2IjoiYTEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"overwrite\",\"autorename\":true}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"id:a4ayc\",\"name\":\"a.txt\",\"path\":\"/a.txt\",\"size\":3,\"contentHash\":\"\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_mode_add",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"mode\":\"add\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJuYW1lIjoiYS50eHQiLCJpZCI6ImlkOmE0YXljIiwic2l6ZSI6MywicmV2IjoiYTEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"id:a4ayc\",\"name\":\"a.txt\",\"path\":\"/a.txt\",\"size\":3,\"contentHash\":\"\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJuYW1lIjoiYS50eHQiLCJpZCI6ImlkOmE0YXljIiwic2l6ZSI6MywicmV2IjoiYTEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"Caf\\u00e9 \\ud83d\\ude80 \\\"a&b/c%20\\\"\\nline2\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"id:a4ayc\",\"name\":\"a.txt\",\"path\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"size\":3,\"contentHash\":\"\"}"
+      }
+    },
+    {
+      "name": "odd_missing_path",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): path: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "path"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid or revoked Dropbox access token — reconnect your Dropbox account.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Dropbox rate limit reached — retry shortly.",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Dropbox rate limit reached — retry shortly.",
+          "retryable": true,
+          "retryAfterMs": 5000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Dropbox could not be read, so the request may have been carried out. Look in Dropbox before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Dropbox could not be read, so the request may have been carried out. Look in Dropbox before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Dropbox could not be read, so the request may have been carried out. Look in Dropbox before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Dropbox could not be read, so the request may have been carried out. Look in Dropbox before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "dbx_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://content.dropboxapi.com/2/files/upload",
+          "headers": [
+            [
+              "authorization",
+              "Bearer dbx_invented"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "dropbox-api-arg",
+              "{\"path\":\"/a.txt\",\"mode\":\"add\",\"autorename\":false}"
+            ]
+          ],
+          "bodyBase64": "YWJj"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Dropbox could not be read, so the request may have been carried out. Look in Dropbox before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"path\":\"/a.txt\",\"file\":{\"handleType\":\"file\",\"bytes\":\"YWJj\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

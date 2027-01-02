@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/kf-wire",
+    "crates/kf-documents",
+    "crates/kf-engine",
+    "crates/kf-worker",
+    "crates/kf-native-helper",
+    "crates/kf-proof",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101.0"
+license = "Elastic-2.0"
+
+[workspace.lints.clippy]
+let_underscore_future = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+incremental = false
+
+[profile.test]
+debug = "line-tables-only"
+incremental = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

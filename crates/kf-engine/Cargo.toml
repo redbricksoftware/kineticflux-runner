@@ -1,0 +1,72 @@
+[package]
+name = "kf-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Headless flow execution engine, core steps, connector helpers, and HTTP/DB guards."
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "fs", "macros", "io-util", "sync", "process"] }
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+rustls = { version = "0.23", default-features = false, features = ["std", "ring", "tls12"] }
+tokio-rustls = "0.26"
+webpki-roots = "1"
+postgres-protocol = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order", "unbounded_depth"] }
+sha2 = "0.10"
+hmac = "0.12"
+md-5 = "0.11"
+aes = "0.9"
+pkcs8 = { version = "0.11", features = ["encryption", "pem", "std", "3des", "sha1-insecure"] }
+cbc = { version = "0.2", features = ["alloc"] }
+des = "0.9"
+hex = "0.4"
+regex = "1"
+fancy-regex = "0.21"
+aho-corasick = "1"
+memchr = "2"
+url = "2"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+jiff = { version = "1.1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+futures-util = "0.3"
+ryu-js = "1"
+regress = "0.10"
+flate2 = "1"
+brotli = "7"
+zstd = "0.13"
+base64 = "0.22"
+quick-xml = "0.37"
+rust_xlsxwriter = "0.84"
+uuid = { version = "1", features = ["v4"] }
+ring = "0.17"
+async-trait = "0.1"
+lettre = { version = "0.11.27", default-features = false, features = ["builder", "hostname"] }
+idna = "1.1"
+hostname = "0.4"
+unicode-normalization = "0.1"
+mysql_async = { version = "0.37.1", default-features = false, features = ["default-rustls-ring", "chrono"] }
+tiberius = { version = "0.13.0", default-features = false, features = ["tds80", "chrono", "rustls-webpki-roots"] }
+tokio-util = { version = "0.7.20", features = ["compat"] }
+hickory-resolver = { version = "=0.26.4", default-features = false, features = ["system-config", "tokio"] }
+krafka = { version = "=0.44.0", default-features = false, features = ["ring", "zstd"] }
+russh = { version = "=0.67.1", default-features = false, features = ["ring", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1"] }
+wasmtime = { version = "52.0.1", default-features = false, features = ["runtime", "cranelift", "std"] }
+wasmtime-wasi = { version = "52.0.1", default-features = false, features = ["p1"] }
+# The interface only. The worker brings what exports the spans.
+opentelemetry = { version = "0.33", default-features = false, features = ["trace", "metrics"] }
+pin-project-lite = "0.2"
+
+[lints]
+workspace = true
+
+[build-dependencies]
+wasmtime = { version = "52.0.1", default-features = false, features = ["runtime", "cranelift", "std", "async", "component-model"] }
+
+[dev-dependencies]
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace"] }

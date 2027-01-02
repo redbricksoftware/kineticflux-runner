@@ -1,0 +1,1960 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "aws-dynamodb.aws_dynamodb_query",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_query",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJJdGVtcyI6W3siaWQiOnsiUyI6IjEifX1dLCJDb3VudCI6MSwiU2Nhbm5lZENvdW50IjoxfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "670bca05-24ce-4cd9-a96b-f25c99ecd92e"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=41b14e73015f04e9d74e8005359affa8dc6d4c4efebd7f8966d8e0cdda92cf03"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"items\":[{\"id\":\"1\"}],\"count\":1,\"lastEvaluatedKey\":null,\"nextCursor\":\"\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\",\"expressionAttributeNames\":\"{\\\"#id\\\":\\\"id\\\"}\",\"limit\":101,\"indexName\":\"opt-value\",\"cursor\":\"{\\\"id\\\":{\\\"S\\\":\\\"1\\\"}}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJJdGVtcyI6W3siaWQiOnsiUyI6IjEifX1dLCJDb3VudCI6MSwiU2Nhbm5lZENvdW50IjoxfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "2a5dab18-6cc8-49a8-8165-5d3ebbe95446"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=503212683cfb3a371ead413689e6eeba6cba6395eaaef3942ddf6814ec9a6ca4"
+            ],
+            [
+              "content-length",
+              "212"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "20efcd01e26db031847ab52e78d1996bf00e152cc9c802dacbf8d8a7ab98654d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJJbmRleE5hbWUiOiJvcHQtdmFsdWUiLCJMaW1pdCI6MTAxLCJFeGNsdXNpdmVTdGFydEtleSI6eyJpZCI6eyJTIjoiMSJ9fSwiS2V5Q29uZGl0aW9uRXhwcmVzc2lvbiI6ImlkID0gOmEiLCJFeHByZXNzaW9uQXR0cmlidXRlTmFtZXMiOnsiI2lkIjoiaWQifSwiRXhwcmVzc2lvbkF0dHJpYnV0ZVZhbHVlcyI6eyI6YSI6eyJTIjoiMSJ9fX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"items\":[{\"id\":\"1\"}],\"count\":1,\"lastEvaluatedKey\":null,\"nextCursor\":\"\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJJdGVtcyI6W3siaWQiOnsiUyI6IjEifX1dLCJDb3VudCI6MSwiU2Nhbm5lZENvdW50IjoxfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "c19cc942-d5d0-4edc-894c-e6ffb359a19d"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=76d1d2eed4f6b9578f3c8e29111c62ca57186f11330e91255d97e03fd4db1bb1"
+            ],
+            [
+              "content-length",
+              "138"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "6ea94ba6ea8f0ee6a8ad22de04c5a65facee827dc4f3e4e211a29b1529bceeff"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJDYWbDqSDwn5qAIFwiYSZiL2MlMjBcIlxubGluZTIiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"items\":[{\"id\":\"1\"}],\"count\":1,\"lastEvaluatedKey\":null,\"nextCursor\":\"\"}"
+      }
+    },
+    {
+      "name": "odd_missing_tableName",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): tableName: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "tableName"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "f7bc87c5-5bef-4d1f-b3ba-6dc1e628f820"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=2b6268bf97458e071ba5c6e0430b5a47248af9aba687cacf3eccb59575bc1eb9"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "edb71f9c-f7e0-481d-8538-e8eed8d0507b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=51892ca5a968dacbb67f3f4ccaabaa2fd6a446bf90ec21e00e4b1d71d3a15550"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "edb71f9c-f7e0-481d-8538-e8eed8d0507b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=ae9d84f179bae2e85170f734e026b338014f8319353510c0f70f42139d944dd4"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "edb71f9c-f7e0-481d-8538-e8eed8d0507b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=03b84f1bd9093cb65a48fc22bd49821a8053333fba1d1b73ba912c1b39f73b64"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "edb71f9c-f7e0-481d-8538-e8eed8d0507b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=4; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=d509b35842c264503b0f8903715df792375cdafabf1a8bc6ce7e5869a147b056"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "33ba9854-d49e-4763-9072-9402a0254069"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=c533bbc4dcbfa1f04a486bde7b854cbdebbad8e5da3141612e535f832008675a"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "33ba9854-d49e-4763-9072-9402a0254069"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=84fa6759cc4e957029a7488ff669be0137b2138eb441bcc7efc14f35ce5b591e"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "33ba9854-d49e-4763-9072-9402a0254069"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=66f4685127a417a45f3e7297132bee24671e9dcab3afaeed3d42d565d5baff59"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "33ba9854-d49e-4763-9072-9402a0254069"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=4; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=239ede6d9ac008f7162f02f7b06a1957df8b5def836c6b19ba204fbd5a8d3aac"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bbcce9dd-fd62-481c-b1b9-40519252c4cc"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=0dcbf3a84f6784a0db3639fbaebdc4d9b11bd913224789fbbb309fe09f61f52d"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bbcce9dd-fd62-481c-b1b9-40519252c4cc"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=e80d8a5c2887c69519a1cdbaf0ba1b4f4dc062e52c891b503998e6622bdeaefd"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bbcce9dd-fd62-481c-b1b9-40519252c4cc"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=7ac05cce8e20fddfff32b728d09c52e5b5fe41671033452b34f1e3d5441e47a8"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bbcce9dd-fd62-481c-b1b9-40519252c4cc"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=4; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=1d4d38af78c1849af23c32ba1b5a637049c610d0dd36017ccb7c576f76ba26b5"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bdd37e94-85a7-4788-a3d3-009a84a01e79"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=e5a35136ffc90951439f9081eb58b9cdd617c5e09c0191914f10ab52b351d58b"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS DynamoDB could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "10920987-ae4e-4c04-b64e-27270519231e"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=51675982826a4f1952e354a3efc66e6b7063eb5267b406e92399715480df33bf"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS DynamoDB could not be read: it is not what AWS DynamoDB documents. Something between the runner and AWS DynamoDB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a6eb80d3-a37c-429b-9f72-8733df4ff448"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=1aaf3e5272d9776179c66d48fa151b23c154efeb2eb01dd85f42c097db9a6df3"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS DynamoDB could not be read: it is not what AWS DynamoDB documents. Something between the runner and AWS DynamoDB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "dcf36c04-6950-4e93-86ac-833b66275de0"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=444eae161e14488164bbc669ea8ab3482fef6236ae2ed11bef17189624d62594"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of AWS DynamoDB could not be read: it is not what AWS DynamoDB documents. Something between the runner and AWS DynamoDB may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "c19d7142-3ae8-439a-ab87-30435260b749"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=03cf33be7dbac6a18078d5fac7cde71fd5ad2f42b1e9411a9e6899cda94a0dd5"
+            ],
+            [
+              "content-length",
+              "111"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7ff6a85b8ae83553cd57249dd2551bdffdcecc22069a7c14652222f5f0be1617"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.Query"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJMaW1pdCI6MTAwLCJLZXlDb25kaXRpb25FeHByZXNzaW9uIjoiaWQgPSA6YSIsIkV4cHJlc3Npb25BdHRyaWJ1dGVWYWx1ZXMiOnsiOmEiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of AWS DynamoDB could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"keyConditionExpression\":\"id = :a\",\"expressionAttributeValues\":\"{\\\":a\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AWS_ACCESS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

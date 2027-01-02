@@ -1,0 +1,763 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g12",
+  "component": "anaplan.anaplan-run-export-action",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_run",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXMiOnsiY29kZSI6MjAwLCJtZXNzYWdlIjoiU3VjY2VzcyJ9LCJ0YXNrIjp7InRhc2tJZCI6IkYzNjJCOTk0NDJDNTQ0MjU5NzBFMjAwMDM3RDQ4QTkxIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"taskId\":\"F362B99442C54425970E200037D48A91\",\"taskState\":\"NOTSTARTED\",\"exportId\":\"116000000001\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\",\"exportName\":\"opt-value\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXMiOnsiY29kZSI6MjAwLCJtZXNzYWdlIjoiU3VjY2VzcyJ9LCJ0YXNrIjp7InRhc2tJZCI6IkYzNjJCOTk0NDJDNTQ0MjU5NzBFMjAwMDM3RDQ4QTkxIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"taskId\":\"F362B99442C54425970E200037D48A91\",\"taskState\":\"NOTSTARTED\",\"exportId\":\"116000000001\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\",\"exportName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXMiOnsiY29kZSI6MjAwLCJtZXNzYWdlIjoiU3VjY2VzcyJ9LCJ0YXNrIjp7InRhc2tJZCI6IkYzNjJCOTk0NDJDNTQ0MjU5NzBFMjAwMDM3RDQ4QTkxIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"taskId\":\"F362B99442C54425970E200037D48A91\",\"taskState\":\"NOTSTARTED\",\"exportId\":\"116000000001\"}"
+      }
+    },
+    {
+      "name": "odd_missing_workspaceId",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): workspaceId: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "workspaceId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Anaplan authentication failed — verify the username and password are correct. Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Anaplan could not be read, so the request may have been carried out. Look in Anaplan before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Anaplan could not be read, so the request may have been carried out. Look in Anaplan before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Anaplan could not be read, so the request may have been carried out. Look in Anaplan before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Anaplan could not be read, so the request may have been carried out. Look in Anaplan before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "ANAPLAN_BASIC",
+        "creds": {
+          "username": "ada@example.com",
+          "accessToken": "anaplan_invented",
+          "region": "us"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anaplan.com/2/0/workspaces/ws_1/models/mod_1/exports/116000000001/tasks",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "AnaplanAuthToken anaplan_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsb2NhbGVOYW1lIjoiZW5fVVMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Anaplan could not be read, so the request may have been carried out. Look in Anaplan before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"workspaceId\":\"ws_1\",\"modelId\":\"mod_1\",\"exportId\":\"116000000001\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType ANAPLAN_BASIC, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

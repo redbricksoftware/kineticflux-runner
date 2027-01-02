@@ -1,0 +1,2309 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "component": "adp.adp_api_request",
+  "version": 4,
+  "kind": "UNDEFINED",
+  "repeatSafety": "dynamic",
+  "cases": [
+    {
+      "name": "ordinary_top20_workers",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsid29ya2VycyI6W3siYXNzb2NpYXRlT0lEIjoidy0xIn1dfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "edcfe6a3c93101f484d537fae7867849"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "919d441de831b14e31cc2e13fe10d12b902f9a1e9bbb4aa3503bcdc10c5dec7a"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"workers\":[{\"associateOID\":\"w-1\"}]}}"
+      }
+    },
+    {
+      "name": "odd_invalid_endpoint",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":12345,\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): endpoint: Invalid input: expected string, received number",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "endpoint"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordinary_all_paginated_past_end",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"All\",\"timeout\":15}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsid29ya2VycyI6W3siYXNzb2NpYXRlT0lEIjoidy0wIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTEifSx7ImFzc29jaWF0ZU9JRCI6InctMiJ9LHsiYXNzb2NpYXRlT0lEIjoidy0zIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTQifSx7ImFzc29jaWF0ZU9JRCI6InctNSJ9LHsiYXNzb2NpYXRlT0lEIjoidy02In0seyJhc3NvY2lhdGVPSUQiOiJ3LTcifSx7ImFzc29jaWF0ZU9JRCI6InctOCJ9LHsiYXNzb2NpYXRlT0lEIjoidy05In0seyJhc3NvY2lhdGVPSUQiOiJ3LTEwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTExIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTEyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTEzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTE0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTE1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTE2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTE3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTE4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTE5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTIwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTIxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTIyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTIzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTI0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTI1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTI2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTI3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTI4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTI5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTMwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTMxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTMyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTMzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTM0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTM1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTM2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTM3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTM4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTM5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTQwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTQxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTQyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTQzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTQ0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTQ1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTQ2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTQ3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTQ4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTQ5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTUwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTUxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTUyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTUzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTU0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTU1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTU2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTU3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTU4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTU5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTYwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTYxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTYyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTYzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTY0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTY1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTY2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTY3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTY4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTY5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTcwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTcxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTcyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTczIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTc0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTc1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTc2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTc3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTc4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTc5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTgwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTgxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTgyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTgzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTg0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTg1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTg2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTg3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTg4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTg5In0seyJhc3NvY2lhdGVPSUQiOiJ3LTkwIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTkxIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTkyIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTkzIn0seyJhc3NvY2lhdGVPSUQiOiJ3LTk0In0seyJhc3NvY2lhdGVPSUQiOiJ3LTk1In0seyJhc3NvY2lhdGVPSUQiOiJ3LTk2In0seyJhc3NvY2lhdGVPSUQiOiJ3LTk3In0seyJhc3NvY2lhdGVPSUQiOiJ3LTk4In0seyJhc3NvY2lhdGVPSUQiOiJ3LTk5In1dLCJtZXRhIjp7ImNvbXBsZXRlSW5kaWNhdG9yIjpmYWxzZX19fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjo0MDAsImJvZHkiOnsiY29uZmlybU1lc3NhZ2UiOnsiY29uZmlybU1lc3NhZ2VJRCI6eyJpZFZhbHVlIjoicGFzdC1lbmQifX19fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "fda7a450b313a3fc2f5fe53a1538dcea"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "1c0935944587a0fb66f183b07eec54e3ec47e27799225786d1a6cf63ef7edaef"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0xMDAmJTI0c2tpcD0wIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "1960e15aa5a9081c095a1c6d648f8276"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "ba2f91bcba43e570f615e0d4f340a8d2343cf7c6d43e4a1df57fea08a109b2c5"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0xMDAmJTI0c2tpcD0xMDAifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":[{\"associateOID\":\"w-0\"},{\"associateOID\":\"w-1\"},{\"associateOID\":\"w-2\"},{\"associateOID\":\"w-3\"},{\"associateOID\":\"w-4\"},{\"associateOID\":\"w-5\"},{\"associateOID\":\"w-6\"},{\"associateOID\":\"w-7\"},{\"associateOID\":\"w-8\"},{\"associateOID\":\"w-9\"},{\"associateOID\":\"w-10\"},{\"associateOID\":\"w-11\"},{\"associateOID\":\"w-12\"},{\"associateOID\":\"w-13\"},{\"associateOID\":\"w-14\"},{\"associateOID\":\"w-15\"},{\"associateOID\":\"w-16\"},{\"associateOID\":\"w-17\"},{\"associateOID\":\"w-18\"},{\"associateOID\":\"w-19\"},{\"associateOID\":\"w-20\"},{\"associateOID\":\"w-21\"},{\"associateOID\":\"w-22\"},{\"associateOID\":\"w-23\"},{\"associateOID\":\"w-24\"},{\"associateOID\":\"w-25\"},{\"associateOID\":\"w-26\"},{\"associateOID\":\"w-27\"},{\"associateOID\":\"w-28\"},{\"associateOID\":\"w-29\"},{\"associateOID\":\"w-30\"},{\"associateOID\":\"w-31\"},{\"associateOID\":\"w-32\"},{\"associateOID\":\"w-33\"},{\"associateOID\":\"w-34\"},{\"associateOID\":\"w-35\"},{\"associateOID\":\"w-36\"},{\"associateOID\":\"w-37\"},{\"associateOID\":\"w-38\"},{\"associateOID\":\"w-39\"},{\"associateOID\":\"w-40\"},{\"associateOID\":\"w-41\"},{\"associateOID\":\"w-42\"},{\"associateOID\":\"w-43\"},{\"associateOID\":\"w-44\"},{\"associateOID\":\"w-45\"},{\"associateOID\":\"w-46\"},{\"associateOID\":\"w-47\"},{\"associateOID\":\"w-48\"},{\"associateOID\":\"w-49\"},{\"associateOID\":\"w-50\"},{\"associateOID\":\"w-51\"},{\"associateOID\":\"w-52\"},{\"associateOID\":\"w-53\"},{\"associateOID\":\"w-54\"},{\"associateOID\":\"w-55\"},{\"associateOID\":\"w-56\"},{\"associateOID\":\"w-57\"},{\"associateOID\":\"w-58\"},{\"associateOID\":\"w-59\"},{\"associateOID\":\"w-60\"},{\"associateOID\":\"w-61\"},{\"associateOID\":\"w-62\"},{\"associateOID\":\"w-63\"},{\"associateOID\":\"w-64\"},{\"associateOID\":\"w-65\"},{\"associateOID\":\"w-66\"},{\"associateOID\":\"w-67\"},{\"associateOID\":\"w-68\"},{\"associateOID\":\"w-69\"},{\"associateOID\":\"w-70\"},{\"associateOID\":\"w-71\"},{\"associateOID\":\"w-72\"},{\"associateOID\":\"w-73\"},{\"associateOID\":\"w-74\"},{\"associateOID\":\"w-75\"},{\"associateOID\":\"w-76\"},{\"associateOID\":\"w-77\"},{\"associateOID\":\"w-78\"},{\"associateOID\":\"w-79\"},{\"associateOID\":\"w-80\"},{\"associateOID\":\"w-81\"},{\"associateOID\":\"w-82\"},{\"associateOID\":\"w-83\"},{\"associateOID\":\"w-84\"},{\"associateOID\":\"w-85\"},{\"associateOID\":\"w-86\"},{\"associateOID\":\"w-87\"},{\"associateOID\":\"w-88\"},{\"associateOID\":\"w-89\"},{\"associateOID\":\"w-90\"},{\"associateOID\":\"w-91\"},{\"associateOID\":\"w-92\"},{\"associateOID\":\"w-93\"},{\"associateOID\":\"w-94\"},{\"associateOID\":\"w-95\"},{\"associateOID\":\"w-96\"},{\"associateOID\":\"w-97\"},{\"associateOID\":\"w-98\"},{\"associateOID\":\"w-99\"}]}"
+      }
+    },
+    {
+      "name": "ordinary_all_unpaged_pay_statements",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Pay Statements\",\"resource_id\":\"AOID-1\",\"method\":\"GET\",\"result_mode\":\"All\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsicGF5U3RhdGVtZW50cyI6W3siaWQiOiJwcy0xIn1dfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "ab73fe7194c5b175efc9fb8d20bdd6e2"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "a7a363d42389b8145f4d5f13c81bf6aa21566eb8e6b4ee2ff715737a33626344"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL3BheXJvbGwvdjEvd29ya2Vycy9BT0lELTEvcGF5LXN0YXRlbWVudHMifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":[{\"id\":\"ps-1\"}]}"
+      }
+    },
+    {
+      "name": "ordinary_post_body",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Other (custom path)\",\"custom_path\":\"/events/hr/v1/worker.change\",\"method\":\"POST\",\"query_params\":{\"mode\":\"sync\"},\"body\":[{\"key\":\"event\",\"value\":\"hire\"}],\"raise_on_status\":false}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsib2siOnRydWV9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "b2f5cda0ca35cdb73e7781a071d11b52"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "ef5475a7cf6414d4f76801ffd7aa2d444295327893d0c8ceb5ad4a525463d387"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9ldmVudHMvaHIvdjEvd29ya2VyLmNoYW5nZSIsInF1ZXJ5IjoibW9kZT1zeW5jIiwiYm9keSI6eyJldmVudCI6ImhpcmUifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"ok\":true}}"
+      }
+    },
+    {
+      "name": "ordinary_404_not_raised",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"resource_id\":\"missing\",\"method\":\"GET\",\"raise_on_status\":false}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjo0MDQsImJvZHkiOnsiZXJyb3IiOiJub3QgZm91bmQifX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "8d5930ac0a63f090e97d5b435c8204ec"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "bbd2f8cdf15f6e8788f5a5f10e7afdea348ae55a3f4735a4e46f3ede562156e0"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMvbWlzc2luZyIsInF1ZXJ5IjoiJTI0dG9wPTIwIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"error\":\"not found\"}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_workers",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "b22fca8304adbe1eb01152c45f8902c5"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "581753867498e0a4524fe4362a826f90af98203f589925ac191c9a94aa897d0f"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_worker_demographics",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Worker Demographics\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "86244fc83af87c250257fa3fc05f332a"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "721aada369e1c1c9c8b634b2f892e0352ed643cc355757a48b9ec12ca3e76483"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlci1kZW1vZ3JhcGhpY3MiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_pay_statements",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Pay Statements\",\"resource_id\":\"AOID-1\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "7ec9e7b40e4fdf20edea11276f010926"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "6388578e35c76e2264f98317f512393bfb696bdc2b5e845d147a3e4c3b1ddf58"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL3BheXJvbGwvdjEvd29ya2Vycy9BT0lELTEvcGF5LXN0YXRlbWVudHMiLCJxdWVyeSI6Im51bWJlcm9mbGFzdHBheWRhdGVzPTIwIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_pay_statements_workforce_now_",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Pay Statements (Workforce Now)\",\"resource_id\":\"AOID-1\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "03392720bb959e2be14f8cf715c97bee"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "a6ac487dd0481c60f238c074e34bb31e04bb97ff8769802b36cca8824bcbddd9"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL3BheXJvbGwvdjEvd29ya2Vycy9BT0lELTEvb3JnYW5pemF0aW9uYWwtcGF5LXN0YXRlbWVudHMiLCJxdWVyeSI6Im51bWJlcm9mbGFzdHBheWRhdGVzPTIwIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_time_cards",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Time Cards\",\"resource_id\":\"AOID-1\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "e36173210bb06b5d10e61c65245e52ad"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "64631b644fb73373eb876644ea52bef07f065896c98fd6b25deaf56984f8e302"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL3RpbWUvdjIvd29ya2Vycy9BT0lELTEvdGltZS1jYXJkcyIsInF1ZXJ5IjoiJTI0dG9wPTIwIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_team_time_cards",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Team Time Cards\",\"resource_id\":\"AOID-1\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "bbac924947350c4a880f997c541f2a16"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "2b31a029549d9617cfdffe9eb41383d5bb6bcc7870ccf0539e21a0c4cbb246df"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL3RpbWUvdjIvd29ya2Vycy9BT0lELTEvdGVhbS10aW1lLWNhcmRzIiwicXVlcnkiOiIlMjR0b3A9MjAifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_jobs_workforce_now_",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Jobs (Workforce Now)\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "0098eda09719c133608ee5b340f6b1b1"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "2caa4f79939e854803c29504db0b41cd327fb14d19d4a60217782f0e4929a478"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hjbS92MS92YWxpZGF0aW9uLXRhYmxlcy9qb2JzIiwicXVlcnkiOiIlMjR0b3A9MjAifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "ordinary_endpoint_other_custom_path_",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Other (custom path)\",\"custom_path\":\"/hr/v2/custom\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjoyMDAsImJvZHkiOnsiaXRlbXMiOltdfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "9e53b230b0cd9c730c808b48db301a73"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "b94dd76f0435a9ba5515b16359536ae4758a7460dc970be6c4d928afd24853e3"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL2N1c3RvbSIsInF1ZXJ5IjoiJTI0dG9wPTIwIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"result\":{\"items\":[]}}"
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "c99b6d6b78c256c0320cb48711de965d"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "de4162bfc3dccb738cb726320560069c0e03eabc7ff43449f06d04c937bf0bbe"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "ADP proxy: svc returned 401 — check SVC_INTERNAL_TOKEN or ADP connector credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "a755f5672a496be2fc0e62fb529aa6af"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "8a9dbf69530c1c5cebaf293cddcaafe238cedf95557dd21fb701f1e24a9a1fd0"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "ADP proxy: unexpected 429 from svc proxy for connector-instance 11111111-1111-4111-8111-111111111111",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "548372d6fc977e372b852893c3c51a68"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "fd61f8c40bc2f7b5aa0d8ca61caa9b4c82906bdef68d84c013573d09e689fce5"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "ADP proxy: unexpected 429 from svc proxy for connector-instance 11111111-1111-4111-8111-111111111111",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "45c1b3b0cd4bdbdb81c3641d782b7c10"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "c31097b4352165022fda961525eaa0c594d2479230875ed1270eed4739f1da27"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "ADP proxy: unexpected 500 from svc proxy for connector-instance 11111111-1111-4111-8111-111111111111",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_404_raise_on_status",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"raise_on_status\":true}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjo0MDQsImJvZHkiOnsiZXJyb3IiOiJub3QgZm91bmQifX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "2d9bc389d7ef940c0c2c2389396f5c72"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "eacbc6b809fbd8a567a268b283c08fa282e97573e29d7905e3555f812cc87f36"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "ADP API GET /hr/v2/workers → 404",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_adp_401_terminal",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0dXNDb2RlIjo0MDEsImJvZHkiOnsiZXJyb3IiOiJ1bmF1dGhvcml6ZWQifX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "45a74a03ac18db2cdfcb75cf039c6d4a"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "e457754c2d291ed6838f6cdf395cb0e430073d54034823530a421c2dd1258d75"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "ADP API GET /hr/v2/workers returned 401 after svc token re-mint — the ADP connector credentials are invalid. Reconnect the ADP connector in Settings → Connectors.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_proxy_refused_credentials",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"POST\",\"body\":[{\"key\":\"a\",\"value\":1}]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-kf-adp-refused",
+              "credentials"
+            ],
+            [
+              "x-kf-adp-reached",
+              "no"
+            ]
+          ],
+          "bodyBase64": "eyJzZWNyZXQiOiJoaWRkZW4ifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "d1fbea0369250295be14be43fc98a558"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "3fd22ebcf634aaab6734d7dd87ecc786f53bb751254e6533d24eb4951867e580"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9oci92Mi93b3JrZXJzIiwiYm9keSI6eyJhIjoxfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "ADP does not accept the credentials of this connection. Check the client ID, the client secret and the certificate.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_proxy_refused_disabled",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"POST\",\"body\":[{\"key\":\"a\",\"value\":1}]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-kf-adp-refused",
+              "disabled"
+            ],
+            [
+              "x-kf-adp-reached",
+              "no"
+            ]
+          ],
+          "bodyBase64": "eyJzZWNyZXQiOiJoaWRkZW4ifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "66e8814d776d818a1bc37434ace67dda"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "c8685bd3d1f0c2196a94978341e7c9127312e6427ae7a9a049a5f92d426474d8"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9oci92Mi93b3JrZXJzIiwiYm9keSI6eyJhIjoxfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "This ADP connection is disabled.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_proxy_refused_request",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"POST\",\"body\":[{\"key\":\"a\",\"value\":1}]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-kf-adp-refused",
+              "request"
+            ],
+            [
+              "x-kf-adp-reached",
+              "no"
+            ]
+          ],
+          "bodyBase64": "eyJzZWNyZXQiOiJoaWRkZW4ifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "e73575380581268c58db6fd03838efd4"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "7ce6a7c51af3a7a4167481ad807224cc1029d9337be5983aca1b2790c74d82fb"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9oci92Mi93b3JrZXJzIiwiYm9keSI6eyJhIjoxfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The path or method of this ADP request is not allowed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_proxy_500_post_not_reached",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"POST\",\"body\":[{\"key\":\"a\",\"value\":1}]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-kf-adp-reached",
+              "no"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6ImRvd24ifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "90b1f5626a35cd3830f461589511ca67"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "8b09e867bdab56422b582e84fd9d69ad62c20cd6195d43bd7e35a71a3329961e"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9oci92Mi93b3JrZXJzIiwiYm9keSI6eyJhIjoxfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "ADP proxy: svc answered 500 before it called ADP",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_proxy_500_post_maybe_reached",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"POST\",\"body\":[{\"key\":\"a\",\"value\":1}]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-kf-adp-reached",
+              "maybe"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6ImRvd24ifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "7083974ed198ce20745c6e9043aef909"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "1ce45f03f25312cb96a1e4955aace176395d8da25ff09d8b8ac5acef15d33785"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9oci92Mi93b3JrZXJzIiwiYm9keSI6eyJhIjoxfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "ADP proxy: svc answered 500. The change may have been carried out at ADP: check there before you run this again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_proxy_424_post_maybe_reached",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"POST\",\"body\":[{\"key\":\"a\",\"value\":1}]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 424,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-kf-adp-reached",
+              "maybe"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6ImZhaWxlZCBkZXBlbmRlbmN5In0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "c1d2d03b9c6aa35a9e90bbc6d5b78076"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "6089b7d7bac3dc65c33ba670eace13ad0daebf8046450f13a0ea57cf5409d2c9"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9oci92Mi93b3JrZXJzIiwiYm9keSI6eyJhIjoxfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "ADP proxy: svc answered 424. The change may have been carried out at ADP: check there before you run this again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_proxy_network_error",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"POST\",\"body\":[{\"key\":\"a\",\"value\":1}]}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNRESET",
+            "message": "socket hang up"
+          }
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "77832b0ad3609a729e2b63ce943b8ed5"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "2c75a79c2754b2c1a3da7f3e01a6bc8ff72d77be67cf8357e6f0f21913432f7e"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJQT1NUIiwicGF0aCI6Ii9oci92Mi93b3JrZXJzIiwiYm9keSI6eyJhIjoxfX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "ADP proxy: network error calling svc — socket hang up. The change may have been carried out at ADP: check there before you run this again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "647ef78415e1297939b02219a23eb7b9"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "a4b4ed11b79ec4e70238d919daafd788a12c79f4200c51669d8b948692c9f990"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "ADP proxy: failed to parse JSON response from svc — Unexpected end of JSON input",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "2183ebd5b0751d402d73fbb60b2e89ae"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "4edc2e7824a114f75937beaa2b6ea770f20c7a85b1d415c5dbfa23a2cd9e6ec8"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "ADP proxy: failed to parse JSON response from svc — Unexpected token '<', \"<html><bod\"... is not valid JSON",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "bf00f02c82fb1ead8bc659febacf4805"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "bc06320ccb01df1c70ad102cefc6ca4790c8d6e00c29f8774fd1904a9d565389"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{}"
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "4533d7ee53b02676bbb659984a24950c"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "deb6b224533764079b1f4ed13b9f957bbdb0044b4e8a430ad5fdcddbde6ccc44"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{}"
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"endpoint\":\"Workers\",\"method\":\"GET\",\"result_mode\":\"Top 20\"}",
+      "connection": {
+        "authType": "ADP_MTLS_OAUTH",
+        "creds": {}
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://svc.internal.test/internal/connector-instances/11111111-1111-4111-8111-111111111111/adp-request",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer svc-internal-token-invented-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-internal-nonce",
+              "9d4534853e7aa76bb7f6ca5c24837a6c"
+            ],
+            [
+              "x-internal-sig-version",
+              "2"
+            ],
+            [
+              "x-internal-signature",
+              "c045d95ab8ef643f98f5e6bbc1ba9be5dbd673844292e177da454cc3867e49c1"
+            ],
+            [
+              "x-internal-timestamp",
+              "1767225600"
+            ],
+            [
+              "x-kf-run-id",
+              "run-rec"
+            ]
+          ],
+          "bodyBase64": "eyJtZXRob2QiOiJHRVQiLCJwYXRoIjoiL2hyL3YyL3dvcmtlcnMiLCJxdWVyeSI6IiUyNHRvcD0yMCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "ADP proxy: failed to parse JSON response from svc — Unexpected end of JSON input",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

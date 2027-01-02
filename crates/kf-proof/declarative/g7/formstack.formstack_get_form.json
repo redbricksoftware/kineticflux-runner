@@ -1,0 +1,187 @@
+{
+  "formatVersion": 1,
+  "componentId": "formstack.formstack_get_form",
+  "vendor": "formstack",
+  "vendorDisplayName": "Formstack",
+  "vendorIcon": "FileText",
+  "componentName": "formstack_get_form",
+  "displayName": "Get Form",
+  "description": "Retrieve details for a single Formstack form by its ID",
+  "icon": "FileText",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://www.formstack.com/api/v2"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/form/{formId}.json",
+    "pathParams": {
+      "formId": {
+        "from": "input",
+        "name": "formId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Formstack Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "formId",
+      "type": "STRING",
+      "displayName": "Form ID",
+      "required": true,
+      "default": null,
+      "info": "The numeric ID of the Formstack form to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "Form ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "name",
+      "displayName": "Form Name",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.name"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "url",
+      "displayName": "Form URL",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.url"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "viewCount",
+      "displayName": "View Count",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.views"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "submissionCount",
+      "displayName": "Submission Count",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.submissions"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

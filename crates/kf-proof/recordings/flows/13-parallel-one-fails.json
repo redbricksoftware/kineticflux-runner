@@ -1,0 +1,277 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "13-parallel-one-fails",
+  "category": "parallel",
+  "description": "Two parallel HTTP branches where one fails with 500",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "vendorAnswers": [
+    {
+      "path": "/ok",
+      "status": 200,
+      "delayMs": 30,
+      "json": {
+        "ok": true
+      }
+    },
+    {
+      "path": "/err",
+      "status": 500,
+      "delayMs": 10,
+      "json": {
+        "err": "boom"
+      }
+    }
+  ],
+  "allowedOrders": [
+    {
+      "mode": "unorderedVertices",
+      "vertexIds": [
+        "h_ok",
+        "h_err"
+      ]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "h_ok",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": -80
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/ok",
+          "maxAttempts": 1
+        }
+      },
+      {
+        "id": "h_err",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 80
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/err",
+          "maxAttempts": 1
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "h_ok": {
+            "body": {
+              "ok": true
+            }
+          }
+        }
+      },
+      "error": {
+        "code": "CONNECTOR_NETWORK_ERROR",
+        "type": "RetryableEngineError",
+        "details": {
+          "vertexId": "h_err",
+          "componentType": "kineticflux.http_request"
+        },
+        "message": "Component 'kineticflux.http_request' at vertex 'h_err' threw: HTTP GET $VENDOR_URL/err → 500 after 1 attempts: {\"err\":\"boom\"}",
+        "retryable": true,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "h_err",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/err",
+          "method": "GET",
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h_err' threw: HTTP GET $VENDOR_URL/err → 500 after 1 attempts: {\"err\":\"boom\"}",
+          "errorType": "RetryableEngineError",
+          "retryable": true,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "h_ok",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/ok",
+          "method": "GET",
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": {
+          "body": {
+            "ok": true
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h_ok",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h_ok",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "body"
+          ],
+          "size": 20
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h_err",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h_err",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "RetryableEngineError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h_err' threw: HTTP GET $VENDOR_URL/err → 500 after 1 attempts: {\"err\":\"boom\"}",
+          "retryable": true,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [
+      {
+        "method": "GET",
+        "path": "/ok",
+        "headers": [],
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/err",
+        "headers": [],
+        "body": ""
+      }
+    ],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h_err' threw: HTTP GET $VENDOR_URL/err → 500 after 1 attempts: {\"err\":\"boom\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "8be84a49-e9f2-4969-9785-0122733b946f",
+        "flowId": "3e6f99ee-8be4-4db3-bc69-cf612defe3a0",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h_err' threw: HTTP GET $VENDOR_URL/err → 500 after 1 attempts: {\"err\":\"boom\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 2
+  }
+}

@@ -1,0 +1,776 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g12",
+  "component": "sfmc.sfmc-send-triggered-email",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_send",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 202,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0SWQiOiJyIiwicmVzcG9uc2VzIjpbeyJyZWNpcGllbnRTZW5kSWQiOiJzIiwiaGFzRXJyb3JzIjpmYWxzZSwibWVzc2FnZXMiOlsiUXVldWVkIl19XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ok\":true,\"status\":\"OK\",\"responseBody\":{\"requestId\":\"r\",\"responses\":[{\"recipientSendId\":\"s\",\"hasErrors\":false,\"messages\":[\"Queued\"]}]}}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\",\"subscriberKey\":\"opt-value\",\"attributes\":{\"key\":\"val\"}}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 202,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0SWQiOiJyIiwicmVzcG9uc2VzIjpbeyJyZWNpcGllbnRTZW5kSWQiOiJzIiwiaGFzRXJyb3JzIjpmYWxzZSwibWVzc2FnZXMiOlsiUXVldWVkIl19XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJvcHQtdmFsdWUiLCJDb250YWN0QXR0cmlidXRlcyI6eyJTdWJzY3JpYmVyQXR0cmlidXRlcyI6eyJrZXkiOiJ2YWwifX19fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ok\":true,\"status\":\"OK\",\"responseBody\":{\"requestId\":\"r\",\"responses\":[{\"recipientSendId\":\"s\",\"hasErrors\":false,\"messages\":[\"Queued\"]}]}}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 202,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0SWQiOiJyIiwicmVzcG9uc2VzIjpbeyJyZWNpcGllbnRTZW5kSWQiOiJzIiwiaGFzRXJyb3JzIjpmYWxzZSwibWVzc2FnZXMiOlsiUXVldWVkIl19XX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b%2Fc%2520%22%0Aline2/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ok\":true,\"status\":\"OK\",\"responseBody\":{\"requestId\":\"r\",\"responses\":[{\"recipientSendId\":\"s\",\"hasErrors\":false,\"messages\":[\"Queued\"]}]}}"
+      }
+    },
+    {
+      "name": "odd_missing_externalKey",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): externalKey: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "externalKey"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "SFMC access denied (HTTP 401) — the credentials may be invalid or lack required scope. Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Salesforce Marketing Cloud could not be read, so the request may have been carried out. Look in Salesforce Marketing Cloud before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Salesforce Marketing Cloud could not be read, so the request may have been carried out. Look in Salesforce Marketing Cloud before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Salesforce Marketing Cloud could not be read, so the request may have been carried out. Look in Salesforce Marketing Cloud before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Salesforce Marketing Cloud could not be read, so the request may have been carried out. Look in Salesforce Marketing Cloud before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "SFMC_OAUTH2",
+        "creds": {
+          "subdomain": "mcabc123",
+          "clientId": "sfmc_cid",
+          "accessToken": "sfmc_invented",
+          "restInstanceUrl": "https://mcabc123.rest.marketingcloudapis.com"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mcabc123.rest.marketingcloudapis.com/messaging/v1/messageDefinitionSends/key:k/send",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sfmc_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJUbyI6eyJBZGRyZXNzIjoiYUBleGFtcGxlLmNvbSIsIlN1YnNjcmliZXJLZXkiOiJhQGV4YW1wbGUuY29tIiwiQ29udGFjdEF0dHJpYnV0ZXMiOnsiU3Vic2NyaWJlckF0dHJpYnV0ZXMiOnt9fX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Salesforce Marketing Cloud could not be read, so the request may have been carried out. Look in Salesforce Marketing Cloud before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"externalKey\":\"k\",\"toAddress\":\"a@example.com\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType SFMC_OAUTH2, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

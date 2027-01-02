@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "componentId": "docusign.docusign_send_envelope",
+  "vendor": "docusign",
+  "componentName": "docusign_send_envelope",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "emailSubject",
+      "templateId",
+      "recipients",
+      "documents",
+      "status"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "emailSubject": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "templateId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "recipients": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "email",
+            "name",
+            "recipientId",
+            "roleName",
+            "routingOrder"
+          ],
+          "fields": {
+            "email": {
+              "kind": "string",
+              "format": "email",
+              "pattern": {
+                "source": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                "flags": ""
+              },
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "format": "Invalid email address"
+              }
+            },
+            "name": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "recipientId": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "roleName": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "routingOrder": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "documents": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "documentBase64",
+            "name",
+            "fileExtension",
+            "documentId"
+          ],
+          "fields": {
+            "documentBase64": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "name": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "fileExtension": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "documentId": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "status": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

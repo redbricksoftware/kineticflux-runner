@@ -1,0 +1,234 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "27-step-retry-succeeds",
+  "category": "retry",
+  "description": "http_request retries 503 -> 503 -> 200 inside step",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "vendorAnswers": [
+    {
+      "seq": 1,
+      "status": 503,
+      "json": {
+        "err": "busy 1"
+      }
+    },
+    {
+      "seq": 2,
+      "status": 503,
+      "json": {
+        "err": "busy 2"
+      }
+    },
+    {
+      "seq": 3,
+      "status": 200,
+      "json": {
+        "ok": true,
+        "attempt": 3
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "h1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/flaky",
+          "maxAttempts": 3,
+          "retryOnStatuses": [
+            "503"
+          ]
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "h1": {
+            "body": {
+              "ok": true,
+              "attempt": 3
+            }
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/flaky",
+          "method": "GET",
+          "maxAttempts": 3,
+          "retryOnStatuses": [
+            "503"
+          ],
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": {
+          "body": {
+            "ok": true,
+            "attempt": 3
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "body"
+          ],
+          "size": 32
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [
+      {
+        "method": "GET",
+        "path": "/flaky",
+        "headers": [],
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/flaky",
+        "headers": [],
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/flaky",
+        "headers": [],
+        "body": ""
+      }
+    ],
+    "terminalNotifications": [
+      {
+        "organizationId": "213f880f-66d0-4ca2-aed1-967f27eb869a",
+        "flowId": "2d554dfb-d2c7-4f9e-b768-c0e1c0340546",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "81dbc9d5-9ec7-4e8c-9973-2b824339dd88",
+        "flowId": "51dca1a9-ed65-40a7-8377-abad35d6b5b7",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7aade414-0651-4b42-8070-573f3218cc31",
+        "flowId": "d920bdb8-1da2-43ce-8a7e-57d7a2d1d7e3",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 1
+  }
+}

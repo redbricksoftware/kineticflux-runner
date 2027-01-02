@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "clickup.clickup_events_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_task_created_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event\":\"taskCreated\",\"task_id\":\"t1\",\"webhook_id\":\"w1\"},\"eventTypes\":[\"taskCreated\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"taskCreated\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"taskCreated\",\"webhookId\":\"w1\",\"taskId\":\"t1\",\"listId\":\"\",\"folderId\":\"\",\"spaceId\":\"\",\"historyItems\":[],\"raw\":{\"event\":\"taskCreated\",\"task_id\":\"t1\",\"webhook_id\":\"w1\"}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"event\\\":\\\"taskCreated\\\",\\\"task_id\\\":\\\"t1\\\",\\\"webhook_id\\\":\\\"w1\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"taskCreated\",\"webhookId\":\"w1\",\"taskId\":\"t1\",\"listId\":\"\",\"folderId\":\"\",\"spaceId\":\"\",\"historyItems\":[],\"raw\":{\"event\":\"taskCreated\",\"task_id\":\"t1\",\"webhook_id\":\"w1\"}}"
+      }
+    },
+    {
+      "name": "ordinary_filter_declined",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event\":\"taskDeleted\",\"task_id\":\"t1\"},\"eventTypes\":[\"taskCreated\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"taskCreated\"]}",
+        "headers": {},
+        "accepted": false,
+        "declined": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"webhookId\":\"\",\"taskId\":\"\",\"listId\":\"\",\"folderId\":\"\",\"spaceId\":\"\",\"historyItems\":[],\"raw\":{}}"
+      }
+    },
+    {
+      "name": "ordinary_empty_filter_accepts_all",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"event\":\"taskUpdated\",\"task_id\":\"t1\"},\"eventTypes\":[]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"taskUpdated\",\"webhookId\":\"\",\"taskId\":\"t1\",\"listId\":\"\",\"folderId\":\"\",\"spaceId\":\"\",\"historyItems\":[],\"raw\":{\"event\":\"taskUpdated\",\"task_id\":\"t1\"}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"webhookId\":\"\",\"taskId\":\"\",\"listId\":\"\",\"folderId\":\"\",\"spaceId\":\"\",\"historyItems\":[],\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"webhookId\":\"\",\"taskId\":\"\",\"listId\":\"\",\"folderId\":\"\",\"spaceId\":\"\",\"historyItems\":[],\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"test.event\",\"webhookId\":\"\",\"taskId\":\"\",\"listId\":\"\",\"folderId\":\"\",\"spaceId\":\"\",\"historyItems\":[],\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

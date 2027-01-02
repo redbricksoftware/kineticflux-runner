@@ -1,0 +1,835 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g6b",
+  "component": "mailchimp.mailchimp_add_subscriber",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_add",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Ijg1MmFhYTk1MzJjYjM2YWRmYjVlOWZlZjdhNDIwNmE5IiwiZW1haWxfYWRkcmVzcyI6ImFkYUBleGFtcGxlLmNvbSIsInN0YXR1cyI6InN1YnNjcmliZWQiLCJsaXN0X2lkIjoibGlzdDEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"852aaa9532cb36adfb5e9fef7a4206a9\",\"email\":\"ada@example.com\",\"status\":\"subscribed\",\"listId\":\"list1\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\",\"firstName\":\"opt-value\",\"lastName\":\"opt-value\",\"status\":\"pending\",\"changeExistingStatus\":true,\"tagList\":\"opt-value\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Ijg1MmFhYTk1MzJjYjM2YWRmYjVlOWZlZjdhNDIwNmE5IiwiZW1haWxfYWRkcmVzcyI6ImFkYUBleGFtcGxlLmNvbSIsInN0YXR1cyI6InN1YnNjcmliZWQiLCJsaXN0X2lkIjoibGlzdDEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InBlbmRpbmciLCJzdGF0dXMiOiJwZW5kaW5nIiwibWVyZ2VfZmllbGRzIjp7IkZOQU1FIjoib3B0LXZhbHVlIiwiTE5BTUUiOiJvcHQtdmFsdWUifSwidGFncyI6WyJvcHQtdmFsdWUiXX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"852aaa9532cb36adfb5e9fef7a4206a9\",\"email\":\"ada@example.com\",\"status\":\"subscribed\",\"listId\":\"list1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_status_subscribed",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\",\"status\":\"subscribed\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Ijg1MmFhYTk1MzJjYjM2YWRmYjVlOWZlZjdhNDIwNmE5IiwiZW1haWxfYWRkcmVzcyI6ImFkYUBleGFtcGxlLmNvbSIsInN0YXR1cyI6InN1YnNjcmliZWQiLCJsaXN0X2lkIjoibGlzdDEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"852aaa9532cb36adfb5e9fef7a4206a9\",\"email\":\"ada@example.com\",\"status\":\"subscribed\",\"listId\":\"list1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_status_unsubscribed",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\",\"status\":\"unsubscribed\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Ijg1MmFhYTk1MzJjYjM2YWRmYjVlOWZlZjdhNDIwNmE5IiwiZW1haWxfYWRkcmVzcyI6ImFkYUBleGFtcGxlLmNvbSIsInN0YXR1cyI6InN1YnNjcmliZWQiLCJsaXN0X2lkIjoibGlzdDEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InVuc3Vic2NyaWJlZCIsInN0YXR1cyI6InVuc3Vic2NyaWJlZCIsIm1lcmdlX2ZpZWxkcyI6e319"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"852aaa9532cb36adfb5e9fef7a4206a9\",\"email\":\"ada@example.com\",\"status\":\"subscribed\",\"listId\":\"list1\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\",\"firstName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Ijg1MmFhYTk1MzJjYjM2YWRmYjVlOWZlZjdhNDIwNmE5IiwiZW1haWxfYWRkcmVzcyI6ImFkYUBleGFtcGxlLmNvbSIsInN0YXR1cyI6InN1YnNjcmliZWQiLCJsaXN0X2lkIjoibGlzdDEifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnsiRk5BTUUiOiJDYWbDqSDwn5qAIFwiYSZiL2MlMjBcIlxubGluZTIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"852aaa9532cb36adfb5e9fef7a4206a9\",\"email\":\"ada@example.com\",\"status\":\"subscribed\",\"listId\":\"list1\"}"
+      }
+    },
+    {
+      "name": "odd_missing_listId",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): listId: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "listId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Authentication failed — verify your Mailchimp API key. Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": 5000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Mailchimp could not be read, so the request may have been carried out. Look in Mailchimp before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Mailchimp could not be read, so the request may have been carried out. Look in Mailchimp before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Mailchimp could not be read, so the request may have been carried out. Look in Mailchimp before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Mailchimp could not be read, so the request may have been carried out. Look in Mailchimp before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "mc_invented-us21"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://us21.api.mailchimp.com/3.0/lists/list1/members/3e3417d7ef77d5932a6734b916515ed5",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer mc_invented-us21"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbWFpbF9hZGRyZXNzIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzX2lmX25ldyI6InN1YnNjcmliZWQiLCJtZXJnZV9maWVsZHMiOnt9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Mailchimp could not be read, so the request may have been carried out. Look in Mailchimp before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"listId\":\"list1\",\"email\":\"ada@example.com\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

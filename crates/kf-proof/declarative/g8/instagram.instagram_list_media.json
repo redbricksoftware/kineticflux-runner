@@ -1,0 +1,236 @@
+{
+  "formatVersion": 1,
+  "componentId": "instagram.instagram_list_media",
+  "vendor": "instagram",
+  "vendorDisplayName": "Instagram",
+  "vendorIcon": "Instagram",
+  "componentName": "instagram_list_media",
+  "displayName": "List Media",
+  "description": "List media objects for an Instagram Business or Creator account",
+  "icon": "Instagram",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://graph.facebook.com/v19.0"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/{igUserId}/media",
+    "pathParams": {
+      "igUserId": {
+        "from": "input",
+        "name": "igUserId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "fields": {
+        "from": "literal",
+        "value": "id,caption,media_type,media_url,permalink,timestamp,like_count,comments_count"
+      },
+      "limit": {
+        "from": "input",
+        "name": "limit",
+        "default": 25,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.data"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Instagram Connection",
+      "required": true,
+      "default": null,
+      "info": "Instagram connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "igUserId",
+      "type": "STRING",
+      "displayName": "IG User ID",
+      "required": true,
+      "default": null,
+      "info": "The Instagram Business or Creator account ID (numeric) whose media to list.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Limit",
+      "required": false,
+      "default": null,
+      "info": "Maximum number of media objects to return (1–100). Defaults to 25.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "media",
+      "displayName": "Media",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": {
+        "id": {
+          "paths": [
+            "$.id"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "caption": {
+          "paths": [
+            "$.caption"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "mediaType": {
+          "paths": [
+            "$.media_type"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "mediaUrl": {
+          "paths": [
+            "$.media_url"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "permalink": {
+          "paths": [
+            "$.permalink"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "timestamp": {
+          "paths": [
+            "$.timestamp"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "likeCount": {
+          "paths": [
+            "$.like_count"
+          ],
+          "default": 0,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "commentsCount": {
+          "paths": [
+            "$.comments_count"
+          ],
+          "default": 0,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        }
+      }
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

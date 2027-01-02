@@ -1,0 +1,58 @@
+[package]
+name = "kf-worker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "KineticFlux Rust worker runtime (no test harness code)."
+
+[dependencies]
+kf-engine = { path = "../kf-engine" }
+kf-wire = { path = "../kf-wire" }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "fs", "macros", "io-util", "sync", "signal"] }
+hyper = { version = "1", features = ["client", "server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio", "server-auto"] }
+http-body-util = "0.1"
+bytes = "1"
+rustls = { version = "0.23", default-features = false, features = ["std", "ring", "tls12"] }
+tokio-rustls = "0.26"
+webpki-roots = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+sha2 = "0.10"
+ring = "0.17"
+base64 = "0.22"
+hmac = "0.12"
+hex = "0.4"
+regex = "1"
+url = "2"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+clap = { version = "4", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }
+rand = "0.8"
+async-trait = "0.1"
+redis = { version = "0.27", default-features = false, features = ["tokio-comp", "aio", "script", "tcp_nodelay", "tokio-rustls-comp", "tls-rustls-webpki-roots"] }
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1", "with-uuid-1"] }
+tokio-postgres-rustls = "0.13"
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# Traces and metrics over OTLP with gRPC, as the Node runner sends them. No openssl, no reqwest, and only the public root certificates.
+opentelemetry = { version = "0.33", default-features = false, features = ["trace", "metrics"] }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace", "metrics"] }
+percent-encoding = "2"
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["grpc-tonic", "trace", "metrics", "tls-ring", "tls-webpki-roots", "gzip-tonic"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["testing"] }
+# A stand-in for a collector, in tests/telemetry.rs.
+opentelemetry-proto = { version = "0.33", default-features = false, features = ["gen-tonic-messages", "trace", "metrics"] }
+prost = "0.14"
+hyper = { version = "1", features = ["client", "server", "http1", "http2"] }
+rcgen = { version = "0.14.12", default-features = false, features = ["crypto", "ring"] }

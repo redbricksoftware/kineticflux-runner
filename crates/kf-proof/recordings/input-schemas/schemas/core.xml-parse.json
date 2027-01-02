@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.xml-parse",
+  "vendor": "core",
+  "componentName": "xml-parse",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "operation",
+      "data",
+      "preserveAttributes",
+      "attributePrefix",
+      "textNodeName",
+      "arrayTags",
+      "convertValues",
+      "rootName"
+    ],
+    "fields": {
+      "operation": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "parse",
+        "values": [
+          "parse",
+          "build"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"parse\"|\"build\""
+        }
+      },
+      "data": {
+        "kind": "unknown"
+      },
+      "preserveAttributes": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "attributePrefix": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "@_",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "textNodeName": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "#text",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "arrayTags": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "convertValues": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "rootName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

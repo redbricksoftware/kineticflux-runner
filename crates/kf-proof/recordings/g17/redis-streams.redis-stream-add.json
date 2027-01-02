@@ -1,0 +1,383 @@
+{
+  "formatVersion": 1,
+  "format": "kf-server-recording-v1",
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "vendor": "redis-streams",
+  "component": "redis-streams.redis-stream-add",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "good_add_explicit_id",
+      "kind": "good",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"fields\":{\"k\":\"v3\"},\"id\":\"1700000000003-0\"}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 26379,
+          "password": "kf_redis_pass_1",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"1700000000003-0\"}"
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            },
+            {
+              "id": "1700000000003-0",
+              "fields": {
+                "k": "v3"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "good_add_with_maxlen",
+      "kind": "good",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"fields\":{\"k\":\"v3\"},\"maxLen\":2,\"id\":\"1700000000003-0\"}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 26379,
+          "password": "kf_redis_pass_1",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"id\":\"1700000000003-0\"}"
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            },
+            {
+              "id": "1700000000003-0",
+              "fields": {
+                "k": "v3"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "wrong_password",
+      "kind": "wrong password",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"fields\":{\"k\":\"v3\"},\"id\":\"1700000000003-0\"}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 26379,
+          "password": "wrong_password",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "WRONGPASS invalid username-password=[REDACTED] or user is disabled.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "server_away",
+      "kind": "server away",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"fields\":{\"k\":\"v3\"},\"id\":\"1700000000003-0\"}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "g17-server.test",
+          "port": "$CLOSED_PORT",
+          "password": "kf_redis_pass_1",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "connect ECONNREFUSED 127.0.0.1:$CLOSED_PORT",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "connection_lost_midway",
+      "kind": "connection lost in the middle",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"fields\":{\"k\":\"v3\"},\"id\":\"1700000000003-0\"}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "g17-server.test",
+          "port": "$FAULT_PROXY_PORT",
+          "password": "kf_redis_pass_1",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Connection is closed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "private_behind_public_name",
+      "kind": "private address behind public name",
+      "stateBefore": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"stream\":\"s1\",\"fields\":{\"k\":\"v3\"},\"id\":\"1700000000003-0\"}",
+      "connection": {
+        "authType": "REDIS_CONNECTION",
+        "creds": {
+          "host": "private-behind-public.test",
+          "port": 26379,
+          "password": "kf_redis_pass_1",
+          "db": 0,
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "host: host not allowed",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "streams": {
+          "s1": [
+            {
+              "id": "1700000000001-0",
+              "fields": {
+                "k": "v1"
+              }
+            },
+            {
+              "id": "1700000000002-0",
+              "fields": {
+                "k": "v2"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

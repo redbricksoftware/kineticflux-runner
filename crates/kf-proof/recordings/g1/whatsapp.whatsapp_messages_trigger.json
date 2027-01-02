@@ -1,0 +1,171 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "whatsapp.whatsapp_messages_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_message_text_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"statuses\":[{\"status\":\"read\"}],\"messages\":[{\"id\":\"wamid.1\",\"type\":\"text\",\"from\":\"15550100\",\"timestamp\":\"1767225600\",\"text\":{\"body\":\"hi\"}}]}}]}]},\"eventTypes\":[\"message.text\"],\"endpoint\":\"https://hooks.example.com/wh/1\",\"verifyToken\":\"invented-verify-token\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"message.text\"],\"endpoint\":\"https://hooks.example.com/wh/1\",\"verifyToken\":\"invented-verify-token\"}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"message.text\",\"messageId\":\"wamid.1\",\"from\":\"15550100\",\"text\":\"hi\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"100\",\"occurredAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"id\":\"wamid.1\",\"from\":\"15550100\",\"type\":\"text\",\"text\":\"hi\",\"contactName\":\"\",\"occurredAt\":\"2026-01-01T00:00:00.000Z\"}],\"raw\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"statuses\":[{\"status\":\"read\"}],\"messages\":[{\"id\":\"wamid.1\",\"type\":\"text\",\"from\":\"15550100\",\"timestamp\":\"1767225600\",\"text\":{\"body\":\"hi\"}}]}}]}]}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"object\\\":\\\"whatsapp_business_account\\\",\\\"entry\\\":[{\\\"id\\\":\\\"100\\\",\\\"changes\\\":[{\\\"field\\\":\\\"messages\\\",\\\"value\\\":{\\\"messages\\\":[{\\\"id\\\":\\\"wamid.1\\\",\\\"type\\\":\\\"text\\\",\\\"from\\\":\\\"15550100\\\",\\\"timestamp\\\":\\\"1767225600\\\",\\\"text\\\":{\\\"body\\\":\\\"hi\\\"}}]}}]}]}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"message.text\",\"messageId\":\"wamid.1\",\"from\":\"15550100\",\"text\":\"hi\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"100\",\"occurredAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"id\":\"wamid.1\",\"from\":\"15550100\",\"type\":\"text\",\"text\":\"hi\",\"contactName\":\"\",\"occurredAt\":\"2026-01-01T00:00:00.000Z\"}],\"raw\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"messages\":[{\"id\":\"wamid.1\",\"type\":\"text\",\"from\":\"15550100\",\"timestamp\":\"1767225600\",\"text\":{\"body\":\"hi\"}}]}}]}]}}"
+      }
+    },
+    {
+      "name": "ordinary_status_failed_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"statuses\":[{\"id\":\"wamid.2\",\"status\":\"failed\"}]}}]}]},\"eventTypes\":[\"status.failed\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"status.failed\"]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"status.failed\",\"messageId\":\"wamid.2\",\"from\":\"\",\"text\":\"\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"100\",\"occurredAt\":\"\",\"messages\":[],\"raw\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"statuses\":[{\"id\":\"wamid.2\",\"status\":\"failed\"}]}}]}]}}"
+      }
+    },
+    {
+      "name": "ordinary_filter_declined",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"statuses\":[{\"status\":\"read\"}]}}]}]},\"eventTypes\":[\"message.text\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"message.text\"]}",
+        "headers": {},
+        "accepted": false,
+        "declined": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"messageId\":\"\",\"from\":\"\",\"text\":\"\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"\",\"occurredAt\":\"\",\"messages\":[],\"raw\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"statuses\":[{\"status\":\"read\"}]}}]}]}}"
+      }
+    },
+    {
+      "name": "ordinary_empty_filter_accepts_all",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"messages\":[{\"id\":\"wamid.3\",\"type\":\"image\",\"from\":\"15550100\"}]}}]}]},\"eventTypes\":[]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"message.image\",\"messageId\":\"wamid.3\",\"from\":\"15550100\",\"text\":\"\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"100\",\"occurredAt\":\"\",\"messages\":[{\"id\":\"wamid.3\",\"from\":\"15550100\",\"type\":\"image\",\"text\":\"\",\"contactName\":\"\",\"occurredAt\":\"\"}],\"raw\":{\"object\":\"whatsapp_business_account\",\"entry\":[{\"id\":\"100\",\"changes\":[{\"field\":\"messages\",\"value\":{\"messages\":[{\"id\":\"wamid.3\",\"type\":\"image\",\"from\":\"15550100\"}]}}]}]}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{bad\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"messageId\":\"\",\"from\":\"\",\"text\":\"\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"\",\"occurredAt\":\"\",\"messages\":[],\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"messageId\":\"\",\"from\":\"\",\"text\":\"\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"\",\"occurredAt\":\"\",\"messages\":[],\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"messageId\":\"\",\"from\":\"\",\"text\":\"\",\"contactName\":\"\",\"phoneNumberId\":\"\",\"wabaId\":\"\",\"occurredAt\":\"\",\"messages\":[],\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1272 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g6a",
+  "component": "zendesk.zendesk-update-ticket",
+  "version": 4,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_update",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "odd_missing_ticketId",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): ticketId: Invalid input: expected number, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "ticketId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordinary_oauth2",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_OAUTH2",
+        "creds": {
+          "subdomain": "acme",
+          "accessToken": "zd_oauth_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer zd_oauth_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"status\":\"new\",\"priority\":\"urgent\",\"assigneeId\":2,\"customFields\":[{\"a\":\"1\"},{\"b\":\"2\"}]}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJzdGF0dXMiOiJuZXciLCJwcmlvcml0eSI6InVyZ2VudCIsImFzc2lnbmVlX2lkIjoyLCJjdXN0b21fZmllbGRzIjpbeyJhIjoiMSJ9LHsiYiI6IjIifV19fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_status_open",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"status\":\"open\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJzdGF0dXMiOiJvcGVuIn19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_status_pending",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"status\":\"pending\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJzdGF0dXMiOiJwZW5kaW5nIn19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_status_hold",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"status\":\"hold\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJzdGF0dXMiOiJob2xkIn19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_status_solved",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"status\":\"solved\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJzdGF0dXMiOiJzb2x2ZWQifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_status_closed",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"status\":\"closed\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJzdGF0dXMiOiJjbG9zZWQifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_priority_high",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"priority\":\"high\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJwcmlvcml0eSI6ImhpZ2gifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_priority_normal",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"priority\":\"normal\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJwcmlvcml0eSI6Im5vcm1hbCJ9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_priority_low",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"priority\":\"low\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJwcmlvcml0eSI6ImxvdyJ9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_list_empty_customFields",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\",\"customFields\":[]}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIiLCJjdXN0b21fZmllbGRzIjpbXX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsiaWQiOjM1NDM2LCJzdWJqZWN0IjoiSGVscCB2MiIsInN0YXR1cyI6Im9wZW4iLCJwcmlvcml0eSI6Im5vcm1hbCIsInRhZ3MiOlsidmlwIl0sImNyZWF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiJ9LCJhdWRpdCI6e319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkNhZsOpIPCfmoAgXCJhJmIvYyUyMFwiXG5saW5lMiJ9fQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"ticketId\":35436,\"updatedAt\":\"2026-01-01T00:00:00Z\"}"
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Unauthorized",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": 5000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Internal Server Error",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read, so the request may have been carried out. Look in Zendesk before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read, so the request may have been carried out. Look in Zendesk before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read, so the request may have been carried out. Look in Zendesk before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read, so the request may have been carried out. Look in Zendesk before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "ZENDESK_API_TOKEN",
+        "creds": {
+          "subdomain": "acme",
+          "email": "ada@example.com",
+          "apiToken": "zd_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://acme.zendesk.com/api/v2/tickets/35436",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRhQGV4YW1wbGUuY29tL3Rva2VuOnpkX2ludmVudGVkX3Rva2Vu"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXQiOnsic3ViamVjdCI6IkhlbHAgdjIifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Zendesk could not be read, so the request may have been carried out. Look in Zendesk before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"ticketId\":35436,\"subject\":\"Help v2\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected ZENDESK_API_TOKEN or ZENDESK_OAUTH2 auth, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "componentId": "ldap.ldap-modify-entry",
+  "vendor": "ldap",
+  "componentName": "ldap-modify-entry",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "dn",
+      "changes"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "dn": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "changes": {
+        "kind": "array",
+        "element": {
+          "kind": "union",
+          "options": [
+            {
+              "kind": "object",
+              "unknownFields": "strict",
+              "fieldOrder": [
+                "operation",
+                "attribute",
+                "values"
+              ],
+              "fields": {
+                "operation": {
+                  "kind": "literal",
+                  "values": [
+                    "add"
+                  ],
+                  "errors": {
+                    "literal": "Invalid input: expected \"add\""
+                  }
+                },
+                "attribute": {
+                  "kind": "string",
+                  "minLength": 1,
+                  "errors": {
+                    "type": "Invalid input: expected string, received <type>",
+                    "minLength": "Too small: expected string to have >=1 characters"
+                  }
+                },
+                "values": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "options": [
+                      {
+                        "kind": "string",
+                        "errors": {
+                          "type": "Invalid input: expected string, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "number",
+                        "errors": {
+                          "type": "Invalid input: expected number, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "boolean",
+                        "errors": {
+                          "type": "Invalid input: expected boolean, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "object",
+                        "unknownFields": "strict",
+                        "fieldOrder": [
+                          "$base64"
+                        ],
+                        "fields": {
+                          "$base64": {
+                            "kind": "string",
+                            "errors": {
+                              "type": "Invalid input: expected string, received <type>"
+                            }
+                          }
+                        },
+                        "errors": {
+                          "type": "Invalid input: expected object, received <type>",
+                          "unknownFields": "Unrecognized key: \"<key>\""
+                        }
+                      }
+                    ],
+                    "errors": {
+                      "union": "Invalid input"
+                    }
+                  },
+                  "minLength": 1,
+                  "errors": {
+                    "type": "Invalid input: expected array, received <type>",
+                    "minLength": "Too small: expected array to have >=1 items"
+                  }
+                }
+              },
+              "errors": {
+                "type": "Invalid input: expected object, received <type>",
+                "unknownFields": "Unrecognized key: \"<key>\""
+              }
+            },
+            {
+              "kind": "object",
+              "unknownFields": "strict",
+              "fieldOrder": [
+                "operation",
+                "attribute",
+                "values"
+              ],
+              "fields": {
+                "operation": {
+                  "kind": "literal",
+                  "values": [
+                    "replace"
+                  ],
+                  "errors": {
+                    "literal": "Invalid input: expected \"replace\""
+                  }
+                },
+                "attribute": {
+                  "kind": "string",
+                  "minLength": 1,
+                  "errors": {
+                    "type": "Invalid input: expected string, received <type>",
+                    "minLength": "Too small: expected string to have >=1 characters"
+                  }
+                },
+                "values": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "options": [
+                      {
+                        "kind": "string",
+                        "errors": {
+                          "type": "Invalid input: expected string, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "number",
+                        "errors": {
+                          "type": "Invalid input: expected number, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "boolean",
+                        "errors": {
+                          "type": "Invalid input: expected boolean, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "object",
+                        "unknownFields": "strict",
+                        "fieldOrder": [
+                          "$base64"
+                        ],
+                        "fields": {
+                          "$base64": {
+                            "kind": "string",
+                            "errors": {
+                              "type": "Invalid input: expected string, received <type>"
+                            }
+                          }
+                        },
+                        "errors": {
+                          "type": "Invalid input: expected object, received <type>",
+                          "unknownFields": "Unrecognized key: \"<key>\""
+                        }
+                      }
+                    ],
+                    "errors": {
+                      "union": "Invalid input"
+                    }
+                  },
+                  "errors": {
+                    "type": "Invalid input: expected array, received <type>"
+                  }
+                }
+              },
+              "errors": {
+                "type": "Invalid input: expected object, received <type>",
+                "unknownFields": "Unrecognized key: \"<key>\""
+              }
+            },
+            {
+              "kind": "object",
+              "unknownFields": "strict",
+              "fieldOrder": [
+                "operation",
+                "attribute",
+                "values"
+              ],
+              "fields": {
+                "operation": {
+                  "kind": "literal",
+                  "values": [
+                    "delete"
+                  ],
+                  "errors": {
+                    "literal": "Invalid input: expected \"delete\""
+                  }
+                },
+                "attribute": {
+                  "kind": "string",
+                  "minLength": 1,
+                  "errors": {
+                    "type": "Invalid input: expected string, received <type>",
+                    "minLength": "Too small: expected string to have >=1 characters"
+                  }
+                },
+                "values": {
+                  "kind": "array",
+                  "optional": true,
+                  "hasDefault": true,
+                  "defaultValue": [],
+                  "element": {
+                    "kind": "union",
+                    "options": [
+                      {
+                        "kind": "string",
+                        "errors": {
+                          "type": "Invalid input: expected string, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "number",
+                        "errors": {
+                          "type": "Invalid input: expected number, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "boolean",
+                        "errors": {
+                          "type": "Invalid input: expected boolean, received <type>"
+                        }
+                      },
+                      {
+                        "kind": "object",
+                        "unknownFields": "strict",
+                        "fieldOrder": [
+                          "$base64"
+                        ],
+                        "fields": {
+                          "$base64": {
+                            "kind": "string",
+                            "errors": {
+                              "type": "Invalid input: expected string, received <type>"
+                            }
+                          }
+                        },
+                        "errors": {
+                          "type": "Invalid input: expected object, received <type>",
+                          "unknownFields": "Unrecognized key: \"<key>\""
+                        }
+                      }
+                    ],
+                    "errors": {
+                      "union": "Invalid input"
+                    }
+                  },
+                  "errors": {
+                    "type": "Invalid input: expected array, received <type>"
+                  }
+                }
+              },
+              "errors": {
+                "type": "Invalid input: expected object, received <type>",
+                "unknownFields": "Unrecognized key: \"<key>\""
+              }
+            }
+          ],
+          "errors": {
+            "union": "Invalid input"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "changes[]|0.values[]",
+      "canonical": "ldap value preprocess (Uint8Array/bigint -> $base64/string)",
+      "source": "src/connectors/ldap/ldap-modify-entry.component.ts:25"
+    },
+    {
+      "kind": "refine",
+      "path": "changes[]|0.values[]|3.$base64",
+      "canonical": "isBase64",
+      "message": "No valid base64",
+      "source": "src/connectors/ldap/_shared.ts:522"
+    },
+    {
+      "kind": "transform",
+      "path": "changes[]|1.values[]",
+      "canonical": "ldap value preprocess (Uint8Array/bigint -> $base64/string)",
+      "source": "src/connectors/ldap/ldap-modify-entry.component.ts:25"
+    },
+    {
+      "kind": "refine",
+      "path": "changes[]|1.values[]|3.$base64",
+      "canonical": "isBase64",
+      "message": "No valid base64",
+      "source": "src/connectors/ldap/_shared.ts:522"
+    },
+    {
+      "kind": "transform",
+      "path": "changes[]|2.values[]",
+      "canonical": "ldap value preprocess (Uint8Array/bigint -> $base64/string)",
+      "source": "src/connectors/ldap/ldap-modify-entry.component.ts:25"
+    },
+    {
+      "kind": "refine",
+      "path": "changes[]|2.values[]|3.$base64",
+      "canonical": "isBase64",
+      "message": "No valid base64",
+      "source": "src/connectors/ldap/_shared.ts:522"
+    }
+  ]
+}

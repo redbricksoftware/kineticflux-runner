@@ -1,0 +1,1019 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g15",
+  "component": "azure-blob.azure_blob_delete",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_delete",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 202,
+          "headers": [
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:6pTqLby3gXnWOELmevhyiM6Y9Q+hjUySNAzj/P5+o4k="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "b60549b9-1a15-4194-8236-45f3ead09ada"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"blobName\":\"a.txt\",\"deleted\":true}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 202,
+          "headers": [
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b/c%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:J+oBUrZ7CKj/JoQaa1RF/7T+B7x9UDoJXxG0doYGYVQ="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "89214d52-f826-4f95-8773-434ec0c1544e"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"blobName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"deleted\":true}"
+      }
+    },
+    {
+      "name": "odd_missing_container",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): container: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "container"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:aszuw+dL5Q3W7EjJfhjnTgisQAIPlA5Re31fmStK17w="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "c5320208-9278-4f5b-a995-0b578b5cd78e"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "{\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\"}",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:w97fvwmtb2I19Yonb4c/eOD+LFf1ml7mG9gQBkVJoiQ="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "4d5571f7-fab2-40a3-b216-547213acfe3a"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "{\"error\":\"Rate limit exceeded\",\"message\":\"Too many requests\"}",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:DZf02OXY51Wx3l+0kaWQN8kXy9yOL2HIV0Ic82eA22Q="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "031e13ae-e2f5-40df-aeb3-b1cc8813167e"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "{\"error\":\"Rate limit exceeded\",\"message\":\"Too many requests\"}",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:CcoYvLazGIjpxMPswi3jntpjCKMzL/KYDDPMqv8kNUI="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "72bbbbf5-8f92-4c41-afb5-d46f54b42453"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:CcoYvLazGIjpxMPswi3jntpjCKMzL/KYDDPMqv8kNUI="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "72bbbbf5-8f92-4c41-afb5-d46f54b42453"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:CcoYvLazGIjpxMPswi3jntpjCKMzL/KYDDPMqv8kNUI="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "72bbbbf5-8f92-4c41-afb5-d46f54b42453"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:CcoYvLazGIjpxMPswi3jntpjCKMzL/KYDDPMqv8kNUI="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "72bbbbf5-8f92-4c41-afb5-d46f54b42453"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "{\"error\":\"Internal Server Error\",\"message\":\"Boom\"}",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:5erZCwl0uDR0TJHc/2EZ9OOsRceLWd85uQHEQK1WkAc="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "ec59532a-bfb6-48de-a035-16b440d6e0de"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Blob Storage could not be read, so the request may have been carried out. Look in Azure Blob Storage before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:x8TQgIUUx+urtnlGlAEBQXHoEbKwDVWT3xLKQwJS0rs="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "fc1ef6e7-db57-4070-baa5-3c641616736f"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Blob Storage could not be read, so the request may have been carried out. Look in Azure Blob Storage before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:ZpiJdYITWN+rx6sw9UT8TN53H0t0Oc3kXbXBcfC5Rs0="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "bb6098a8-4b70-44e7-814a-a2c4b1dcd603"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Blob Storage could not be read, so the request may have been carried out. Look in Azure Blob Storage before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:cqUImxZTd8+gVhBnN7Mcg+3+0c7Tfu/8vlZ7/qLeymc="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "bbd83a78-82dc-42f1-a369-0166c2e7bc6a"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Blob Storage could not be read, so the request may have been carried out. Look in Azure Blob Storage before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:k1eVxpJaz5tTxOZ07aMbCayyvu6PCpls9tTUhgZlE+Q="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "5f7551fc-0de0-4648-9e0b-756fba1d6621"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Blob Storage could not be read, so the request may have been carried out. Look in Azure Blob Storage before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AZURE_BLOB_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "formatVersion": 1,
+  "componentId": "shopware.shopware_get_product",
+  "vendor": "shopware",
+  "vendorDisplayName": "Shopware",
+  "vendorIcon": "ShoppingCart",
+  "componentName": "shopware_get_product",
+  "displayName": "Get Product",
+  "description": "Get a product by ID from your Shopware store",
+  "icon": "ShoppingCart",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": true,
+      "summary": "The step works with the Admin API of Shopware. The connection needs a Secret Access Key.",
+      "details": "Shopware refused every request, because the connection had no access token. It now gets one for the Access Key ID and the Secret Access Key of an integration. Add the Secret Access Key to your Shopware connection. In Shopware you find both under Settings > System > Integrations. No input/output contract change.",
+      "releasedAt": "2026-12-22"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "baseUrl",
+    "pathSuffix": "/api",
+    "prependHttps": false
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/product/{productId}",
+    "pathParams": {
+      "productId": {
+        "from": "input",
+        "name": "productId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.data.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Shopware Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "productId",
+      "type": "STRING",
+      "displayName": "Product ID",
+      "required": true,
+      "default": null,
+      "info": "The ID of the product to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "name",
+      "displayName": "Name",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.name"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "productNumber",
+      "displayName": "Product Number",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.productNumber"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "price",
+      "displayName": "Price",
+      "type": "any",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.price"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "active",
+      "displayName": "Active",
+      "type": "boolean",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.active"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "description",
+      "displayName": "Description",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.description"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

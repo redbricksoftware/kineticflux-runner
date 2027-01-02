@@ -1,0 +1,399 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "03-linear-csv-filter-json",
+  "category": "linear",
+  "description": "csv-parser -> filter -> json-transform stringify",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "c1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.csv-parser",
+          "componentVersion": 3,
+          "operation": "parse",
+          "header": true,
+          "dynamicTyping": true
+        }
+      },
+      {
+        "id": "f1",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.filter",
+          "componentVersion": 2,
+          "predicates": [
+            {
+              "field": "active",
+              "operator": "eq",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "j1",
+        "type": "component",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.json-transform",
+          "componentVersion": 2,
+          "operation": "stringify",
+          "pretty": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "c1",
+        "sourceHandle": "result",
+        "target": "f1",
+        "targetHandle": "items"
+      },
+      {
+        "id": "e2",
+        "source": "f1",
+        "sourceHandle": "filtered",
+        "target": "j1",
+        "targetHandle": "data"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "c1": {
+      "data": "name,active\nAda,true\nBob,false\nGrace,true"
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "c1": {
+            "errors": [],
+            "result": [
+              {
+                "name": "Ada",
+                "active": true
+              },
+              {
+                "name": "Bob",
+                "active": false
+              },
+              {
+                "name": "Grace",
+                "active": true
+              }
+            ],
+            "rowCount": 3
+          },
+          "f1": {
+            "count": 2,
+            "excluded": [
+              {
+                "name": "Bob",
+                "active": false
+              }
+            ],
+            "filtered": [
+              {
+                "name": "Ada",
+                "active": true
+              },
+              {
+                "name": "Grace",
+                "active": true
+              }
+            ]
+          },
+          "j1": {
+            "valid": true,
+            "errors": [],
+            "result": "[{\"name\":\"Ada\",\"active\":true},{\"name\":\"Grace\",\"active\":true}]"
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "c1",
+        "componentId": "core.csv-parser",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": "name,active\nAda,true\nBob,false\nGrace,true",
+          "header": true,
+          "operation": "parse",
+          "dynamicTyping": true,
+          "componentVersion": 3
+        },
+        "outputPayload": {
+          "errors": [],
+          "result": [
+            {
+              "name": "Ada",
+              "active": true
+            },
+            {
+              "name": "Bob",
+              "active": false
+            },
+            {
+              "name": "Grace",
+              "active": true
+            }
+          ],
+          "rowCount": 3
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "f1",
+        "componentId": "core.filter",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "items": [
+            {
+              "name": "Ada",
+              "active": true
+            },
+            {
+              "name": "Bob",
+              "active": false
+            },
+            {
+              "name": "Grace",
+              "active": true
+            }
+          ],
+          "predicates": [
+            {
+              "field": "active",
+              "value": true,
+              "operator": "eq"
+            }
+          ],
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "count": 2,
+          "excluded": [
+            {
+              "name": "Bob",
+              "active": false
+            }
+          ],
+          "filtered": [
+            {
+              "name": "Ada",
+              "active": true
+            },
+            {
+              "name": "Grace",
+              "active": true
+            }
+          ]
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "j1",
+        "componentId": "core.json-transform",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": [
+            {
+              "name": "Ada",
+              "active": true
+            },
+            {
+              "name": "Grace",
+              "active": true
+            }
+          ],
+          "pretty": false,
+          "operation": "stringify",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "valid": true,
+          "errors": [],
+          "result": "[{\"name\":\"Ada\",\"active\":true},{\"name\":\"Grace\",\"active\":true}]"
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "c1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "c1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "result",
+            "rowCount",
+            "errors"
+          ],
+          "size": 127
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "f1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "f1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "filtered",
+            "excluded",
+            "count"
+          ],
+          "size": 127
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "result",
+            "valid",
+            "errors"
+          ],
+          "size": 111
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9f00f9e3-bf5d-4f24-86ea-1ad3a28f04d0",
+        "flowId": "4c2b0717-392b-45cc-99f5-2267cec6080e",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 3
+  }
+}

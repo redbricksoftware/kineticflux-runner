@@ -1,0 +1,246 @@
+{
+  "formatVersion": 1,
+  "componentId": "linkedin.linkedin_api_request",
+  "vendor": "linkedin",
+  "vendorDisplayName": "LinkedIn",
+  "vendorIcon": "Linkedin",
+  "componentName": "linkedin_api_request",
+  "displayName": "LinkedIn API Request",
+  "description": "Call any LinkedIn REST endpoint using a stored LinkedIn connection.",
+  "icon": "Globe",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "LINKEDIN_OAUTH2"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": true,
+      "summary": "Requests now use LinkedIn API version 202611 by default.",
+      "details": "LinkedIn shut down version 202405, so /rest/ requests without a LinkedIn-Version header of their own failed. Some /rest/ endpoints changed since then. Check yours against https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes. /v2/ paths such as /v2/userinfo are not affected.",
+      "releasedAt": "2026-12-21"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "LinkedIn-Version": "202611",
+    "X-Restli-Protocol-Version": "2.0.0"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.linkedin.com"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "PASSTHROUGH",
+    "pathTemplate": "/",
+    "pathParams": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": {
+      "methodInput": "method",
+      "allowedMethods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+      ],
+      "defaultMethod": "GET",
+      "pathInput": "path",
+      "queryParamsInput": "queryParams",
+      "headersInput": "headers",
+      "bodyInput": "body",
+      "raiseOnStatusInput": "raiseOnStatus",
+      "timeoutSecondsInput": "timeoutSeconds",
+      "pathCharset": "default"
+    }
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200,
+      201,
+      202,
+      204
+    ],
+    "emptyBodyPolicy": "ok-no-body",
+    "bodyProof": {
+      "kind": "status-only"
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "by-method",
+    "idempotentMethods": [
+      "GET",
+      "PUT",
+      "DELETE"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "LinkedIn Connection",
+      "required": true,
+      "default": null,
+      "info": "LinkedIn connection to use for this request.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "method",
+      "type": "DROPDOWN",
+      "displayName": "Method",
+      "required": false,
+      "default": "GET",
+      "info": "",
+      "advanced": false,
+      "options": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "name": "path",
+      "type": "STRING",
+      "displayName": "Path",
+      "required": true,
+      "default": null,
+      "info": "Path appended to https://api.linkedin.com. Must start with \"/\" and may contain letters, digits, \"-\", \"_\", \".\" and \"/\". Put filters in Query Parameters, not here.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "queryParams",
+      "type": "JSON",
+      "displayName": "Query Parameters",
+      "required": false,
+      "default": null,
+      "info": "Flat object of string query parameters, e.g. { \"limit\": \"10\" }.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "headers",
+      "type": "JSON",
+      "displayName": "Headers",
+      "required": false,
+      "default": null,
+      "info": "Extra request headers. LinkedIn authentication headers are applied automatically and always win.",
+      "advanced": true,
+      "options": null
+    },
+    {
+      "name": "body",
+      "type": "JSON",
+      "displayName": "Body",
+      "required": false,
+      "default": null,
+      "info": "Request body for non-GET methods. An object is JSON-encoded; a string is sent verbatim.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "timeoutSeconds",
+      "type": "NUMBER",
+      "displayName": "Timeout (seconds)",
+      "required": false,
+      "default": 30,
+      "info": "",
+      "advanced": true,
+      "options": null
+    },
+    {
+      "name": "raiseOnStatus",
+      "type": "BOOLEAN",
+      "displayName": "Raise on HTTP error (4xx/5xx)",
+      "required": false,
+      "default": true,
+      "info": "On by default: a non-2xx response fails the vertex with a classified connector error. Turn off to branch on the Status output instead. Server errors are auto-retried only for GET, PUT and DELETE — a failed POST or PATCH is never retried automatically, because the vendor may already have applied it.",
+      "advanced": true,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "status",
+      "displayName": "Status",
+      "type": "number",
+      "nullable": false,
+      "from": "status",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "headers",
+      "displayName": "Response Headers",
+      "type": "object",
+      "nullable": false,
+      "from": "all-headers",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "body",
+      "displayName": "Body",
+      "type": "any",
+      "nullable": true,
+      "from": "raw-body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

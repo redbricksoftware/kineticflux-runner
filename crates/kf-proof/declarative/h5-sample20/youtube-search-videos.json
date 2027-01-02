@@ -1,0 +1,271 @@
+{
+  "formatVersion": 1,
+  "componentId": "youtube.youtube_search_videos",
+  "vendor": "youtube",
+  "vendorDisplayName": "YouTube",
+  "vendorIcon": "Youtube",
+  "componentName": "youtube_search_videos",
+  "displayName": "Search Videos",
+  "description": "Search YouTube videos with closed 403 daily/moment quota remapping.",
+  "icon": "Youtube",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://www.googleapis.com/youtube/v3"
+  },
+  "signIn": {
+    "kind": "api-key-header",
+    "credentialField": "apiKey",
+    "headerName": "x-goog-api-key",
+    "prefix": ""
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/search",
+    "pathParams": {},
+    "query": {
+      "part": {
+        "from": "literal",
+        "value": "snippet"
+      },
+      "type": {
+        "from": "literal",
+        "value": "video"
+      },
+      "q": {
+        "from": "input",
+        "name": "query",
+        "default": null,
+        "omitIfEmpty": false
+      },
+      "maxResults": {
+        "from": "input",
+        "name": "maxResults",
+        "default": 10,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.items"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.error.errors[0].message",
+      "$.error.message",
+      "$.message"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": [
+      {
+        "kind": "body-array-any-in",
+        "httpStatuses": [
+          403
+        ],
+        "arrayPath": "$.error.errors",
+        "itemPath": "$.reason",
+        "values": [
+          "quotaExceeded",
+          "dailyLimitExceeded"
+        ],
+        "code": "CONNECTOR_RATE_LIMITED",
+        "retryable": false
+      },
+      {
+        "kind": "body-array-any-in",
+        "httpStatuses": [
+          403
+        ],
+        "arrayPath": "$.error.errors",
+        "itemPath": "$.reason",
+        "values": [
+          "rateLimitExceeded",
+          "userRateLimitExceeded"
+        ],
+        "code": "CONNECTOR_RATE_LIMITED",
+        "retryable": true
+      },
+      {
+        "kind": "body-array-any-in",
+        "httpStatuses": [
+          403
+        ],
+        "arrayPath": "$.error.details",
+        "itemPath": "$.reason",
+        "values": [
+          "rateLimitExceeded",
+          "userRateLimitExceeded",
+          "quotaExceeded",
+          "dailyLimitExceeded",
+          "sharingRateLimitExceeded",
+          "RATE_LIMIT_EXCEEDED"
+        ],
+        "code": "CONNECTOR_RATE_LIMITED",
+        "retryable": true
+      }
+    ]
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "YouTube Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "query",
+      "type": "STRING",
+      "displayName": "Query",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "maxResults",
+      "type": "NUMBER",
+      "displayName": "Max Results",
+      "required": false,
+      "default": 10,
+      "info": "",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "videos",
+      "displayName": "Videos",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.items"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": {
+        "videoId": {
+          "paths": [
+            "$.id.videoId"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "title": {
+          "paths": [
+            "$.snippet.title"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "description": {
+          "paths": [
+            "$.snippet.description"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "channelTitle": {
+          "paths": [
+            "$.snippet.channelTitle"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "publishedAt": {
+          "paths": [
+            "$.snippet.publishedAt"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "thumbnailUrl": {
+          "paths": [
+            "$.snippet.thumbnails.high.url",
+            "$.snippet.thumbnails.medium.url",
+            "$.snippet.thumbnails.default.url"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        }
+      }
+    },
+    {
+      "name": "totalResults",
+      "displayName": "Total Results",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.pageInfo.totalResults"
+      ],
+      "value": null,
+      "fallbackCountOf": "$.items",
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

@@ -1,0 +1,6261 @@
+[
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": [
+                "null"
+              ]
+            },
+            "p1": {
+              "type": "null"
+            }
+          }
+        },
+        "p1": {
+          "anyOf": [
+            {
+              "type": [
+                "integer"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "STRING",
+      "deprecated": null
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "number",
+      "additionalProperties": true,
+      "nullable": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER",
+      "nullable": true
+    }
+  },
+  {
+    "input": {
+      "type": "string"
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "boolean",
+        "null",
+        "number"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "BOOLEAN"
+        },
+        {
+          "type": "NUMBER"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "array",
+          "items": {
+            "type": "null"
+          },
+          "minItems": 0
+        },
+        "p1": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": [
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": []
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "anyOf": [
+          {
+            "type": "NUMBER"
+          },
+          {
+            "type": "STRING"
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "null",
+        "description": "desc-43",
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": [
+        "boolean",
+        "number",
+        "string"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "BOOLEAN"
+        },
+        {
+          "type": "NUMBER"
+        },
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "type": "NUMBER"
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "null",
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "description": "desc-15"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        "p1": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "unknownType"
+                }
+              ]
+            },
+            "p1": {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "null"
+                },
+                "p1": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p2": {
+                  "type": "unknownType",
+                  "description": "desc-15"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "p2": {
+          "type": "unknownType",
+          "description": "desc-16"
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "p1": {
+          "type": "null"
+        },
+        "p2": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "INTEGER"
+        },
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "description": "desc-2"
+                },
+                {
+                  "type": "boolean",
+                  "description": "desc-57"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p1": {
+                  "type": "number"
+                },
+                "p2": {
+                  "type": "string",
+                  "deprecated": null
+                }
+              }
+            },
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "number",
+      "nullable": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER",
+      "nullable": true
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "INTEGER"
+        },
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": [
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "desc-51"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "STRING"
+              },
+              "minItems": 0
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "STRING",
+          "description": "desc-51"
+        },
+        {
+          "nullable": true,
+          "type": "STRING",
+          "enum": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "type": "ARRAY",
+          "items": {
+            "type": "STRING"
+          },
+          "minItems": 0
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": [
+        "null",
+        "number"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        "p1": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "STRING",
+      "description": "desc-63",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING",
+      "description": "desc-63"
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "minItems": 0
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": [
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": []
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "integer",
+          "nullable": true,
+          "deprecated": null
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "type": "INTEGER",
+          "nullable": true
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "anyOf": [
+            {
+              "type": [
+                "boolean",
+                "string",
+                "null"
+              ]
+            },
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "p1": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            "minItems": 0
+          },
+          "minItems": 0
+        },
+        "p2": {
+          "type": "array",
+          "items": {
+            "type": "null"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "array",
+                "description": "desc-26"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "type": "ARRAY",
+        "description": "desc-26"
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "anyOf": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "STRING"
+        },
+        {
+          "type": "NUMBER"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "string",
+              "additionalProperties": false,
+              "deprecated": null
+            },
+            {
+              "type": "unknownType"
+            },
+            {
+              "type": "STRING",
+              "description": "desc-95"
+            }
+          ]
+        },
+        "minItems": 0
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "type": "ARRAY",
+        "items": {
+          "anyOf": [
+            {
+              "type": "STRING"
+            },
+            {
+              "type": "TYPE_UNSPECIFIED"
+            },
+            {
+              "type": "STRING",
+              "description": "desc-95"
+            }
+          ]
+        },
+        "minItems": 0
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "object"
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT"
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": [
+                "boolean",
+                "integer"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "BOOLEAN"
+            },
+            {
+              "type": "INTEGER"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "number",
+      "additionalProperties": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "description": "desc-18",
+                  "nullable": true
+                },
+                {
+                  "type": "array"
+                }
+              ]
+            },
+            "p1": {
+              "type": "array",
+              "items": {
+                "type": "STRING"
+              },
+              "minItems": 0
+            },
+            "p2": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "unknownType"
+            }
+          ]
+        }
+      }
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "nullable": true,
+          "type": "TYPE_UNSPECIFIED"
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "type": "BOOLEAN"
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "boolean",
+          "description": "desc-59"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null",
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": [
+                "null"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "array",
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "null"
+        },
+        {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": [
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": []
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "integer",
+                  "description": "desc-33",
+                  "additionalProperties": false,
+                  "deprecated": null
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "nullable": true,
+          "anyOf": [
+            {
+              "type": "OBJECT"
+            },
+            {
+              "type": "INTEGER",
+              "description": "desc-33"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "boolean",
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minItems": 0
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "type": "ARRAY",
+        "items": {
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        "minItems": 0
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "deprecated": null
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "p1": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "p0"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "nullable": true,
+          "type": "STRING"
+        },
+        "p1": {
+          "type": "ARRAY",
+          "items": {
+            "type": "STRING",
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "additionalProperties": true
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "type": "INTEGER"
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "object",
+              "additionalProperties": false,
+              "deprecated": null
+            }
+          },
+          "additionalProperties": false
+        },
+        "p1": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "STRING",
+                  "description": "desc-38"
+                },
+                {
+                  "type": "integer",
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ],
+          "additionalProperties": false
+        },
+        "p2": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "boolean",
+      "description": "desc-44"
+    },
+    "ok": true,
+    "expected": {
+      "type": "BOOLEAN",
+      "description": "desc-44"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "integer",
+      "additionalProperties": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "INTEGER"
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "anyOf": [
+              {
+                "type": "STRING",
+                "nullable": true
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "anyOf": [
+          {
+            "type": "STRING",
+            "nullable": true
+          },
+          {
+            "type": "BOOLEAN"
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "boolean"
+    },
+    "ok": true,
+    "expected": {
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "nullable": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "nullable": true
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "additionalProperties": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "object"
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT"
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "array",
+          "description": "desc-89"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "type": "ARRAY",
+          "description": "desc-89"
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "null"
+        }
+      }
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "array",
+              "items": {
+                "type": "unknownType",
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "p1": {
+              "type": [
+                "number",
+                "integer"
+              ]
+            },
+            "p2": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "p1": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p2": {
+          "type": [
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "number",
+      "additionalProperties": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "array",
+          "items": {
+            "type": "unknownType",
+            "description": "desc-64"
+          },
+          "minItems": 0
+        },
+        "p1": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": []
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "number"
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object"
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p1": {
+          "type": [
+            "null",
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "unknownType"
+            },
+            "minItems": 0
+          },
+          "minItems": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "ARRAY",
+      "items": {
+        "type": "ARRAY",
+        "items": {
+          "type": "TYPE_UNSPECIFIED"
+        },
+        "minItems": 0
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "STRING",
+                "deprecated": null
+              },
+              "minItems": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "ARRAY",
+          "items": {
+            "type": "STRING"
+          },
+          "minItems": 0
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": [
+          "integer",
+          "boolean"
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "anyOf": [
+          {
+            "type": "INTEGER"
+          },
+          {
+            "type": "BOOLEAN"
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "boolean",
+        "integer"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "BOOLEAN"
+        },
+        {
+          "type": "INTEGER"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": [
+        "number",
+        "integer",
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "NUMBER"
+        },
+        {
+          "type": "INTEGER"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "unknownType",
+          "additionalProperties": true
+        },
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "integer",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "INTEGER"
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "desc-97",
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "type": "STRING",
+        "description": "desc-97"
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "null",
+        "number"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "boolean",
+      "deprecated": null
+    },
+    "ok": true,
+    "expected": {
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "null",
+              "description": "desc-23",
+              "additionalProperties": true,
+              "nullable": true
+            },
+            "p1": {
+              "type": "string",
+              "description": "desc-2",
+              "additionalProperties": true,
+              "nullable": true
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "STRING"
+                }
+              },
+              "required": [
+                "p0"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": [
+            "string"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "deprecated": null
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "unknownType",
+                  "description": "desc-12"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p1": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "required": [
+              "p0"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "nullable": true,
+          "anyOf": [
+            {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "type": "TYPE_UNSPECIFIED",
+              "description": "desc-12"
+            },
+            {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "p1": {
+          "type": "ARRAY",
+          "items": {
+            "type": "OBJECT",
+            "properties": {
+              "p0": {
+                "type": "STRING",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "required": [
+              "p0"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "nullable": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "nullable": true
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "STRING"
+        },
+        "p1": {
+          "type": [
+            "integer",
+            "number"
+          ]
+        },
+        "p2": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "number"
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "string"
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "p1": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "unknownType",
+                  "additionalProperties": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p1": {
+                  "type": "array"
+                },
+                "p2": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "p0"
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        {
+          "type": "boolean",
+          "deprecated": null
+        },
+        {
+          "type": [
+            "boolean",
+            "number"
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "OBJECT",
+          "properties": {
+            "p0": {
+              "type": "OBJECT",
+              "properties": {
+                "p0": {
+                  "type": "STRING",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p1": {
+                  "type": "ARRAY"
+                },
+                "p2": {
+                  "type": "BOOLEAN"
+                }
+              },
+              "required": [
+                "p0"
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        {
+          "type": "BOOLEAN"
+        },
+        {
+          "anyOf": [
+            {
+              "type": "BOOLEAN"
+            },
+            {
+              "type": "NUMBER"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "boolean"
+    },
+    "ok": true,
+    "expected": {
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "STRING"
+        },
+        {
+          "type": "NUMBER"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": [
+                "number",
+                "integer"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "p1": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": [
+        "number"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "p1": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "null"
+            },
+            "p1": {
+              "type": "null"
+            },
+            "p2": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "additionalProperties": false,
+                  "deprecated": null
+                },
+                {
+                  "type": "STRING",
+                  "deprecated": null
+                },
+                {
+                  "type": "boolean",
+                  "additionalProperties": true
+                }
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ],
+          "additionalProperties": false
+        },
+        "p2": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "p1": {
+              "type": "unknownType",
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        {
+          "type": "object",
+          "deprecated": null
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "OBJECT",
+          "properties": {
+            "p0": {
+              "nullable": true,
+              "anyOf": [
+                {
+                  "type": "STRING",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "STRING",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "p1": {
+              "type": "TYPE_UNSPECIFIED"
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        {
+          "type": "OBJECT"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "boolean"
+              },
+              "minItems": 0
+            },
+            {
+              "type": [
+                "boolean"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "additionalProperties": false
+                },
+                "p1": {
+                  "type": "boolean",
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "p0"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "p1": {
+          "type": [
+            "number",
+            "integer"
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "ARRAY",
+              "items": {
+                "type": "BOOLEAN"
+              },
+              "minItems": 0
+            },
+            {
+              "type": "BOOLEAN"
+            },
+            {
+              "type": "OBJECT",
+              "properties": {
+                "p0": {
+                  "type": "STRING"
+                },
+                "p1": {
+                  "type": "BOOLEAN"
+                }
+              },
+              "required": [
+                "p0"
+              ]
+            }
+          ]
+        },
+        "p1": {
+          "anyOf": [
+            {
+              "type": "NUMBER"
+            },
+            {
+              "type": "INTEGER"
+            }
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "number",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "NUMBER"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "boolean",
+        "string"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "BOOLEAN"
+        },
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "number",
+              "description": "desc-33",
+              "deprecated": null
+            },
+            "p1": {
+              "anyOf": [
+                {
+                  "type": "unknownType"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "p2": {
+              "type": "unknownType",
+              "description": "desc-11"
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "type": "NUMBER",
+          "description": "desc-33"
+        },
+        "p1": {
+          "nullable": true,
+          "type": "TYPE_UNSPECIFIED"
+        },
+        "p2": {
+          "type": "TYPE_UNSPECIFIED",
+          "description": "desc-11"
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "integer"
+    },
+    "ok": true,
+    "expected": {
+      "type": "INTEGER"
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              },
+              "required": [
+                "p0"
+              ],
+              "additionalProperties": false
+            },
+            "p1": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "type": "OBJECT",
+          "properties": {
+            "p0": {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        "p1": {
+          "type": "ARRAY",
+          "items": {
+            "type": "STRING",
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "STRING"
+        },
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "array",
+                "deprecated": null
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "anyOf": [
+          {
+            "type": "STRING",
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "type": "ARRAY"
+          },
+          {
+            "type": "STRING"
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": [
+        "integer",
+        "string",
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "INTEGER"
+        },
+        {
+          "type": "STRING"
+        },
+        {
+          "type": "BOOLEAN"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "STRING"
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "anyOf": [
+          {
+            "type": "STRING",
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "type": "NUMBER"
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "STRING"
+        },
+        "p1": {
+          "anyOf": [
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "deprecated": null
+                },
+                {
+                  "type": "object",
+                  "description": "desc-2",
+                  "nullable": true,
+                  "deprecated": null
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "p2": {
+          "type": "number",
+          "description": "desc-9"
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "anyOf": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "description": "desc-69",
+              "deprecated": null
+            },
+            "minItems": 0
+          },
+          {
+            "type": [
+              "string"
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            "minItems": 0
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "anyOf": [
+          {
+            "type": "ARRAY",
+            "items": {
+              "type": "INTEGER",
+              "description": "desc-69"
+            },
+            "minItems": 0
+          },
+          {
+            "type": "STRING"
+          },
+          {
+            "type": "ARRAY",
+            "items": {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            "minItems": 0
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object"
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT"
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        "p1": {
+          "type": [
+            "integer",
+            "boolean"
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "type": "ARRAY",
+          "items": {
+            "nullable": true,
+            "anyOf": [
+              {
+                "type": "OBJECT"
+              },
+              {
+                "type": "INTEGER"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        "p1": {
+          "anyOf": [
+            {
+              "type": "INTEGER"
+            },
+            {
+              "type": "BOOLEAN"
+            }
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "integer",
+        "null",
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "INTEGER"
+        },
+        {
+          "type": "BOOLEAN"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p1": {
+                  "type": "object",
+                  "description": "desc-25",
+                  "nullable": true
+                },
+                "p2": {
+                  "type": "string",
+                  "additionalProperties": false,
+                  "nullable": true
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "unknownType"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "unknownType"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "nullable": true,
+          "type": "STRING"
+        },
+        {
+          "type": "OBJECT",
+          "properties": {
+            "p0": {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            "p1": {
+              "type": "OBJECT",
+              "description": "desc-25",
+              "nullable": true
+            },
+            "p2": {
+              "type": "STRING",
+              "nullable": true
+            }
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "type": "TYPE_UNSPECIFIED"
+            },
+            {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "type": "TYPE_UNSPECIFIED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 0
+        },
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "STRING",
+              "description": "desc-4",
+              "deprecated": null
+            },
+            "minItems": 0
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "type": "ARRAY",
+          "items": {
+            "type": "ARRAY",
+            "items": {
+              "type": "STRING",
+              "description": "desc-4"
+            },
+            "minItems": 0
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "integer",
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "INTEGER"
+        },
+        {
+          "type": "BOOLEAN"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p1": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "null"
+          },
+          "minItems": 0
+        },
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "STRING",
+      "anyOf": [
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "p1": {
+          "type": [
+            "null"
+          ]
+        }
+      }
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": [
+              "boolean",
+              "null",
+              "number"
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "ARRAY",
+          "items": {
+            "nullable": true,
+            "anyOf": [
+              {
+                "type": "BOOLEAN"
+              },
+              {
+                "type": "NUMBER"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "ARRAY",
+          "items": {
+            "nullable": true,
+            "type": "INTEGER"
+          },
+          "minItems": 0
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "null",
+      "nullable": true,
+      "deprecated": null
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "integer",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "INTEGER"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "STRING"
+        },
+        {
+          "type": "INTEGER"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "null"
+            },
+            "p1": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "p2": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "p1": {
+              "type": [
+                "number"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p1": {
+                  "type": "array"
+                },
+                "p2": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "p0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "ARRAY",
+          "items": {
+            "nullable": true,
+            "type": "STRING",
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "OBJECT",
+          "properties": {
+            "p0": {
+              "nullable": true,
+              "type": "BOOLEAN"
+            },
+            "p1": {
+              "type": "NUMBER"
+            }
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "type": "NUMBER"
+            },
+            {
+              "nullable": true,
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "type": "OBJECT",
+              "properties": {
+                "p0": {
+                  "type": "STRING",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p1": {
+                  "type": "ARRAY"
+                },
+                "p2": {
+                  "type": "OBJECT",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "p0"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "null"
+        },
+        "p1": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": [
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "null",
+                  "additionalProperties": true
+                },
+                {
+                  "type": "number",
+                  "description": "desc-21",
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "description": "desc-77",
+                  "nullable": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "nullable": true,
+          "anyOf": [
+            {
+              "nullable": true,
+              "anyOf": [
+                {
+                  "type": "NUMBER",
+                  "description": "desc-21"
+                }
+              ]
+            },
+            {
+              "nullable": true,
+              "type": "OBJECT",
+              "description": "desc-77"
+            }
+          ]
+        },
+        {
+          "nullable": true,
+          "anyOf": [
+            {
+              "type": "STRING"
+            },
+            {
+              "type": "INTEGER"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "STRING",
+      "anyOf": [
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "unknownType",
+      "additionalProperties": true,
+      "deprecated": null
+    },
+    "ok": true,
+    "expected": {
+      "type": "TYPE_UNSPECIFIED"
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT"
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "p1": {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "p2": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "array",
+              "items": {
+                "type": "boolean",
+                "description": "desc-13"
+              },
+              "minItems": 0
+            },
+            "p1": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "p2": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "p0"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "anyOf": [
+          {
+            "type": "STRING",
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "type": "STRING",
+            "enum": [
+              "a",
+              "b"
+            ]
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "OBJECT",
+          "properties": {
+            "p0": {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "null",
+          "integer"
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "anyOf": [
+          {
+            "type": "NUMBER"
+          },
+          {
+            "type": "INTEGER"
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "null"
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": [
+          "integer"
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "type": "INTEGER"
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "null"
+        },
+        "p1": {
+          "type": "unknownType",
+          "nullable": true
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": [
+            "integer"
+          ]
+        },
+        "p1": {
+          "type": [
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "type": "INTEGER"
+        },
+        "p1": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "integer"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "INTEGER"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "BOOLEAN"
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "null"
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "STRING",
+              "description": "desc-48",
+              "additionalProperties": true
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "number",
+                  "deprecated": null
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "null",
+              "description": "desc-21"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "desc-85"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "STRING",
+      "description": "desc-85"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "STRING",
+      "anyOf": [
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "anyOf": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "nullable": true
+            },
+            "minItems": 0
+          },
+          "minItems": 0
+        },
+        {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "anyOf": [
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "p1": {
+              "type": [
+                "number",
+                "null",
+                "string"
+              ]
+            },
+            "p2": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "description": "desc-26"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "required": [
+              "p0"
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            "minItems": 0
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "anyOf": [
+          {
+            "type": "OBJECT",
+            "properties": {
+              "p0": {
+                "type": "STRING",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "required": [
+              "p0"
+            ]
+          },
+          {
+            "type": "ARRAY",
+            "items": {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            "minItems": 0
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "description": "desc-24",
+                "deprecated": null
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "unknownType",
+            "description": "desc-54",
+            "nullable": true
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "nullable": true,
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "BOOLEAN",
+                "description": "desc-24"
+              },
+              {
+                "type": "BOOLEAN"
+              },
+              {
+                "type": "STRING",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TYPE_UNSPECIFIED",
+            "description": "desc-54",
+            "nullable": true
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "null"
+      },
+      "minItems": 0
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "nullable": true
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "nullable": true
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "STRING",
+          "description": "desc-21",
+          "deprecated": null
+        },
+        {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "STRING",
+              "description": "desc-64"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": [
+            "boolean",
+            "integer"
+          ]
+        },
+        "p1": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "desc-36"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "p1": {
+                  "type": "number",
+                  "deprecated": null
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p2": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "unknownType"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "TYPE_UNSPECIFIED"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": []
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "unknownType",
+          "deprecated": null
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "type": "TYPE_UNSPECIFIED"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "string"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "string",
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type and anyOf cannot be both populated."
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "string",
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "STRING"
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "array",
+                  "description": "desc-79",
+                  "deprecated": null
+                },
+                "p1": {
+                  "type": "STRING",
+                  "description": "desc-65",
+                  "nullable": true
+                },
+                "p2": {
+                  "type": "unknownType",
+                  "description": "desc-66",
+                  "deprecated": null
+                }
+              },
+              "required": [
+                "p0"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "number",
+                  "description": "desc-20"
+                }
+              ]
+            }
+          ]
+        },
+        "p1": {
+          "type": "boolean"
+        },
+        "p2": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "description": "desc-48"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "unknownType",
+                  "description": "desc-83"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": true,
+    "expected": {
+      "type": "OBJECT",
+      "properties": {
+        "p0": {
+          "anyOf": [
+            {
+              "type": "OBJECT",
+              "properties": {
+                "p0": {
+                  "type": "ARRAY",
+                  "description": "desc-79"
+                },
+                "p1": {
+                  "type": "STRING",
+                  "description": "desc-65",
+                  "nullable": true
+                },
+                "p2": {
+                  "type": "TYPE_UNSPECIFIED",
+                  "description": "desc-66"
+                }
+              },
+              "required": [
+                "p0"
+              ]
+            },
+            {
+              "nullable": true,
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "nullable": true,
+              "type": "NUMBER",
+              "description": "desc-20"
+            }
+          ]
+        },
+        "p1": {
+          "type": "BOOLEAN"
+        },
+        "p2": {
+          "nullable": true,
+          "anyOf": [
+            {
+              "type": "ARRAY",
+              "description": "desc-48"
+            },
+            {
+              "type": "STRING",
+              "enum": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "type": "TYPE_UNSPECIFIED",
+              "description": "desc-83"
+            }
+          ]
+        }
+      },
+      "required": [
+        "p0"
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "integer"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "INTEGER"
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": "STRING",
+          "description": "desc-5"
+        },
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "null",
+              "additionalProperties": false
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": [
+        "null"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": []
+    }
+  },
+  {
+    "input": {
+      "type": "null"
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": "null",
+      "description": "desc-75",
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  },
+  {
+    "input": {
+      "type": [
+        "integer"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "type": "INTEGER"
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "integer",
+        "null",
+        "boolean"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "type": "INTEGER"
+        },
+        {
+          "type": "BOOLEAN"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "unknownType"
+      },
+      "minItems": 0
+    },
+    "ok": true,
+    "expected": {
+      "type": "ARRAY",
+      "items": {
+        "type": "TYPE_UNSPECIFIED"
+      },
+      "minItems": 0
+    }
+  },
+  {
+    "input": {
+      "anyOf": [
+        {
+          "type": [
+            "number",
+            "integer"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "nullable": true,
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "NUMBER"
+            },
+            {
+              "type": "INTEGER"
+            }
+          ]
+        },
+        {
+          "type": "ARRAY",
+          "items": {
+            "nullable": true,
+            "anyOf": [
+              {
+                "type": "STRING",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "STRING",
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "ok": true,
+    "expected": {
+      "anyOf": [
+        {
+          "type": "INTEGER"
+        },
+        {
+          "type": "STRING"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "type": "object",
+      "properties": {
+        "p0": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "null"
+            },
+            "p1": {
+              "type": "object",
+              "properties": {
+                "p0": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "p1": {
+                  "type": "STRING",
+                  "additionalProperties": true
+                },
+                "p2": {
+                  "type": "unknownType"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "p1": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "p0"
+      ],
+      "additionalProperties": false
+    },
+    "ok": false,
+    "error": "type: null can not be the only possible type for the field."
+  }
+]

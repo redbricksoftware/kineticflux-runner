@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.sms-send",
+  "vendor": "core",
+  "componentName": "sms-send",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "provider",
+      "twilioCredential",
+      "awsSnsCredential",
+      "to",
+      "from",
+      "body",
+      "statusCallback"
+    ],
+    "fields": {
+      "provider": {
+        "kind": "enum",
+        "values": [
+          "twilio",
+          "aws-sns"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"twilio\"|\"aws-sns\""
+        }
+      },
+      "twilioCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "awsSnsCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "to": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "from": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "body": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 1600,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=1600 characters"
+        }
+      },
+      "statusCallback": {
+        "kind": "string",
+        "optional": true,
+        "format": "url",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid URL"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "statusCallback",
+      "canonical": "blankIsMissing (empty string -> undefined)",
+      "source": "src/connectors/_blankText.ts:28"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "componentId": "smartsheet.smartsheet_add_rows",
+  "vendor": "smartsheet",
+  "componentName": "smartsheet_add_rows",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "sheetId",
+      "rows"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "sheetId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "rows": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "toTop",
+            "toBottom",
+            "cells"
+          ],
+          "fields": {
+            "toTop": {
+              "kind": "boolean",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected boolean, received <type>"
+              }
+            },
+            "toBottom": {
+              "kind": "boolean",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected boolean, received <type>"
+              }
+            },
+            "cells": {
+              "kind": "array",
+              "element": {
+                "kind": "object",
+                "unknownFields": "strip",
+                "fieldOrder": [
+                  "columnId",
+                  "value"
+                ],
+                "fields": {
+                  "columnId": {
+                    "kind": "string",
+                    "minLength": 1,
+                    "errors": {
+                      "type": "Invalid input: expected string, received <type>",
+                      "minLength": "Too small: expected string to have >=1 characters"
+                    }
+                  },
+                  "value": {
+                    "kind": "unknown"
+                  }
+                },
+                "errors": {
+                  "type": "Invalid input: expected object, received <type>"
+                }
+              },
+              "errors": {
+                "type": "Invalid input: expected array, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

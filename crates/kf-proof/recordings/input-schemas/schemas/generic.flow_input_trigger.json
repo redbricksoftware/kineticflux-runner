@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "componentId": "generic.flow_input_trigger",
+  "vendor": "generic",
+  "componentName": "flow_input_trigger",
+  "version": 1,
+  "kind": "TRIGGER",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "passthrough",
+    "fieldOrder": [],
+    "fields": {},
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

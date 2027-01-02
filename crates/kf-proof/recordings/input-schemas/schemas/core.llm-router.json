@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.llm-router",
+  "vendor": "core",
+  "componentName": "llm-router",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "llm",
+      "inputText",
+      "categories",
+      "systemPromptTemplate"
+    ],
+    "fields": {
+      "llm": {
+        "kind": "any"
+      },
+      "inputText": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "categories": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "name",
+            "description"
+          ],
+          "fields": {
+            "name": {
+              "kind": "string",
+              "minLength": 1,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>",
+                "minLength": "Too small: expected string to have >=1 characters"
+              }
+            },
+            "description": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 2,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "categories must contain at least 2 entries"
+        }
+      },
+      "systemPromptTemplate": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

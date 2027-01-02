@@ -1,0 +1,131 @@
+name: Image
+
+# Build the container image for both processors, try it, and publish it under the given tags.
+# The Linux archives of a release are taken out of the same build.
+
+on:
+  workflow_call:
+    inputs:
+      tags:
+        description: Tags of the image, with spaces between them.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/redbricksoftware/kineticflux-runner
+
+jobs:
+  build:
+    name: build (${{ matrix.platform }})
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - platform: linux-x64
+            runs-on: ubuntu-24.04
+          - platform: linux-arm64
+            runs-on: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 120
+    env:
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
+      - uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772 # v3.4.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Image, for the check below
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
+        with:
+          context: .
+          load: true
+          tags: kineticflux-runner:check
+      - name: Every mode starts, images and PDFs work
+        run: |
+          for mode in worker probe triggers agent reaper; do
+            docker run --rm kineticflux-runner:check "$mode" --help >/dev/null
+          done
+          test "$(docker run --rm --entrypoint id kineticflux-runner:check -u)" = 1000
+          ./tools/check-package.py docker run --rm -i \
+            -e "KF_PDFIUM_LIB_PATH=/app/vendor/pdfium/$PLATFORM/lib" \
+            --entrypoint /app/bin/kf-native-helper kineticflux-runner:check
+      - name: The health check tells well from unwell
+        run: |
+          docker run -d --name probe -e PROBE_INTERNAL_TOKEN="$(openssl rand -hex 32)" kineticflux-runner:check probe
+          docker run -d --name nothing --entrypoint sleep kineticflux-runner:check 60
+          if docker exec nothing /app/bin/kf-worker healthcheck; then
+            echo "The health check is content although no mode runs."
+            exit 1
+          fi
+          for _ in $(seq 20); do
+            docker exec probe /app/bin/kf-worker healthcheck && exit 0
+            sleep 1
+          done
+          docker logs probe
+          exit 1
+      - name: Archive
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
+        with:
+          context: .
+          target: package
+          outputs: type=local,dest=kineticflux-runner
+      - run: tar -czf "kineticflux-runner-$PLATFORM.tar.gz" kineticflux-runner
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: archive-${{ matrix.platform }}
+          path: kineticflux-runner-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
+      - name: Publish this half, without a tag
+        id: push
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
+        with:
+          context: .
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+      - name: Note its digest
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: mkdir digests && touch "digests/${DIGEST#sha256:}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: digest-${{ matrix.platform }}
+          path: digests/*
+          if-no-files-found: error
+
+  tag:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: digest-*
+          merge-multiple: true
+          path: digests
+      - uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
+      - uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772 # v3.4.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Join both halves under the tags
+        working-directory: digests
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          arguments=()
+          for tag in $TAGS; do arguments+=(--tag "$IMAGE:$tag"); done
+          for digest in *; do arguments+=("$IMAGE@sha256:$digest"); done
+          docker buildx imagetools create "${arguments[@]}"
+          docker buildx imagetools inspect "$IMAGE:${TAGS%% *}"

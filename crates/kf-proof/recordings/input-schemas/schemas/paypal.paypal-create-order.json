@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "componentId": "paypal.paypal-create-order",
+  "vendor": "paypal",
+  "componentName": "paypal-create-order",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "amount",
+      "currencyCode",
+      "intent"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "amount": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "currencyCode": {
+        "kind": "string",
+        "exactLength": 3,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "exactLength": "Too small/big: expected string to have 3 characters"
+        }
+      },
+      "intent": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "CAPTURE",
+          "AUTHORIZE"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"CAPTURE\"|\"AUTHORIZE\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

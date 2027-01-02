@@ -1,0 +1,169 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "24-unhandled-error-fails-run",
+  "category": "error",
+  "description": "Unhandled JSON parse error fails the run",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "j1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.json-transform",
+          "componentVersion": 2,
+          "operation": "parse"
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "j1": {
+      "data": "{not valid json"
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {}
+      },
+      "error": {
+        "code": "ENGINE_VERTEX_FAILED",
+        "type": "EngineError",
+        "details": {
+          "vertexId": "j1",
+          "componentType": "core.json-transform"
+        },
+        "message": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "retryable": false,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "j1",
+        "componentId": "core.json-transform",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": "{not valid json",
+          "operation": "parse",
+          "componentVersion": 2
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "ENGINE_VERTEX_FAILED",
+          "message": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "errorType": "EngineError",
+          "retryable": false,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "j1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "EngineError",
+          "code": "ENGINE_VERTEX_FAILED",
+          "message": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "retryable": false,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "70d3fb13-3d01-4518-ba82-80a13cdfbd6b",
+        "flowId": "f8e97eae-3d41-471e-a973-e8eef77e3485",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 1
+  }
+}

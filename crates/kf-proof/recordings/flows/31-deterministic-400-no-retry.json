@@ -1,0 +1,179 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "31-deterministic-400-no-retry",
+  "category": "retry",
+  "description": "Deterministic 400 error does NOT trigger run-level autoRetry",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "runConfig": {
+    "autoRetry": true,
+    "maxRetries": 3
+  },
+  "vendorAnswers": [
+    {
+      "status": 400,
+      "json": {
+        "err": "bad request"
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "h1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/bad",
+          "maxAttempts": 1
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 1,
+      "maxRetries": 3,
+      "autoRetry": true,
+      "result": {
+        "outputs": {}
+      },
+      "error": {
+        "code": "CONNECTOR_API_ERROR",
+        "type": "EngineError",
+        "details": {
+          "vertexId": "h1",
+          "componentType": "kineticflux.http_request"
+        },
+        "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+        "retryable": false,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/bad",
+          "method": "GET",
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+          "errorType": "EngineError",
+          "retryable": false,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "EngineError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+          "retryable": false,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [
+      {
+        "method": "GET",
+        "path": "/bad",
+        "headers": [],
+        "body": ""
+      }
+    ],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 1
+  }
+}

@@ -1,0 +1,4497 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "core",
+  "component": "kineticflux.agent",
+  "version": 5,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "openai_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"What is the weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpudWxsLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfMSIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In19XX0sImZpbmlzaF9yZWFzb24iOiJ0b29sX2NhbGxzIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo1MCwiY29tcGxldGlvbl90b2tlbnMiOjIwfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjaXR5IjoiQmVybGluIiwidGVtcEMiOjE4LCJza3kiOiJjbGVhciJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSXQgaXMgMThDIGFuZCBjbGVhciBpbiBCZXJsaW4uIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo4MCwiY29tcGxldGlvbl90b2tlbnMiOjEyfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXaGF0IGlzIHRoZSB3ZWF0aGVyPyJ9XSwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fV19"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXaGF0IGlzIHRoZSB3ZWF0aGVyPyJ9LHsicm9sZSI6ImFzc2lzdGFudCIsInRvb2xfY2FsbHMiOlt7ImlkIjoiY2FsbF8xIiwidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJndW1lbnRzIjoie30ifX1dfSx7InJvbGUiOiJ0b29sIiwidG9vbF9jYWxsX2lkIjoiY2FsbF8xIiwiY29udGVudCI6IntcImNpdHlcIjpcIkJlcmxpblwiLFwidGVtcENcIjoxOCxcInNreVwiOlwiY2xlYXJcIn0ifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 130,
+          "outputTokens": 32,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_1",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_1",
+          "output": "{\"city\":\"Berlin\",\"tempC\":18,\"sky\":\"clear\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 18C and clear in Berlin."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 18C and clear in Berlin.\"}"
+      }
+    },
+    {
+      "name": "anthropic_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather now?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-20241022",
+        "anthropicCredential": "01950000-0000-7000-8000-000000000102"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Im1zZ19yZWNfMSIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsIm1vZGVsIjoiY2xhdWRlLTMtNS1zb25uZXQtMjAyNDEwMjIiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbF91c2UiLCJpZCI6InRvb2x1XzEiLCJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJpbnB1dCI6e319XSwic3RvcF9yZWFzb24iOiJ0b29sX3VzZSIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6NjAsIm91dHB1dF90b2tlbnMiOjE4LCJjYWNoZV9jcmVhdGlvbl9pbnB1dF90b2tlbnMiOjQwfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjaXR5IjoiUGFyaXMiLCJ0ZW1wQyI6MjEsInNreSI6InN1bm55In0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Im1zZ19yZWNfMSIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsIm1vZGVsIjoiY2xhdWRlLTMtNS1zb25uZXQtMjAyNDEwMjIiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJQYXJpcyBpcyAyMUMgYW5kIHN1bm55LiJ9XSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MzUsIm91dHB1dF90b2tlbnMiOjEwLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6NDB9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IldlYXRoZXIgbm93PyJ9XSwidG9vbHMiOlt7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwiaW5wdXRfc2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX1dLCJzeXN0ZW0iOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiIsImNhY2hlX2NvbnRyb2wiOnsidHlwZSI6ImVwaGVtZXJhbCJ9fV0sImNhY2hlX2NvbnRyb2wiOnsidHlwZSI6ImVwaGVtZXJhbCJ9fQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IldlYXRoZXIgbm93PyJ9LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0b29sX3VzZSIsImlkIjoidG9vbHVfMSIsIm5hbWUiOiJnZXRfd2VhdGhlciIsImlucHV0Ijp7fX1dfSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6W3sidHlwZSI6InRvb2xfcmVzdWx0IiwidG9vbF91c2VfaWQiOiJ0b29sdV8xIiwiY29udGVudCI6IntcImNpdHlcIjpcIlBhcmlzXCIsXCJ0ZW1wQ1wiOjIxLFwic2t5XCI6XCJzdW5ueVwifSJ9XX1dLCJ0b29scyI6W3sibmFtZSI6ImdldF93ZWF0aGVyIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHdlYXRoZXIiLCJpbnB1dF9zY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fV0sInN5c3RlbSI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIiwiY2FjaGVfY29udHJvbCI6eyJ0eXBlIjoiZXBoZW1lcmFsIn19XSwiY2FjaGVfY29udHJvbCI6eyJ0eXBlIjoiZXBoZW1lcmFsIn19"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 95,
+          "outputTokens": 28,
+          "cacheCreationTokens": 40,
+          "cacheReadTokens": 40,
+          "provider": "anthropic",
+          "model": "claude-3-5-sonnet-20241022"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "toolu_1",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "toolu_1",
+          "output": "{\"city\":\"Paris\",\"tempC\":21,\"sky\":\"sunny\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "Paris is 21C and sunny."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"Paris is 21C and sunny.\"}"
+      }
+    },
+    {
+      "name": "openai_tool_500_recovered",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather now?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpudWxsLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfZXJyIiwidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJndW1lbnRzIjoie30ifX1dfSwiZmluaXNoX3JlYXNvbiI6InRvb2xfY2FsbHMifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjQ1LCJjb21wbGV0aW9uX3Rva2VucyI6MTV9fQ=="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6InVwc3RyZWFtIGRvd24ifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiV2VhdGhlciBzZXJ2aWNlIGlzIHRlbXBvcmFyaWx5IHVuYXZhaWxhYmxlLiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NzUsImNvbXBsZXRpb25fdG9rZW5zIjo5fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyIG5vdz8ifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyIG5vdz8ifSx7InJvbGUiOiJhc3Npc3RhbnQiLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfZXJyIiwidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJndW1lbnRzIjoie30ifX1dfSx7InJvbGUiOiJ0b29sIiwidG9vbF9jYWxsX2lkIjoiY2FsbF9lcnIiLCJjb250ZW50IjoiSFRUUCA1MDA6IHtcImVycm9yXCI6XCJ1cHN0cmVhbSBkb3duXCJ9In1dLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHdlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 120,
+          "outputTokens": 24,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_err",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_err",
+          "isError": true,
+          "output": "HTTP 500: {\"error\":\"upstream down\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "error",
+          "reason": "tool-error",
+          "message": "HTTP 500: {\"error\":\"upstream down\"}"
+        },
+        {
+          "type": "text-delta",
+          "text": "Weather service is temporarily unavailable."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"Weather service is temporarily unavailable.\"}"
+      }
+    },
+    {
+      "name": "openai_chunked_stream",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Say hi\",\"maxIterations\":3,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyChunksBase64": [
+            "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncA==",
+            "dC00by1taW5pIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJIaSB0aGVyZQ==",
+            "ISJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTIsImNvbXBsZXRpb25fdG9rZW5zIjo0fX0="
+          ]
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJTYXkgaGkifV19"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 12,
+          "outputTokens": 4,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "text-delta",
+          "text": "Hi there!"
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"Hi there!\"}"
+      }
+    },
+    {
+      "name": "openai_stream_drop_midway",
+      "kind": "vendor error",
+      "inputs": "{\"input\":\"Say hi\",\"maxIterations\":3,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyChunksBase64": [
+            "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncA==",
+            "dC00by1taW5pIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJIaSB0aGVyZQ=="
+          ],
+          "dropMidway": true
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJTYXkgaGkifV19"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_CLIENT_ERROR",
+          "message": "Premature close",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "openai_429",
+      "kind": "vendor error",
+      "inputs": "{\"input\":\"Say hi\",\"maxIterations\":3,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJtZXNzYWdlIjoicmF0ZSBsaW1pdCJ9fQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJtZXNzYWdlIjoicmF0ZSBsaW1pdCJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJTYXkgaGkifV19"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "1"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJTYXkgaGkifV19"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_RATE_LIMITED",
+          "message": "429 rate limit",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null,
+          "statusCode": 429
+        }
+      }
+    },
+    {
+      "name": "anthropic_500",
+      "kind": "vendor error",
+      "inputs": "{\"input\":\"Say hi\",\"maxIterations\":3,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-20241022",
+        "anthropicCredential": "01950000-0000-7000-8000-000000000102"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0eXBlIjoiZXJyb3IiLCJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6ImludGVybmFsIGVycm9yIn19"
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0eXBlIjoiZXJyb3IiLCJlcnJvciI6eyJ0eXBlIjoiYXBpX2Vycm9yIiwibWVzc2FnZSI6ImludGVybmFsIGVycm9yIn19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IlNheSBoaSJ9XSwic3lzdGVtIjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJZb3UgYXJlIGEgaGVscGZ1bCBhc3Npc3RhbnQgdGhhdCBjYW4gdXNlIHRvb2xzIHRvIGFjY29tcGxpc2ggdGFza3MuXG5Vc2UgdGhlIHRvb2xzIHByb3ZpZGVkIHRvIGdhdGhlciBpbmZvcm1hdGlvbiBvciBwZXJmb3JtIGFjdGlvbnMgYXMgbmVlZGVkLlxuV2hlbiB5b3UgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdG8gYW5zd2VyIHRoZSB1c2VyJ3MgcmVxdWVzdCwgcmVzcG9uZCBkaXJlY3RseS4iLCJjYWNoZV9jb250cm9sIjp7InR5cGUiOiJlcGhlbWVyYWwifX1dfQ=="
+        },
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "1"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IlNheSBoaSJ9XSwic3lzdGVtIjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJZb3UgYXJlIGEgaGVscGZ1bCBhc3Npc3RhbnQgdGhhdCBjYW4gdXNlIHRvb2xzIHRvIGFjY29tcGxpc2ggdGFza3MuXG5Vc2UgdGhlIHRvb2xzIHByb3ZpZGVkIHRvIGdhdGhlciBpbmZvcm1hdGlvbiBvciBwZXJmb3JtIGFjdGlvbnMgYXMgbmVlZGVkLlxuV2hlbiB5b3UgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdG8gYW5zd2VyIHRoZSB1c2VyJ3MgcmVxdWVzdCwgcmVzcG9uZCBkaXJlY3RseS4iLCJjYWNoZV9jb250cm9sIjp7InR5cGUiOiJlcGhlbWVyYWwifX1dfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "anthropic",
+          "model": "claude-3-5-sonnet-20241022"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_PROVIDER_ERROR",
+          "message": "500 internal error (path: /v1/messages, type: api_error)",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null,
+          "statusCode": 500
+        }
+      }
+    },
+    {
+      "name": "anthropic_refusal",
+      "kind": "vendor error",
+      "inputs": "{\"input\":\"Refuse me\",\"maxIterations\":3,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-20241022",
+        "anthropicCredential": "01950000-0000-7000-8000-000000000102"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6Im1zZ19yZWNfMSIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsIm1vZGVsIjoiY2xhdWRlLTMtNS1zb25uZXQtMjAyNDEwMjIiLCJjb250ZW50IjpbXSwic3RvcF9yZWFzb24iOiJyZWZ1c2FsIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoxOCwib3V0cHV0X3Rva2VucyI6MH0sInN0b3BfZGV0YWlscyI6eyJjYXRlZ29yeSI6ImJpbyJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "anthropic-version",
+              "2026-10-21"
+            ],
+            [
+              "authorization",
+              "Bearer inv-anthropic-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "Anthropic/JS 1.25.0"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "1.25.0"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ],
+            [
+              "x-stainless-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImNsYXVkZS0zLTUtc29ubmV0LTIwMjQxMDIyIiwibWF4X3Rva2VucyI6NDA5NiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IlJlZnVzZSBtZSJ9XSwic3lzdGVtIjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJZb3UgYXJlIGEgaGVscGZ1bCBhc3Npc3RhbnQgdGhhdCBjYW4gdXNlIHRvb2xzIHRvIGFjY29tcGxpc2ggdGFza3MuXG5Vc2UgdGhlIHRvb2xzIHByb3ZpZGVkIHRvIGdhdGhlciBpbmZvcm1hdGlvbiBvciBwZXJmb3JtIGFjdGlvbnMgYXMgbmVlZGVkLlxuV2hlbiB5b3UgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdG8gYW5zd2VyIHRoZSB1c2VyJ3MgcmVxdWVzdCwgcmVzcG9uZCBkaXJlY3RseS4iLCJjYWNoZV9jb250cm9sIjp7InR5cGUiOiJlcGhlbWVyYWwifX1dfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 18,
+          "outputTokens": 0,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "anthropic",
+          "model": "claude-3-5-sonnet-20241022"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "LlmClientError",
+          "code": "LLM_REFUSED",
+          "message": "Claude declined to answer this request (bio). Change the prompt or the input and run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null,
+          "usage": {
+            "inputTokens": 18,
+            "outputTokens": 0,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "openai_truncated",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Long answer\",\"maxIterations\":3,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoidHJ1bmNhdGVkIG91dHB1dCJ9LCJmaW5pc2hfcmVhc29uIjoibGVuZ3RoIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoyMCwiY29tcGxldGlvbl90b2tlbnMiOjE2fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJMb25nIGFuc3dlciJ9XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 20,
+          "outputTokens": 16,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "text-delta",
+          "text": "truncated output"
+        }
+      ],
+      "logs": [
+        {
+          "level": "warn",
+          "message": "The answer was cut off at the output token limit. Raise \"Max Tokens\" on the Language Model step."
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"truncated output\"}"
+      }
+    },
+    {
+      "name": "openai_max_iterations_partial_usage",
+      "kind": "vendor error",
+      "inputs": "{\"input\":\"Loop forever\",\"maxIterations\":1,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpudWxsLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfbG9vcCIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In19XX0sImZpbmlzaF9yZWFzb24iOiJ0b29sX2NhbGxzIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo0MCwiY29tcGxldGlvbl90b2tlbnMiOjE1fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjaXR5IjoiT3NsbyIsInRlbXBDIjo1fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJMb29wIGZvcmV2ZXIifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 40,
+          "outputTokens": 15,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_loop",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_loop",
+          "output": "{\"city\":\"Oslo\",\"tempC\":5}",
+          "durationMs": 0
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "AgentMaxIterationsError",
+          "code": null,
+          "message": "Agent exceeded maximum iterations (1).",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "openai_cancelled_after_round1",
+      "kind": "vendor error",
+      "inputs": "{\"input\":\"Weather now?\",\"maxIterations\":4,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "abortAfterRequest": 2,
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpudWxsLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfYyIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In19XX0sImZpbmlzaF9yZWFzb24iOiJ0b29sX2NhbGxzIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo0MiwiY29tcGxldGlvbl90b2tlbnMiOjE0fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjaXR5IjoiVG9reW8iLCJ0ZW1wQyI6MjJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyIG5vdz8ifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 42,
+          "outputTokens": 14,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_c",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_c",
+          "output": "{\"city\":\"Tokyo\",\"tempC\":22}",
+          "durationMs": 0
+        },
+        {
+          "type": "error",
+          "reason": "cancelled",
+          "message": "Run cancelled mid-execution"
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "DOMException",
+          "code": 20,
+          "message": "The agent was stopped",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "azure_openai_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "azure-openai",
+        "model": "gpt-4o-mini",
+        "azureOpenaiCredential": "01950000-0000-7000-8000-000000000109",
+        "azureDeployment": "dep-gpt4o"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpudWxsLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfYXoxIiwidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJndW1lbnRzIjoie30ifX1dfSwiZmluaXNoX3JlYXNvbiI6InRvb2xfY2FsbHMifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjQ1LCJjb21wbGV0aW9uX3Rva2VucyI6MTh9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTd9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSXQgaXMgMTdDLiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NzAsImNvbXBsZXRpb25fdG9rZW5zIjo4fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://inv-test.openai.azure.com/openai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "api-key",
+              "inv-azure-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImRlcC1ncHQ0byIsIm1lc3NhZ2VzIjpbeyJyb2xlIjoic3lzdGVtIiwiY29udGVudCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50IjoiV2VhdGhlcj8ifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://inv-test.openai.azure.com/openai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "api-key",
+              "inv-azure-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImRlcC1ncHQ0byIsIm1lc3NhZ2VzIjpbeyJyb2xlIjoic3lzdGVtIiwiY29udGVudCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50IjoiV2VhdGhlcj8ifSx7InJvbGUiOiJhc3Npc3RhbnQiLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfYXoxIiwidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJndW1lbnRzIjoie30ifX1dfSx7InJvbGUiOiJ0b29sIiwidG9vbF9jYWxsX2lkIjoiY2FsbF9hejEiLCJjb250ZW50Ijoie1widGVtcENcIjoxN30ifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 115,
+          "outputTokens": 26,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "azure-openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_az1",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_az1",
+          "output": "{\"tempC\":17}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 17C."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 17C.\"}"
+      }
+    },
+    {
+      "name": "azure_openai_multi_tool_one_turn",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather and time?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "azure-openai",
+        "model": "gpt-4o-mini",
+        "azureOpenaiCredential": "01950000-0000-7000-8000-000000000109",
+        "azureDeployment": "dep-gpt4o"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        },
+        {
+          "toolName": "get_time",
+          "toolDescription": "Fetch current time",
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpudWxsLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfYXpfdyIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In19LHsiaWQiOiJjYWxsX2F6X3QiLCJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJhcmd1bWVudHMiOiJ7fSJ9fV19LCJmaW5pc2hfcmVhc29uIjoidG9vbF9jYWxscyJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NTUsImNvbXBsZXRpb25fdG9rZW5zIjoyNH19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTd9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1dGMiOiIxMjowMFoifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiMTdDIGF0IDEyOjAwWi4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjg1LCJjb21wbGV0aW9uX3Rva2VucyI6MTB9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://inv-test.openai.azure.com/openai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "api-key",
+              "inv-azure-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImRlcC1ncHQ0byIsIm1lc3NhZ2VzIjpbeyJyb2xlIjoic3lzdGVtIiwiY29udGVudCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50IjoiV2VhdGhlciBhbmQgdGltZT8ifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX0seyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgdGltZSIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://inv-test.openai.azure.com/openai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "api-key",
+              "inv-azure-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImRlcC1ncHQ0byIsIm1lc3NhZ2VzIjpbeyJyb2xlIjoic3lzdGVtIiwiY29udGVudCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50IjoiV2VhdGhlciBhbmQgdGltZT8ifSx7InJvbGUiOiJhc3Npc3RhbnQiLCJ0b29sX2NhbGxzIjpbeyJpZCI6ImNhbGxfYXpfdyIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In19LHsiaWQiOiJjYWxsX2F6X3QiLCJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJhcmd1bWVudHMiOiJ7fSJ9fV19LHsicm9sZSI6InRvb2wiLCJ0b29sX2NhbGxfaWQiOiJjYWxsX2F6X3ciLCJjb250ZW50Ijoie1widGVtcENcIjoxN30ifSx7InJvbGUiOiJ0b29sIiwidG9vbF9jYWxsX2lkIjoiY2FsbF9hel90IiwiY29udGVudCI6IntcInV0Y1wiOlwiMTI6MDBaXCJ9In1dLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHdlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19LHsidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF90aW1lIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHRpbWUiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 140,
+          "outputTokens": 34,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "azure-openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_az_w",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-use",
+          "toolCallId": "call_az_t",
+          "toolName": "get_time",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_az_w",
+          "output": "{\"tempC\":17}",
+          "durationMs": 0
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_az_t",
+          "output": "{\"utc\":\"12:00Z\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "17C at 12:00Z."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"17C at 12:00Z.\"}"
+      }
+    },
+    {
+      "name": "openai_responses_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-5.2",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InJlc3BfcmVjXzEiLCJvYmplY3QiOiJyZXNwb25zZSIsImNyZWF0ZWRfYXQiOjE3MDAwMDAwMDAsIm1vZGVsIjoiZ3B0LTUuMiIsInN0YXR1cyI6ImNvbXBsZXRlZCIsIm91dHB1dCI6W3siaWQiOiJmY18xIiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwiLCJjYWxsX2lkIjoiY2FsbF9yMSIsIm5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjQ4LCJvdXRwdXRfdG9rZW5zIjoxNn19"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTl9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InJlc3BfcmVjXzEiLCJvYmplY3QiOiJyZXNwb25zZSIsImNyZWF0ZWRfYXQiOjE3MDAwMDAwMDAsIm1vZGVsIjoiZ3B0LTUuMiIsInN0YXR1cyI6ImNvbXBsZXRlZCIsIm91dHB1dCI6W3siaWQiOiJtc2dfMSIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsInN0YXR1cyI6ImNvbXBsZXRlZCIsImNvbnRlbnQiOlt7InR5cGUiOiJvdXRwdXRfdGV4dCIsInRleHQiOiJJdCBpcyAxOUMuIiwiYW5ub3RhdGlvbnMiOltdfV19XSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo3Miwib3V0cHV0X3Rva2VucyI6OX19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/responses",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC01LjIiLCJpbnB1dCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgaGVscGZ1bCBhc3Npc3RhbnQgdGhhdCBjYW4gdXNlIHRvb2xzIHRvIGFjY29tcGxpc2ggdGFza3MuXG5Vc2UgdGhlIHRvb2xzIHByb3ZpZGVkIHRvIGdhdGhlciBpbmZvcm1hdGlvbiBvciBwZXJmb3JtIGFjdGlvbnMgYXMgbmVlZGVkLlxuV2hlbiB5b3UgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdG8gYW5zd2VyIHRoZSB1c2VyJ3MgcmVxdWVzdCwgcmVzcG9uZCBkaXJlY3RseS4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IldlYXRoZXI/In1dLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6ImdldF93ZWF0aGVyIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHdlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwic3RyaWN0IjpmYWxzZX1dLCJzdG9yZSI6ZmFsc2UsImluY2x1ZGUiOlsicmVhc29uaW5nLmVuY3J5cHRlZF9jb250ZW50Il19"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/responses",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC01LjIiLCJpbnB1dCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgaGVscGZ1bCBhc3Npc3RhbnQgdGhhdCBjYW4gdXNlIHRvb2xzIHRvIGFjY29tcGxpc2ggdGFza3MuXG5Vc2UgdGhlIHRvb2xzIHByb3ZpZGVkIHRvIGdhdGhlciBpbmZvcm1hdGlvbiBvciBwZXJmb3JtIGFjdGlvbnMgYXMgbmVlZGVkLlxuV2hlbiB5b3UgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdG8gYW5zd2VyIHRoZSB1c2VyJ3MgcmVxdWVzdCwgcmVzcG9uZCBkaXJlY3RseS4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IldlYXRoZXI/In0seyJpZCI6ImZjXzEiLCJ0eXBlIjoiZnVuY3Rpb25fY2FsbCIsImNhbGxfaWQiOiJjYWxsX3IxIiwibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJndW1lbnRzIjoie30ifSx7InR5cGUiOiJmdW5jdGlvbl9jYWxsX291dHB1dCIsImNhbGxfaWQiOiJjYWxsX3IxIiwib3V0cHV0Ijoie1widGVtcENcIjoxOX0ifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJzdHJpY3QiOmZhbHNlfV0sInN0b3JlIjpmYWxzZSwiaW5jbHVkZSI6WyJyZWFzb25pbmcuZW5jcnlwdGVkX2NvbnRlbnQiXX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 120,
+          "outputTokens": 25,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-5.2"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_r1",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_r1",
+          "output": "{\"tempC\":19}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 19C."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 19C.\"}"
+      }
+    },
+    {
+      "name": "openai_responses_multi_tool_one_turn",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather and time?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-5.2",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        },
+        {
+          "toolName": "get_time",
+          "toolDescription": "Fetch current time",
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InJlc3BfcmVjXzEiLCJvYmplY3QiOiJyZXNwb25zZSIsImNyZWF0ZWRfYXQiOjE3MDAwMDAwMDAsIm1vZGVsIjoiZ3B0LTUuMiIsInN0YXR1cyI6ImNvbXBsZXRlZCIsIm91dHB1dCI6W3siaWQiOiJmY193IiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwiLCJjYWxsX2lkIjoiY2FsbF9ydyIsIm5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In0seyJpZCI6ImZjX3QiLCJ0eXBlIjoiZnVuY3Rpb25fY2FsbCIsImNhbGxfaWQiOiJjYWxsX3J0IiwibmFtZSI6ImdldF90aW1lIiwiYXJndW1lbnRzIjoie30ifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6NTgsIm91dHB1dF90b2tlbnMiOjIyfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTl9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1dGMiOiIxMjowMFoifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InJlc3BfcmVjXzEiLCJvYmplY3QiOiJyZXNwb25zZSIsImNyZWF0ZWRfYXQiOjE3MDAwMDAwMDAsIm1vZGVsIjoiZ3B0LTUuMiIsInN0YXR1cyI6ImNvbXBsZXRlZCIsIm91dHB1dCI6W3siaWQiOiJtc2dfMiIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsInN0YXR1cyI6ImNvbXBsZXRlZCIsImNvbnRlbnQiOlt7InR5cGUiOiJvdXRwdXRfdGV4dCIsInRleHQiOiIxOUMgYXQgMTI6MDBaLiIsImFubm90YXRpb25zIjpbXX1dfV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6ODgsIm91dHB1dF90b2tlbnMiOjExfX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/responses",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC01LjIiLCJpbnB1dCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgaGVscGZ1bCBhc3Npc3RhbnQgdGhhdCBjYW4gdXNlIHRvb2xzIHRvIGFjY29tcGxpc2ggdGFza3MuXG5Vc2UgdGhlIHRvb2xzIHByb3ZpZGVkIHRvIGdhdGhlciBpbmZvcm1hdGlvbiBvciBwZXJmb3JtIGFjdGlvbnMgYXMgbmVlZGVkLlxuV2hlbiB5b3UgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdG8gYW5zd2VyIHRoZSB1c2VyJ3MgcmVxdWVzdCwgcmVzcG9uZCBkaXJlY3RseS4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IldlYXRoZXIgYW5kIHRpbWU/In1dLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6ImdldF93ZWF0aGVyIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHdlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwic3RyaWN0IjpmYWxzZX0seyJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiZ2V0X3RpbWUiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgdGltZSIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJzdHJpY3QiOmZhbHNlfV0sInN0b3JlIjpmYWxzZSwiaW5jbHVkZSI6WyJyZWFzb25pbmcuZW5jcnlwdGVkX2NvbnRlbnQiXX0="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/responses",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC01LjIiLCJpbnB1dCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgaGVscGZ1bCBhc3Npc3RhbnQgdGhhdCBjYW4gdXNlIHRvb2xzIHRvIGFjY29tcGxpc2ggdGFza3MuXG5Vc2UgdGhlIHRvb2xzIHByb3ZpZGVkIHRvIGdhdGhlciBpbmZvcm1hdGlvbiBvciBwZXJmb3JtIGFjdGlvbnMgYXMgbmVlZGVkLlxuV2hlbiB5b3UgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdG8gYW5zd2VyIHRoZSB1c2VyJ3MgcmVxdWVzdCwgcmVzcG9uZCBkaXJlY3RseS4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IldlYXRoZXIgYW5kIHRpbWU/In0seyJpZCI6ImZjX3ciLCJ0eXBlIjoiZnVuY3Rpb25fY2FsbCIsImNhbGxfaWQiOiJjYWxsX3J3IiwibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJndW1lbnRzIjoie30ifSx7ImlkIjoiZmNfdCIsInR5cGUiOiJmdW5jdGlvbl9jYWxsIiwiY2FsbF9pZCI6ImNhbGxfcnQiLCJuYW1lIjoiZ2V0X3RpbWUiLCJhcmd1bWVudHMiOiJ7fSJ9LHsidHlwZSI6ImZ1bmN0aW9uX2NhbGxfb3V0cHV0IiwiY2FsbF9pZCI6ImNhbGxfcnciLCJvdXRwdXQiOiJ7XCJ0ZW1wQ1wiOjE5fSJ9LHsidHlwZSI6ImZ1bmN0aW9uX2NhbGxfb3V0cHV0IiwiY2FsbF9pZCI6ImNhbGxfcnQiLCJvdXRwdXQiOiJ7XCJ1dGNcIjpcIjEyOjAwWlwifSJ9XSwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sInN0cmljdCI6ZmFsc2V9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6ImdldF90aW1lIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHRpbWUiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwic3RyaWN0IjpmYWxzZX1dLCJzdG9yZSI6ZmFsc2UsImluY2x1ZGUiOlsicmVhc29uaW5nLmVuY3J5cHRlZF9jb250ZW50Il19"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 33,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "openai",
+          "model": "gpt-5.2"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "call_rw",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-use",
+          "toolCallId": "call_rt",
+          "toolName": "get_time",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_rw",
+          "output": "{\"tempC\":19}",
+          "durationMs": 0
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call_rt",
+          "output": "{\"utc\":\"12:00Z\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "19C at 12:00Z."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"19C at 12:00Z.\"}"
+      }
+    },
+    {
+      "name": "gemini_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "geminiCredential": "01950000-0000-7000-8000-000000000103"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJncyI6e319fV19LCJmaW5pc2hSZWFzb24iOiJTVE9QIiwiaW5kZXgiOjB9XSwidXNhZ2VNZXRhZGF0YSI6eyJwcm9tcHRUb2tlbkNvdW50Ijo0MCwiY2FuZGlkYXRlc1Rva2VuQ291bnQiOjEwfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MjB9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJ0ZXh0IjoiSXQgaXMgMjBDLiJ9XX0sImZpbmlzaFJlYXNvbiI6IlNUT1AiLCJpbmRleCI6MH1dLCJ1c2FnZU1ldGFkYXRhIjp7InByb21wdFRva2VuQ291bnQiOjY1LCJjYW5kaWRhdGVzVG9rZW5Db3VudCI6N319"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-key",
+              "inv-gemini-key-0001"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyPyJ9XSwicm9sZSI6InVzZXIifV0sInN5c3RlbUluc3RydWN0aW9uIjp7InBhcnRzIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJyb2xlIjoidXNlciJ9LCJ0b29scyI6W3siZnVuY3Rpb25EZWNsYXJhdGlvbnMiOlt7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fV19XSwiZ2VuZXJhdGlvbkNvbmZpZyI6e319"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-key",
+              "inv-gemini-key-0001"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyPyJ9XSwicm9sZSI6InVzZXIifSx7InBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsiYXJncyI6e30sIm5hbWUiOiJnZXRfd2VhdGhlciJ9fV0sInJvbGUiOiJtb2RlbCJ9LHsicGFydHMiOlt7ImZ1bmN0aW9uUmVzcG9uc2UiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwicmVzcG9uc2UiOnsicmVzdWx0Ijoie1widGVtcENcIjoyMH0ifX19XSwicm9sZSI6InVzZXIifV0sInN5c3RlbUluc3RydWN0aW9uIjp7InBhcnRzIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJyb2xlIjoidXNlciJ9LCJ0b29scyI6W3siZnVuY3Rpb25EZWNsYXJhdGlvbnMiOlt7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fV19XSwiZ2VuZXJhdGlvbkNvbmZpZyI6e319"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 105,
+          "outputTokens": 17,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "gemini",
+          "model": "gemini-2.5-flash"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "gemini-get_weather-0",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "gemini-get_weather-0",
+          "output": "{\"tempC\":20}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 20C."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 20C.\"}"
+      }
+    },
+    {
+      "name": "gemini_multi_tool_one_turn",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather and time?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "geminiCredential": "01950000-0000-7000-8000-000000000103"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        },
+        {
+          "toolName": "get_time",
+          "toolDescription": "Fetch current time",
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJncyI6e319fSx7ImZ1bmN0aW9uQ2FsbCI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJhcmdzIjp7fX19XX0sImZpbmlzaFJlYXNvbiI6IlNUT1AiLCJpbmRleCI6MH1dLCJ1c2FnZU1ldGFkYXRhIjp7InByb21wdFRva2VuQ291bnQiOjUyLCJjYW5kaWRhdGVzVG9rZW5Db3VudCI6MTZ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MjB9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1dGMiOiIxMjowMFoifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJ0ZXh0IjoiMjBDIGF0IDEyOjAwWi4ifV19LCJmaW5pc2hSZWFzb24iOiJTVE9QIiwiaW5kZXgiOjB9XSwidXNhZ2VNZXRhZGF0YSI6eyJwcm9tcHRUb2tlbkNvdW50Ijo4MCwiY2FuZGlkYXRlc1Rva2VuQ291bnQiOjl9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-key",
+              "inv-gemini-key-0001"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9XSwicm9sZSI6InVzZXIifV0sInN5c3RlbUluc3RydWN0aW9uIjp7InBhcnRzIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJyb2xlIjoidXNlciJ9LCJ0b29scyI6W3siZnVuY3Rpb25EZWNsYXJhdGlvbnMiOlt7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fSx7Im5hbWUiOiJnZXRfdGltZSIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB0aW1lIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fV19XSwiZ2VuZXJhdGlvbkNvbmZpZyI6e319"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-key",
+              "inv-gemini-key-0001"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9XSwicm9sZSI6InVzZXIifSx7InBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsiYXJncyI6e30sIm5hbWUiOiJnZXRfd2VhdGhlciJ9fSx7ImZ1bmN0aW9uQ2FsbCI6eyJhcmdzIjp7fSwibmFtZSI6ImdldF90aW1lIn19XSwicm9sZSI6Im1vZGVsIn0seyJwYXJ0cyI6W3siZnVuY3Rpb25SZXNwb25zZSI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJyZXNwb25zZSI6eyJyZXN1bHQiOiJ7XCJ0ZW1wQ1wiOjIwfSJ9fX0seyJmdW5jdGlvblJlc3BvbnNlIjp7Im5hbWUiOiJnZXRfdGltZSIsInJlc3BvbnNlIjp7InJlc3VsdCI6IntcInV0Y1wiOlwiMTI6MDBaXCJ9In19fV0sInJvbGUiOiJ1c2VyIn1dLCJzeXN0ZW1JbnN0cnVjdGlvbiI6eyJwYXJ0cyI6W3sidGV4dCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiJ9XSwicm9sZSI6InVzZXIifSwidG9vbHMiOlt7ImZ1bmN0aW9uRGVjbGFyYXRpb25zIjpbeyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnNKc29uU2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX0seyJuYW1lIjoiZ2V0X3RpbWUiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgdGltZSIsInBhcmFtZXRlcnNKc29uU2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX1dfV0sImdlbmVyYXRpb25Db25maWciOnt9fQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 132,
+          "outputTokens": 25,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "gemini",
+          "model": "gemini-2.5-flash"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "gemini-get_weather-0",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-use",
+          "toolCallId": "gemini-get_time-1",
+          "toolName": "get_time",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "gemini-get_weather-0",
+          "output": "{\"tempC\":20}",
+          "durationMs": 0
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "gemini-get_time-1",
+          "output": "{\"utc\":\"12:00Z\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "20C at 12:00Z."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"20C at 12:00Z.\"}"
+      }
+    },
+    {
+      "name": "vertex_ai_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "vertex-ai",
+        "model": "gemini-2.5-flash",
+        "vertexAiCredential": "01950000-0000-7000-8000-000000000111"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJpbnYtdmVydGV4LW9hdXRoLXRva2VuLTAwMDEiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJncyI6e319fV19LCJmaW5pc2hSZWFzb24iOiJTVE9QIiwiaW5kZXgiOjB9XSwidXNhZ2VNZXRhZGF0YSI6eyJwcm9tcHRUb2tlbkNvdW50Ijo0MCwiY2FuZGlkYXRlc1Rva2VuQ291bnQiOjEwfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MjF9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJ0ZXh0IjoiSXQgaXMgMjFDLiJ9XX0sImZpbmlzaFJlYXNvbiI6IlNUT1AiLCJpbmRleCI6MH1dLCJ1c2FnZU1ldGFkYXRhIjp7InByb21wdFRva2VuQ291bnQiOjY1LCJjYW5kaWRhdGVzVG9rZW5Db3VudCI6N319"
+        }
+      ],
+      "volatile": [
+        "requests[0].bodyBase64",
+        "requests[*].headers.authorization"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "687"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "node-fetch"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUpwYm5ZdGMyRkFhVzUyTFhCeWIyb3RNUzVwWVcwdVozTmxjblpwWTJWaFkyTnZkVzUwTG1OdmJTSXNJbk5qYjNCbElqb2lhSFIwY0hNNkx5OTNkM2N1WjI5dloyeGxZWEJwY3k1amIyMHZZWFYwYUM5amJHOTFaQzF3YkdGMFptOXliU0lzSW1GMVpDSTZJbWgwZEhCek9pOHZiMkYxZEdneUxtZHZiMmRzWldGd2FYTXVZMjl0TDNSdmEyVnVJaXdpWlhod0lqb3hOelkzTWpJNU1qQXdMQ0pwWVhRaU9qRTNOamN5TWpVMk1EQjkuM09qX3lBVG9BTjJhczZoUG9EcDBrS3ZmT25JRTJSR0Znc1hHRW9nZE9fTXNhSkpkMllZU1oxV2JKcTJVWUZOQXo0NzV6N3djOUNtaEd0M2Y5R1NXTzVkTGxGbUJCcU84ZjVuUlBPamxaVEZyeDY4alBtVDk3MHVkMU1BVlM3UXgtcllCMVBjX3duenpwSnpsZkZGbW8wRG42eThvLU9NME1ua1pPQS0yb0p4Z0RJNTBIZzI0LU9XS2pYSHE0bTFvcDV4ZVBZaGtQRVBSQkxEVXJabEV0OXQ2WE5tazAtTTBSY2dGNkZfZ180Zjk1Q0M1ODJUalN6ZEVvcDRJQXVFWXl5eHpCMkt4RVhMQTdaSDZPanF5Ni1ZRlZ5ZUk3WWkzZmYxN2w3aGd2MnIwMkNlWVI0dUZlQW9vRVZNNEF3V01ERUU0WG16Ymh3RnpkS2dRaDJSM2ZR"
+        },
+        {
+          "method": "POST",
+          "url": "https://us-central1-aiplatform.googleapis.com/v1/projects/inv-proj-1/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-vertex-oauth-token-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyPyJ9XSwicm9sZSI6InVzZXIifV0sInN5c3RlbUluc3RydWN0aW9uIjp7InBhcnRzIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJyb2xlIjoidXNlciJ9LCJ0b29scyI6W3siZnVuY3Rpb25EZWNsYXJhdGlvbnMiOlt7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fV19XSwiZ2VuZXJhdGlvbkNvbmZpZyI6e319"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://us-central1-aiplatform.googleapis.com/v1/projects/inv-proj-1/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-vertex-oauth-token-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyPyJ9XSwicm9sZSI6InVzZXIifSx7InBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJncyI6e319fV0sInJvbGUiOiJtb2RlbCJ9LHsicGFydHMiOlt7ImZ1bmN0aW9uUmVzcG9uc2UiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwicmVzcG9uc2UiOnsicmVzdWx0Ijoie1widGVtcENcIjoyMX0ifX19XSwicm9sZSI6InVzZXIifV0sInN5c3RlbUluc3RydWN0aW9uIjp7InBhcnRzIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJyb2xlIjoidXNlciJ9LCJ0b29scyI6W3siZnVuY3Rpb25EZWNsYXJhdGlvbnMiOlt7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fV19XSwiZ2VuZXJhdGlvbkNvbmZpZyI6e319"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 105,
+          "outputTokens": 17,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "vertex-ai",
+          "model": "gemini-2.5-flash"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "vertex-get_weather-0",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "vertex-get_weather-0",
+          "output": "{\"tempC\":21}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 21C."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 21C.\"}"
+      }
+    },
+    {
+      "name": "vertex_ai_multi_tool_one_turn",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather and time?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "vertex-ai",
+        "model": "gemini-2.5-flash",
+        "vertexAiCredential": "01950000-0000-7000-8000-000000000111"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        },
+        {
+          "toolName": "get_time",
+          "toolDescription": "Fetch current time",
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJpbnYtdmVydGV4LW9hdXRoLXRva2VuLTAwMDEiLCJleHBpcmVzX2luIjozNjAwLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJncyI6e319fSx7ImZ1bmN0aW9uQ2FsbCI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJhcmdzIjp7fX19XX0sImZpbmlzaFJlYXNvbiI6IlNUT1AiLCJpbmRleCI6MH1dLCJ1c2FnZU1ldGFkYXRhIjp7InByb21wdFRva2VuQ291bnQiOjUyLCJjYW5kaWRhdGVzVG9rZW5Db3VudCI6MTZ9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MjF9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1dGMiOiIxMjowMFoifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InJvbGUiOiJtb2RlbCIsInBhcnRzIjpbeyJ0ZXh0IjoiMjFDIGF0IDEyOjAwWi4ifV19LCJmaW5pc2hSZWFzb24iOiJTVE9QIiwiaW5kZXgiOjB9XSwidXNhZ2VNZXRhZGF0YSI6eyJwcm9tcHRUb2tlbkNvdW50Ijo4MCwiY2FuZGlkYXRlc1Rva2VuQ291bnQiOjl9fQ=="
+        }
+      ],
+      "volatile": [
+        "requests[0].bodyBase64",
+        "requests[*].headers.authorization"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "687"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "node-fetch"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUpwYm5ZdGMyRkFhVzUyTFhCeWIyb3RNUzVwWVcwdVozTmxjblpwWTJWaFkyTnZkVzUwTG1OdmJTSXNJbk5qYjNCbElqb2lhSFIwY0hNNkx5OTNkM2N1WjI5dloyeGxZWEJwY3k1amIyMHZZWFYwYUM5amJHOTFaQzF3YkdGMFptOXliU0lzSW1GMVpDSTZJbWgwZEhCek9pOHZiMkYxZEdneUxtZHZiMmRzWldGd2FYTXVZMjl0TDNSdmEyVnVJaXdpWlhod0lqb3hOelkzTWpJNU1qQXdMQ0pwWVhRaU9qRTNOamN5TWpVMk1EQjkuM09qX3lBVG9BTjJhczZoUG9EcDBrS3ZmT25JRTJSR0Znc1hHRW9nZE9fTXNhSkpkMllZU1oxV2JKcTJVWUZOQXo0NzV6N3djOUNtaEd0M2Y5R1NXTzVkTGxGbUJCcU84ZjVuUlBPamxaVEZyeDY4alBtVDk3MHVkMU1BVlM3UXgtcllCMVBjX3duenpwSnpsZkZGbW8wRG42eThvLU9NME1ua1pPQS0yb0p4Z0RJNTBIZzI0LU9XS2pYSHE0bTFvcDV4ZVBZaGtQRVBSQkxEVXJabEV0OXQ2WE5tazAtTTBSY2dGNkZfZ180Zjk1Q0M1ODJUalN6ZEVvcDRJQXVFWXl5eHpCMkt4RVhMQTdaSDZPanF5Ni1ZRlZ5ZUk3WWkzZmYxN2w3aGd2MnIwMkNlWVI0dUZlQW9vRVZNNEF3V01ERUU0WG16Ymh3RnpkS2dRaDJSM2ZR"
+        },
+        {
+          "method": "POST",
+          "url": "https://us-central1-aiplatform.googleapis.com/v1/projects/inv-proj-1/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-vertex-oauth-token-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9XSwicm9sZSI6InVzZXIifV0sInN5c3RlbUluc3RydWN0aW9uIjp7InBhcnRzIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJyb2xlIjoidXNlciJ9LCJ0b29scyI6W3siZnVuY3Rpb25EZWNsYXJhdGlvbnMiOlt7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fSx7Im5hbWUiOiJnZXRfdGltZSIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB0aW1lIiwicGFyYW1ldGVyc0pzb25TY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fV19XSwiZ2VuZXJhdGlvbkNvbmZpZyI6e319"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://us-central1-aiplatform.googleapis.com/v1/projects/inv-proj-1/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent",
+          "headers": [
+            [
+              "authorization",
+              "Bearer inv-vertex-oauth-token-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-goog-api-client",
+              "google-genai-sdk/3.12.0 gl-node/v22.0.0"
+            ],
+            [
+              "x-server-timeout",
+              "180"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50cyI6W3sicGFydHMiOlt7InRleHQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9XSwicm9sZSI6InVzZXIifSx7InBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiYXJncyI6e319fSx7ImZ1bmN0aW9uQ2FsbCI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJhcmdzIjp7fX19XSwicm9sZSI6Im1vZGVsIn0seyJwYXJ0cyI6W3siZnVuY3Rpb25SZXNwb25zZSI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJyZXNwb25zZSI6eyJyZXN1bHQiOiJ7XCJ0ZW1wQ1wiOjIxfSJ9fX0seyJmdW5jdGlvblJlc3BvbnNlIjp7Im5hbWUiOiJnZXRfdGltZSIsInJlc3BvbnNlIjp7InJlc3VsdCI6IntcInV0Y1wiOlwiMTI6MDBaXCJ9In19fV0sInJvbGUiOiJ1c2VyIn1dLCJzeXN0ZW1JbnN0cnVjdGlvbiI6eyJwYXJ0cyI6W3sidGV4dCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiJ9XSwicm9sZSI6InVzZXIifSwidG9vbHMiOlt7ImZ1bmN0aW9uRGVjbGFyYXRpb25zIjpbeyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnNKc29uU2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX0seyJuYW1lIjoiZ2V0X3RpbWUiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgdGltZSIsInBhcmFtZXRlcnNKc29uU2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX1dfV0sImdlbmVyYXRpb25Db25maWciOnt9fQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 132,
+          "outputTokens": 25,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "vertex-ai",
+          "model": "gemini-2.5-flash"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "vertex-get_weather-0",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-use",
+          "toolCallId": "vertex-get_time-1",
+          "toolName": "get_time",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "vertex-get_weather-0",
+          "output": "{\"tempC\":21}",
+          "durationMs": 0
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "vertex-get_time-1",
+          "output": "{\"utc\":\"12:00Z\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "21C at 12:00Z."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"21C at 12:00Z.\"}"
+      }
+    },
+    {
+      "name": "mistral_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "mistral",
+        "model": "mistral-small-latest",
+        "mistralCredential": "01950000-0000-7000-8000-000000000104"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNtcGwtbWlzdHJhbC0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiIiwidG9vbF9jYWxscyI6W3siaWQiOiJ0Y19tMSIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In19XX0sImZpbmlzaF9yZWFzb24iOiJ0b29sX2NhbGxzIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo0NCwiY29tcGxldGlvbl90b2tlbnMiOjE0LCJ0b3RhbF90b2tlbnMiOjU4fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTZ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNtcGwtbWlzdHJhbC0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSXQgaXMgMTZDLiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NjgsImNvbXBsZXRpb25fdG9rZW5zIjo4LCJ0b3RhbF90b2tlbnMiOjc2fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.mistral.ai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-mistral-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "cookie",
+              ""
+            ],
+            [
+              "user-agent",
+              "mistral-client-typescript/4.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6Im1pc3RyYWwtc21hbGwtbGF0ZXN0Iiwic3RyZWFtIjpmYWxzZSwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyPyJ9XSwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fV19"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.mistral.ai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-mistral-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "cookie",
+              ""
+            ],
+            [
+              "user-agent",
+              "mistral-client-typescript/4.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6Im1pc3RyYWwtc21hbGwtbGF0ZXN0Iiwic3RyZWFtIjpmYWxzZSwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyPyJ9LHsicm9sZSI6ImFzc2lzdGFudCIsInRvb2xfY2FsbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In0sImluZGV4IjowLCJpZCI6InRjX20xIn1dLCJwcmVmaXgiOmZhbHNlfSx7InJvbGUiOiJ0b29sIiwiY29udGVudCI6IntcInRlbXBDXCI6MTZ9IiwidG9vbF9jYWxsX2lkIjoidGNfbTEifV0sInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciIsInBhcmFtZXRlcnMiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX1dfQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 112,
+          "outputTokens": 22,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "mistral",
+          "model": "mistral-small-latest"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "tc_m1",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "tc_m1",
+          "output": "{\"tempC\":16}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 16C."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 16C.\"}"
+      }
+    },
+    {
+      "name": "mistral_multi_tool_one_turn",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather and time?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "mistral",
+        "model": "mistral-small-latest",
+        "mistralCredential": "01950000-0000-7000-8000-000000000104"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        },
+        {
+          "toolName": "get_time",
+          "toolDescription": "Fetch current time",
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNtcGwtbWlzdHJhbC0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiIiwidG9vbF9jYWxscyI6W3siaWQiOiJ0Y19tdyIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In19LHsiaWQiOiJ0Y19tdCIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfdGltZSIsImFyZ3VtZW50cyI6Int9In19XX0sImZpbmlzaF9yZWFzb24iOiJ0b29sX2NhbGxzIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo1NiwiY29tcGxldGlvbl90b2tlbnMiOjIwLCJ0b3RhbF90b2tlbnMiOjc2fX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTZ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1dGMiOiIxMjowMFoifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNtcGwtbWlzdHJhbC0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiMTZDIGF0IDEyOjAwWi4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjg0LCJjb21wbGV0aW9uX3Rva2VucyI6MTAsInRvdGFsX3Rva2VucyI6OTR9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.mistral.ai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-mistral-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "cookie",
+              ""
+            ],
+            [
+              "user-agent",
+              "mistral-client-typescript/4.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6Im1pc3RyYWwtc21hbGwtbGF0ZXN0Iiwic3RyZWFtIjpmYWxzZSwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9XSwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fSx7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfdGltZSIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB0aW1lIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fV19"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.mistral.ai/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-mistral-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "cookie",
+              ""
+            ],
+            [
+              "user-agent",
+              "mistral-client-typescript/4.3.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6Im1pc3RyYWwtc21hbGwtbGF0ZXN0Iiwic3RyZWFtIjpmYWxzZSwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9LHsicm9sZSI6ImFzc2lzdGFudCIsInRvb2xfY2FsbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6Int9In0sImluZGV4IjowLCJpZCI6InRjX213In0seyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJhcmd1bWVudHMiOiJ7fSJ9LCJpbmRleCI6MCwiaWQiOiJ0Y19tdCJ9XSwicHJlZml4IjpmYWxzZX0seyJyb2xlIjoidG9vbCIsImNvbnRlbnQiOiJ7XCJ0ZW1wQ1wiOjE2fSIsInRvb2xfY2FsbF9pZCI6InRjX213In0seyJyb2xlIjoidG9vbCIsImNvbnRlbnQiOiJ7XCJ1dGNcIjpcIjEyOjAwWlwifSIsInRvb2xfY2FsbF9pZCI6InRjX210In1dLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHdlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19LHsidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF90aW1lIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHRpbWUiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 140,
+          "outputTokens": 30,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "mistral",
+          "model": "mistral-small-latest"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "tc_mw",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-use",
+          "toolCallId": "tc_mt",
+          "toolName": "get_time",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "tc_mw",
+          "output": "{\"tempC\":16}",
+          "durationMs": 0
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "tc_mt",
+          "output": "{\"utc\":\"12:00Z\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "16C at 12:00Z."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"16C at 12:00Z.\"}"
+      }
+    },
+    {
+      "name": "ollama_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "ollama",
+        "model": "llama3.2",
+        "ollamaConnection": "01950000-0000-7000-8000-000000000105"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IiIsInRvb2xfY2FsbHMiOlt7ImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6e319fV19LCJkb25lIjp0cnVlLCJkb25lX3JlYXNvbiI6InRvb2xfY2FsbHMiLCJwcm9tcHRfZXZhbF9jb3VudCI6MzUsImV2YWxfY291bnQiOjEyfQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTR9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6Ikl0IGlzIDE0Qy4ifSwiZG9uZSI6dHJ1ZSwiZG9uZV9yZWFzb24iOiJzdG9wIiwicHJvbXB0X2V2YWxfY291bnQiOjU1LCJldmFsX2NvdW50Ijo3fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://ollama.example.invalid/api/chat",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyPyJ9XSwic3RyZWFtIjpmYWxzZSwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fV19"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://ollama.example.invalid/api/chat",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyPyJ9LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiIiLCJ0b29sX2NhbGxzIjpbeyJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJhcmd1bWVudHMiOnt9fX1dfSx7InJvbGUiOiJ0b29sIiwiY29udGVudCI6IntcInRlbXBDXCI6MTR9In1dLCJzdHJlYW0iOmZhbHNlLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiZGVzY3JpcHRpb24iOiJGZXRjaCBjdXJyZW50IHdlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 90,
+          "outputTokens": 19,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "ollama",
+          "model": "llama3.2"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "ollama-get_weather-0",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "ollama-get_weather-0",
+          "output": "{\"tempC\":14}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 14C."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 14C.\"}"
+      }
+    },
+    {
+      "name": "ollama_multi_tool_one_turn",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather and time?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "ollama",
+        "model": "llama3.2",
+        "ollamaConnection": "01950000-0000-7000-8000-000000000105"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        },
+        {
+          "toolName": "get_time",
+          "toolDescription": "Fetch current time",
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IiIsInRvb2xfY2FsbHMiOlt7ImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImFyZ3VtZW50cyI6e319fSx7ImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfdGltZSIsImFyZ3VtZW50cyI6e319fV19LCJkb25lIjp0cnVlLCJkb25lX3JlYXNvbiI6InRvb2xfY2FsbHMiLCJwcm9tcHRfZXZhbF9jb3VudCI6NDQsImV2YWxfY291bnQiOjE4fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MTR9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1dGMiOiIxMjowMFoifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IjE0QyBhdCAxMjowMFouIn0sImRvbmUiOnRydWUsImRvbmVfcmVhc29uIjoic3RvcCIsInByb21wdF9ldmFsX2NvdW50Ijo3MCwiZXZhbF9jb3VudCI6OX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://ollama.example.invalid/api/chat",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9XSwic3RyZWFtIjpmYWxzZSwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fSx7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfdGltZSIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB0aW1lIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fV19"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://ollama.example.invalid/api/chat",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImxsYW1hMy4yIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJXZWF0aGVyIGFuZCB0aW1lPyJ9LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiIiLCJ0b29sX2NhbGxzIjpbeyJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJhcmd1bWVudHMiOnt9fX0seyJmdW5jdGlvbiI6eyJuYW1lIjoiZ2V0X3RpbWUiLCJhcmd1bWVudHMiOnt9fX1dfSx7InJvbGUiOiJ0b29sIiwiY29udGVudCI6IntcInRlbXBDXCI6MTR9In0seyJyb2xlIjoidG9vbCIsImNvbnRlbnQiOiJ7XCJ1dGNcIjpcIjEyOjAwWlwifSJ9XSwic3RyZWFtIjpmYWxzZSwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfd2VhdGhlciIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fSx7InR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJnZXRfdGltZSIsImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB0aW1lIiwicGFyYW1ldGVycyI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fV19"
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 114,
+          "outputTokens": 27,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "ollama",
+          "model": "llama3.2"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "ollama-get_weather-0",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-use",
+          "toolCallId": "ollama-get_time-1",
+          "toolName": "get_time",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "ollama-get_weather-0",
+          "output": "{\"tempC\":14}",
+          "durationMs": 0
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "ollama-get_time-1",
+          "output": "{\"utc\":\"12:00Z\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "14C at 12:00Z."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"14C at 12:00Z.\"}"
+      }
+    },
+    {
+      "name": "bedrock_tool_two_rounds",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "aws-bedrock",
+        "model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "bedrockCredential": "01950000-0000-7000-8000-000000000110"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvdXRwdXQiOnsibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidG9vbFVzZSI6eyJ0b29sVXNlSWQiOiJ0dV9idzEiLCJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJpbnB1dCI6e319fV19fSwic3RvcFJlYXNvbiI6InRvb2xfdXNlIiwidXNhZ2UiOnsiaW5wdXRUb2tlbnMiOjQ2LCJvdXRwdXRUb2tlbnMiOjE2fSwibWV0cmljcyI6eyJsYXRlbmN5TXMiOjEwfX0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MjN9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvdXRwdXQiOnsibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidGV4dCI6Ikl0IGlzIDIzQy4ifV19fSwic3RvcFJlYXNvbiI6ImVuZF90dXJuIiwidXNhZ2UiOnsiaW5wdXRUb2tlbnMiOjcwLCJvdXRwdXRUb2tlbnMiOjh9LCJtZXRyaWNzIjp7ImxhdGVuY3lNcyI6MTB9fQ=="
+        }
+      ],
+      "volatile": [
+        "requests[*].headers.authorization",
+        "requests[*].headers.x-amz-date",
+        "requests[*].headers.x-amz-content-sha256",
+        "requests[*].headers.amz-sdk-invocation-id"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://bedrock-runtime.us-east-1.amazonaws.com/model/anthropic.claude-3-5-sonnet-20241022-v2%3A0/converse",
+          "headers": [
+            [
+              ":authority",
+              "bedrock-runtime.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "cfaf8e37-5afd-4714-8b07-e42624dc424a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=2"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=INV_AWS_ACCESS_KEY_0001/20260101/us-east-1/bedrock/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=f1f0f23356b9c2f4386abaf6319d19b5bba46c410754354c15cd0af2db89af0f"
+            ],
+            [
+              "content-length",
+              "573"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/bedrock-runtime#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e1a85a9b91778860c70e95f37d5d73c58a73a31e81f3843a6f2593ed45aa4445"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlcyI6W3sicm9sZSI6InVzZXIiLCJjb250ZW50IjpbeyJ0ZXh0IjoiV2VhdGhlcj8ifV19XSwic3lzdGVtIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJpbmZlcmVuY2VDb25maWciOnt9LCJ0b29sQ29uZmlnIjp7InRvb2xzIjpbeyJ0b29sU3BlYyI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJpbnB1dFNjaGVtYSI6eyJqc29uIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX0sImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIn19XX19"
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://bedrock-runtime.us-east-1.amazonaws.com/model/anthropic.claude-3-5-sonnet-20241022-v2%3A0/converse",
+          "headers": [
+            [
+              ":authority",
+              "bedrock-runtime.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "c7c0c805-82d3-4401-b45d-d6034e4dc3b2"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=2"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=INV_AWS_ACCESS_KEY_0001/20260101/us-east-1/bedrock/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=90e6a14937f91db6f680ba1de0f68dc010aff131055351041ccaacf4d56a4f24"
+            ],
+            [
+              "content-length",
+              "796"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/bedrock-runtime#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "480a6eef45f7d2b7078545196b5946dd85b67585cfbeb1e1f836725a4cc8eca0"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlcyI6W3sicm9sZSI6InVzZXIiLCJjb250ZW50IjpbeyJ0ZXh0IjoiV2VhdGhlcj8ifV19LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InRvb2xVc2UiOnsidG9vbFVzZUlkIjoidHVfYncxIiwibmFtZSI6ImdldF93ZWF0aGVyIiwiaW5wdXQiOnt9fX1dfSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6W3sidG9vbFJlc3VsdCI6eyJ0b29sVXNlSWQiOiJ0dV9idzEiLCJjb250ZW50IjpbeyJ0ZXh0Ijoie1widGVtcENcIjoyM30ifV0sInN0YXR1cyI6InN1Y2Nlc3MifX1dfV0sInN5c3RlbSI6W3sidGV4dCI6IllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudCB0aGF0IGNhbiB1c2UgdG9vbHMgdG8gYWNjb21wbGlzaCB0YXNrcy5cblVzZSB0aGUgdG9vbHMgcHJvdmlkZWQgdG8gZ2F0aGVyIGluZm9ybWF0aW9uIG9yIHBlcmZvcm0gYWN0aW9ucyBhcyBuZWVkZWQuXG5XaGVuIHlvdSBoYXZlIGVub3VnaCBpbmZvcm1hdGlvbiB0byBhbnN3ZXIgdGhlIHVzZXIncyByZXF1ZXN0LCByZXNwb25kIGRpcmVjdGx5LiJ9XSwiaW5mZXJlbmNlQ29uZmlnIjp7fSwidG9vbENvbmZpZyI6eyJ0b29scyI6W3sidG9vbFNwZWMiOnsibmFtZSI6ImdldF93ZWF0aGVyIiwiaW5wdXRTY2hlbWEiOnsianNvbiI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19LCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgd2VhdGhlciJ9fV19fQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 116,
+          "outputTokens": 24,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "aws-bedrock",
+          "model": "anthropic.claude-3-5-sonnet-20241022-v2:0"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "tu_bw1",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "tu_bw1",
+          "output": "{\"tempC\":23}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "It is 23C."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"It is 23C.\"}"
+      }
+    },
+    {
+      "name": "bedrock_multi_tool_one_turn",
+      "kind": "ordinary",
+      "inputs": "{\"input\":\"Weather and time?\",\"maxIterations\":5,\"addCurrentDateTool\":false}",
+      "connection": null,
+      "eventFilter": null,
+      "llmConfig": {
+        "modelSource": "BYO",
+        "provider": "aws-bedrock",
+        "model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "bedrockCredential": "01950000-0000-7000-8000-000000000110"
+      },
+      "toolConfigs": [
+        {
+          "toolName": "get_weather",
+          "toolDescription": "Fetch current weather",
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        },
+        {
+          "toolName": "get_time",
+          "toolDescription": "Fetch current time",
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000201",
+          "timeout": 5
+        }
+      ],
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvdXRwdXQiOnsibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidG9vbFVzZSI6eyJ0b29sVXNlSWQiOiJ0dV9idyIsIm5hbWUiOiJnZXRfd2VhdGhlciIsImlucHV0Ijp7fX19LHsidG9vbFVzZSI6eyJ0b29sVXNlSWQiOiJ0dV9idCIsIm5hbWUiOiJnZXRfdGltZSIsImlucHV0Ijp7fX19XX19LCJzdG9wUmVhc29uIjoidG9vbF91c2UiLCJ1c2FnZSI6eyJpbnB1dFRva2VucyI6NTgsIm91dHB1dFRva2VucyI6MjJ9LCJtZXRyaWNzIjp7ImxhdGVuY3lNcyI6MTB9fQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0ZW1wQyI6MjN9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1dGMiOiIxMjowMFoifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJvdXRwdXQiOnsibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidGV4dCI6IjIzQyBhdCAxMjowMFouIn1dfX0sInN0b3BSZWFzb24iOiJlbmRfdHVybiIsInVzYWdlIjp7ImlucHV0VG9rZW5zIjo4OCwib3V0cHV0VG9rZW5zIjoxMH0sIm1ldHJpY3MiOnsibGF0ZW5jeU1zIjoxMH19"
+        }
+      ],
+      "volatile": [
+        "requests[*].headers.authorization",
+        "requests[*].headers.x-amz-date",
+        "requests[*].headers.x-amz-content-sha256",
+        "requests[*].headers.amz-sdk-invocation-id"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://bedrock-runtime.us-east-1.amazonaws.com/model/anthropic.claude-3-5-sonnet-20241022-v2%3A0/converse",
+          "headers": [
+            [
+              ":authority",
+              "bedrock-runtime.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "92f0371f-805b-4002-a616-b23ab8e89325"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=2"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=INV_AWS_ACCESS_KEY_0001/20260101/us-east-1/bedrock/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=b5906378664baa02d95b40e6a4a5c92f6996cc4f6e8759f866adb0f6c730a0f3"
+            ],
+            [
+              "content-length",
+              "793"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/bedrock-runtime#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "ce9d1ee52b95815fbf88e1ee5fabfb9b9fac67fe3155a8fb70e941186b2d9a71"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlcyI6W3sicm9sZSI6InVzZXIiLCJjb250ZW50IjpbeyJ0ZXh0IjoiV2VhdGhlciBhbmQgdGltZT8ifV19XSwic3lzdGVtIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJpbmZlcmVuY2VDb25maWciOnt9LCJ0b29sQ29uZmlnIjp7InRvb2xzIjpbeyJ0b29sU3BlYyI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJpbnB1dFNjaGVtYSI6eyJqc29uIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX0sImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIn19LHsidG9vbFNwZWMiOnsibmFtZSI6ImdldF90aW1lIiwiaW5wdXRTY2hlbWEiOnsianNvbiI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19LCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgdGltZSJ9fV19fQ=="
+        },
+        {
+          "method": "GET",
+          "url": "https://weather.example.invalid/v1/current",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://time.example.invalid/v1/now",
+          "headers": [
+            [
+              "x-api-key",
+              "inv-http-tool-key-0001"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://bedrock-runtime.us-east-1.amazonaws.com/model/anthropic.claude-3-5-sonnet-20241022-v2%3A0/converse",
+          "headers": [
+            [
+              ":authority",
+              "bedrock-runtime.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "8c37bdfd-de0d-4fb2-8e5c-fe672042850a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=2"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=INV_AWS_ACCESS_KEY_0001/20260101/us-east-1/bedrock/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=b2016a2707c9dc148cdabff97bb51e426efb074882d5e3f12d50558c7547f383"
+            ],
+            [
+              "content-length",
+              "1177"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/bedrock-runtime#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "30c1ad43a959db14510d685d74f99d24dd3cb6ee71d532819d0529bbee2fbc8d"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlcyI6W3sicm9sZSI6InVzZXIiLCJjb250ZW50IjpbeyJ0ZXh0IjoiV2VhdGhlciBhbmQgdGltZT8ifV19LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InRvb2xVc2UiOnsidG9vbFVzZUlkIjoidHVfYnciLCJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJpbnB1dCI6e319fSx7InRvb2xVc2UiOnsidG9vbFVzZUlkIjoidHVfYnQiLCJuYW1lIjoiZ2V0X3RpbWUiLCJpbnB1dCI6e319fV19LHsicm9sZSI6InVzZXIiLCJjb250ZW50IjpbeyJ0b29sUmVzdWx0Ijp7InRvb2xVc2VJZCI6InR1X2J3IiwiY29udGVudCI6W3sidGV4dCI6IntcInRlbXBDXCI6MjN9In1dLCJzdGF0dXMiOiJzdWNjZXNzIn19LHsidG9vbFJlc3VsdCI6eyJ0b29sVXNlSWQiOiJ0dV9idCIsImNvbnRlbnQiOlt7InRleHQiOiJ7XCJ1dGNcIjpcIjEyOjAwWlwifSJ9XSwic3RhdHVzIjoic3VjY2VzcyJ9fV19XSwic3lzdGVtIjpbeyJ0ZXh0IjoiWW91IGFyZSBhIGhlbHBmdWwgYXNzaXN0YW50IHRoYXQgY2FuIHVzZSB0b29scyB0byBhY2NvbXBsaXNoIHRhc2tzLlxuVXNlIHRoZSB0b29scyBwcm92aWRlZCB0byBnYXRoZXIgaW5mb3JtYXRpb24gb3IgcGVyZm9ybSBhY3Rpb25zIGFzIG5lZWRlZC5cbldoZW4geW91IGhhdmUgZW5vdWdoIGluZm9ybWF0aW9uIHRvIGFuc3dlciB0aGUgdXNlcidzIHJlcXVlc3QsIHJlc3BvbmQgZGlyZWN0bHkuIn1dLCJpbmZlcmVuY2VDb25maWciOnt9LCJ0b29sQ29uZmlnIjp7InRvb2xzIjpbeyJ0b29sU3BlYyI6eyJuYW1lIjoiZ2V0X3dlYXRoZXIiLCJpbnB1dFNjaGVtYSI6eyJqc29uIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX0sImRlc2NyaXB0aW9uIjoiRmV0Y2ggY3VycmVudCB3ZWF0aGVyIn19LHsidG9vbFNwZWMiOnsibmFtZSI6ImdldF90aW1lIiwiaW5wdXRTY2hlbWEiOnsianNvbiI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19LCJkZXNjcmlwdGlvbiI6IkZldGNoIGN1cnJlbnQgdGltZSJ9fV19fQ=="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 32,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "provider": "aws-bedrock",
+          "model": "anthropic.claude-3-5-sonnet-20241022-v2:0"
+        }
+      ],
+      "contentBlocks": [
+        {
+          "type": "tool-use",
+          "toolCallId": "tu_bw",
+          "toolName": "get_weather",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-use",
+          "toolCallId": "tu_bt",
+          "toolName": "get_time",
+          "toolInput": {}
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "tu_bw",
+          "output": "{\"tempC\":23}",
+          "durationMs": 0
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "tu_bt",
+          "output": "{\"utc\":\"12:00Z\"}",
+          "durationMs": 0
+        },
+        {
+          "type": "text-delta",
+          "text": "23C at 12:00Z."
+        }
+      ],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"response\":\"23C at 12:00Z.\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "componentId": "google.gsheets_clear_values",
+  "vendor": "google",
+  "componentName": "gsheets_clear_values",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "spreadsheetId",
+      "range"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "spreadsheetId": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "format": "regex",
+        "pattern": {
+          "source": "^[a-zA-Z0-9_-]+$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=200 characters",
+          "format": "Invalid string: must match pattern /^[a-zA-Z0-9_-]+$/"
+        }
+      },
+      "range": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=500 characters"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

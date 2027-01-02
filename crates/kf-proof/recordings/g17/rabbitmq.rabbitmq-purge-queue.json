@@ -1,0 +1,225 @@
+{
+  "formatVersion": 1,
+  "format": "kf-server-recording-v1",
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "vendor": "rabbitmq",
+  "component": "rabbitmq.rabbitmq-purge-queue",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "good_purge_queue",
+      "kind": "good",
+      "stateBefore": {
+        "exchanges": [
+          {
+            "name": "ex-1",
+            "type": "direct",
+            "durable": true
+          }
+        ],
+        "queues": [
+          {
+            "messages": 1,
+            "name": "q-1",
+            "durable": true
+          }
+        ],
+        "bindings": [
+          {
+            "source_name": "ex-1",
+            "destination_name": "q-1",
+            "routing_key": "rk"
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"queue\":\"q-1\",\"confirmPurge\":true}",
+      "connection": {
+        "authType": "RABBITMQ_USERPASS",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 25672,
+          "username": "kfuser",
+          "password": "kf_rmq_pass_1",
+          "vhost": "/",
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"messageCount\":1}"
+      },
+      "stateAfter": {
+        "exchanges": [
+          {
+            "name": "ex-1",
+            "type": "direct",
+            "durable": true
+          }
+        ],
+        "queues": [
+          {
+            "messages": 0,
+            "name": "q-1",
+            "durable": true
+          }
+        ],
+        "bindings": [
+          {
+            "source_name": "ex-1",
+            "destination_name": "q-1",
+            "routing_key": "rk"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_password",
+      "kind": "wrong password",
+      "stateBefore": {
+        "exchanges": [
+          {
+            "name": "ex-1",
+            "type": "direct",
+            "durable": true
+          }
+        ],
+        "queues": [
+          {
+            "messages": 1,
+            "name": "q-1",
+            "durable": true
+          }
+        ],
+        "bindings": [
+          {
+            "source_name": "ex-1",
+            "destination_name": "q-1",
+            "routing_key": "rk"
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"queue\":\"q-1\",\"confirmPurge\":true}",
+      "connection": {
+        "authType": "RABBITMQ_USERPASS",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 25672,
+          "username": "kfuser",
+          "password": "wrong_password",
+          "vhost": "/",
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Handshake terminated by server: 403 (ACCESS-REFUSED) with message \"ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For details see the broker logfile.\"",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "exchanges": [
+          {
+            "name": "ex-1",
+            "type": "direct",
+            "durable": true
+          }
+        ],
+        "queues": [
+          {
+            "messages": 1,
+            "name": "q-1",
+            "durable": true
+          }
+        ],
+        "bindings": [
+          {
+            "source_name": "ex-1",
+            "destination_name": "q-1",
+            "routing_key": "rk"
+          }
+        ]
+      }
+    },
+    {
+      "name": "private_behind_public_name",
+      "kind": "private address behind public name",
+      "stateBefore": {
+        "exchanges": [
+          {
+            "name": "ex-1",
+            "type": "direct",
+            "durable": true
+          }
+        ],
+        "queues": [
+          {
+            "messages": 1,
+            "name": "q-1",
+            "durable": true
+          }
+        ],
+        "bindings": [
+          {
+            "source_name": "ex-1",
+            "destination_name": "q-1",
+            "routing_key": "rk"
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"queue\":\"q-1\",\"confirmPurge\":true}",
+      "connection": {
+        "authType": "RABBITMQ_USERPASS",
+        "creds": {
+          "host": "private-behind-public.test",
+          "port": 25672,
+          "username": "kfuser",
+          "password": "kf_rmq_pass_1",
+          "vhost": "/",
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "host: host not allowed",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "exchanges": [
+          {
+            "name": "ex-1",
+            "type": "direct",
+            "durable": true
+          }
+        ],
+        "queues": [
+          {
+            "messages": 1,
+            "name": "q-1",
+            "durable": true
+          }
+        ],
+        "bindings": [
+          {
+            "source_name": "ex-1",
+            "destination_name": "q-1",
+            "routing_key": "rk"
+          }
+        ]
+      }
+    }
+  ]
+}

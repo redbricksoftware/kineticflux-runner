@@ -1,0 +1,181 @@
+{
+  "formatVersion": 1,
+  "componentId": "paypal.paypal-capture-order",
+  "vendor": "paypal",
+  "vendorDisplayName": "PayPal",
+  "vendorIcon": "Wallet",
+  "componentName": "paypal-capture-order",
+  "displayName": "Capture Order",
+  "description": "Capture payment for an approved PayPal order",
+  "icon": "Wallet",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "PAYPAL_OAUTH2"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json",
+    "Prefer": "return=representation"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "host-selector",
+    "displayName": "PayPal Environment",
+    "credentialField": "environment",
+    "hosts": {
+      "sandbox": "https://api-m.sandbox.paypal.com",
+      "live": "https://api-m.paypal.com"
+    },
+    "defaultKey": "sandbox"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "POST",
+    "pathTemplate": "/v2/checkout/orders/{orderId}/capture",
+    "pathParams": {
+      "orderId": {
+        "from": "input",
+        "name": "orderId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "json",
+      "fields": {},
+      "omitNullOrUndefined": true
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200,
+      201
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "written-id",
+      "paths": [
+        "$.status"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "write-idempotent",
+    "proof": {
+      "kind": "idempotency-key",
+      "headerName": "PayPal-Request-Id",
+      "fromInput": "idempotencyKey"
+    }
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "PayPal Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "orderId",
+      "type": "STRING",
+      "displayName": "Order ID",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "idempotencyKey",
+      "type": "STRING",
+      "displayName": "Idempotency Key",
+      "required": false,
+      "default": null,
+      "info": "Maps to PayPal-Request-Id.",
+      "advanced": true,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "displayName": "Result",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "status",
+      "displayName": "Status",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.status"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "captureId",
+      "displayName": "Capture ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.purchase_units[0].payments.captures[0].id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

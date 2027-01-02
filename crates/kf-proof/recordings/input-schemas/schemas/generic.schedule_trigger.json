@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "componentId": "generic.schedule_trigger",
+  "vendor": "generic",
+  "componentName": "schedule_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [],
+    "fields": {},
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,280 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "core",
+  "component": "kineticflux.memory",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "(inputs) => ((inputs['mode'] ?? 'RETRIEVE') === 'RETRIEVE' ? 'read-only' : 'idempotent')",
+  "cases": [
+    {
+      "name": "retrieve_empty",
+      "kind": "ordinary",
+      "inputs": "{\"mode\":\"RETRIEVE\",\"sessionId\":\"sess-1\",\"n\":10,\"tokenCap\":4000}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "conversationOps": [
+        {
+          "op": "loadWindow",
+          "args": {
+            "sessionId": "sess-1",
+            "flowId": "flow-rec-1",
+            "flowRunId": "run-rec-1",
+            "n": 10,
+            "order": "ASC"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"history\":[],\"summary\":null,\"historyText\":\"\",\"conversationId\":\"conv-1\"}"
+      }
+    },
+    {
+      "name": "retrieve_with_summary_and_history",
+      "kind": "ordinary",
+      "inputs": "{\"mode\":\"RETRIEVE\",\"sessionId\":\"sess-1\",\"n\":10,\"tokenCap\":4000}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "conversationOps": [
+        {
+          "op": "loadWindow",
+          "args": {
+            "sessionId": "sess-1",
+            "flowId": "flow-rec-1",
+            "flowRunId": "run-rec-1",
+            "n": 10,
+            "order": "ASC"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"history\":[{\"role\":\"SYSTEM\",\"text\":\"Summary of earlier conversation:\\nUser asked about billing.\"},{\"role\":\"USER\",\"text\":\"Where is my invoice?\"},{\"role\":\"ASSISTANT\",\"text\":\"I emailed INV-42.\"}],\"summary\":\"User asked about billing.\",\"historyText\":\"SYSTEM: Summary of earlier conversation:\\nUser asked about billing.\\nUSER: Where is my invoice?\\nASSISTANT: I emailed INV-42.\",\"conversationId\":\"conv-1\"}"
+      }
+    },
+    {
+      "name": "store_append_turns",
+      "kind": "ordinary",
+      "inputs": "{\"mode\":\"STORE\",\"sessionId\":\"sess-1\",\"userText\":\"Thanks!\",\"assistantText\":\"You are welcome!\",\"senderName\":\"Alice\",\"channelKind\":\"SLACK\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "conversationOps": [
+        {
+          "op": "append",
+          "args": {
+            "sessionId": "sess-1",
+            "flowId": "flow-rec-1",
+            "flowRunId": "run-rec-1",
+            "idempotencyKey": "run-rec-1:v-rec-1",
+            "channelKind": "SLACK",
+            "channelRef": {},
+            "messages": [
+              {
+                "role": "USER",
+                "text": "Thanks!",
+                "senderName": "Alice"
+              },
+              {
+                "role": "ASSISTANT",
+                "text": "You are welcome!"
+              }
+            ]
+          }
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"history\":[],\"summary\":null,\"historyText\":\"\",\"conversationId\":\"conv-1\"}"
+      }
+    },
+    {
+      "name": "store_with_summarizer_llm",
+      "kind": "ordinary",
+      "inputs": "{\"mode\":\"STORE\",\"sessionId\":\"sess-1\",\"n\":4,\"tokenCap\":100,\"userText\":\"Summarize now\",\"assistantText\":\"Done summarizing.\"}",
+      "connection": null,
+      "eventFilter": null,
+      "summarizerLlmConfig": {
+        "modelSource": "BYO",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "openaiCredential": "01950000-0000-7000-8000-000000000101"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6ImNoYXRjbXBsLXJlYy0xIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTcwMDAwMDAwMCwibW9kZWwiOiJncHQtNG8tbWluaSIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVXBkYXRlZCByb2xsaW5nIHN1bW1hcnkuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo5MCwiY29tcGxldGlvbl90b2tlbnMiOjE1fX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer inv-openai-key-0001"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "user-agent",
+              "OpenAI/JS 7.82.1"
+            ],
+            [
+              "x-stainless-arch",
+              "x64"
+            ],
+            [
+              "x-stainless-lang",
+              "js"
+            ],
+            [
+              "x-stainless-os",
+              "Linux"
+            ],
+            [
+              "x-stainless-package-version",
+              "7.82.1"
+            ],
+            [
+              "x-stainless-retry-count",
+              "0"
+            ],
+            [
+              "x-stainless-runtime",
+              "node"
+            ],
+            [
+              "x-stainless-runtime-version",
+              "v22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJtb2RlbCI6ImdwdC00by1taW5pIiwibWVzc2FnZXMiOlt7InJvbGUiOiJzeXN0ZW0iLCJjb250ZW50IjoiWW91IGNvbXByZXNzIGNoYXQgaGlzdG9yeS4gR2l2ZW4gdGhlIGV4aXN0aW5nIHN1bW1hcnkgYW5kIHRoZSBuZXcgdHVybnMsIHByb2R1Y2UgYW4gdXBkYXRlZCBjb25jaXNlIHN1bW1hcnkgKDw9IDIwMCB3b3JkcykgY2FwdHVyaW5nIGR1cmFibGUgZmFjdHMsIGRlY2lzaW9ucywgYW5kIHVzZXIgcHJlZmVyZW5jZXMuIE91dHB1dCBvbmx5IHRoZSBzdW1tYXJ5LiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50IjoiRXhpc3Rpbmcgc3VtbWFyeTpcblByaW9yIHN1bW1hcnkuXG5cbk5ldyB0dXJuczpcblVTRVI6IFR1cm4gMTogeHh4eHh4eHh4eHh4eHh4eHh4eHhcbkFTU0lTVEFOVDogVHVybiAyOiB4eHh4eHh4eHh4eHh4eHh4eHh4eCJ9XX0="
+        }
+      ],
+      "billingUsage": [
+        {
+          "inputTokens": 90,
+          "outputTokens": 15,
+          "provider": "openai",
+          "model": "gpt-4o-mini"
+        }
+      ],
+      "contentBlocks": [],
+      "logs": [],
+      "conversationOps": [
+        {
+          "op": "append",
+          "args": {
+            "sessionId": "sess-1",
+            "flowId": "flow-rec-1",
+            "flowRunId": "run-rec-1",
+            "idempotencyKey": "run-rec-1:v-rec-1",
+            "channelKind": "SLACK",
+            "channelRef": {},
+            "messages": [
+              {
+                "role": "USER",
+                "text": "Summarize now"
+              },
+              {
+                "role": "ASSISTANT",
+                "text": "Done summarizing."
+              }
+            ]
+          }
+        },
+        {
+          "op": "loadWindow",
+          "args": {
+            "sessionId": "sess-1",
+            "flowId": "flow-rec-1",
+            "flowRunId": "run-rec-1",
+            "order": "ASC",
+            "n": 4
+          }
+        },
+        {
+          "op": "loadWindow",
+          "args": {
+            "sessionId": "sess-1",
+            "flowId": "flow-rec-1",
+            "flowRunId": "run-rec-1",
+            "order": "ASC",
+            "n": 50,
+            "afterSeq": 2
+          }
+        },
+        {
+          "op": "saveSummary",
+          "args": {
+            "conversationId": "conv-1",
+            "flowRunId": "run-rec-1",
+            "summary": "Updated rolling summary.",
+            "summarizedThroughSeq": 4
+          }
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"history\":[],\"summary\":null,\"historyText\":\"\",\"conversationId\":\"conv-1\"}"
+      }
+    },
+    {
+      "name": "missing_conversation_store",
+      "kind": "odd input",
+      "inputs": "{\"mode\":\"RETRIEVE\",\"sessionId\":\"sess-1\"}",
+      "connection": null,
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Memory component requires a conversation store (chat run context). Make sure the flow is triggered by a Chat Trigger.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

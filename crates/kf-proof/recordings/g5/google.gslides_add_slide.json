@@ -1,0 +1,2295 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g5",
+  "component": "google.gslides_add_slide",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "ordinary_add",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"insertionIndex\":2,\"layout\":\"BLANK\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "103"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn0sImluc2VydGlvbkluZGV4IjoyfX1dfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_CAPTION_ONLY",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"CAPTION_ONLY\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "91"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkNBUFRJT05fT05MWSJ9fX1dfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_TITLE",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"TITLE\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IlRJVExFIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_TITLE_AND_BODY",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"TITLE_AND_BODY\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "93"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IlRJVExFX0FORF9CT0RZIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_TITLE_AND_TWO_COLUMNS",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"TITLE_AND_TWO_COLUMNS\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "100"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IlRJVExFX0FORF9UV09fQ09MVU1OUyJ9fX1dfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_TITLE_ONLY",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"TITLE_ONLY\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "89"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IlRJVExFX09OTFkifX19XX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_SECTION_HEADER",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"SECTION_HEADER\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "93"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IlNFQ1RJT05fSEVBREVSIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_SECTION_TITLE_AND_DESCRIPTION",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"SECTION_TITLE_AND_DESCRIPTION\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "108"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IlNFQ1RJT05fVElUTEVfQU5EX0RFU0NSSVBUSU9OIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_ONE_COLUMN_TEXT",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"ONE_COLUMN_TEXT\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "94"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6Ik9ORV9DT0xVTU5fVEVYVCJ9fX1dfQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_MAIN_POINT",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"MAIN_POINT\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "89"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6Ik1BSU5fUE9JTlQifX19XX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "ordinary_enum_layout_BIG_NUMBER",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\",\"layout\":\"BIG_NUMBER\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJwcmVzZW50YXRpb25JZCI6InAxIiwicmVwbGllcyI6W3siY3JlYXRlU2xpZGUiOnsib2JqZWN0SWQiOiJzMiJ9fV19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "89"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJJR19OVU1CRVIifX19XX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"slideObjectId\":\"s2\",\"presentationId\":\"p1\"}"
+      }
+    },
+    {
+      "name": "odd_missing_presentationId",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): presentationId: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "presentationId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Unauthorized",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Internal Server Error",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_403_usage_limit",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJjb2RlIjo0MDMsIm1lc3NhZ2UiOiJSYXRlIExpbWl0IEV4Y2VlZGVkIiwiZXJyb3JzIjpbeyJyZWFzb24iOiJ1c2VyUmF0ZUxpbWl0RXhjZWVkZWQiLCJtZXNzYWdlIjoiUmF0ZSBMaW1pdCBFeGNlZWRlZCJ9XX19"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate Limit Exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Google Slides could not be read, so the request may have been carried out. Look in Google Slides before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Google Slides could not be read, so the request may have been carried out. Look in Google Slides before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Google Slides could not be read, so the request may have been carried out. Look in Google Slides before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Google Slides could not be read, so the request may have been carried out. Look in Google Slides before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "GOOGLE_OAUTH2",
+        "creds": {
+          "accessToken": "ya29.invented_access_token",
+          "grantedScopes": [
+            "https://www.googleapis.com/auth/adwords",
+            "https://www.googleapis.com/auth/analytics.readonly",
+            "https://www.googleapis.com/auth/calendar",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.events.readonly",
+            "https://www.googleapis.com/auth/chat.messages",
+            "https://www.googleapis.com/auth/chat.messages.create",
+            "https://www.googleapis.com/auth/chat.messages.readonly",
+            "https://www.googleapis.com/auth/chat.spaces",
+            "https://www.googleapis.com/auth/chat.spaces.readonly",
+            "https://www.googleapis.com/auth/contacts",
+            "https://www.googleapis.com/auth/contacts.readonly",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/documents.readonly",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+            "https://www.googleapis.com/auth/gmail.labels",
+            "https://www.googleapis.com/auth/gmail.modify",
+            "https://www.googleapis.com/auth/gmail.readonly",
+            "https://www.googleapis.com/auth/gmail.send",
+            "https://www.googleapis.com/auth/presentations",
+            "https://www.googleapis.com/auth/presentations.readonly",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets.readonly"
+          ]
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://slides.googleapis.com/v1/presentations/p1:batchUpdate",
+          "headers": [
+            [
+              "accept",
+              "*/*"
+            ],
+            [
+              "accept-encoding",
+              "gzip"
+            ],
+            [
+              "authorization",
+              "Bearer ya29.invented_access_token"
+            ],
+            [
+              "content-length",
+              "84"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "slides.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/9.4.2 (gzip)"
+            ],
+            [
+              "x-goog-api-client",
+              "gdcl/9.4.2 gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "eyJyZXF1ZXN0cyI6W3siY3JlYXRlU2xpZGUiOnsic2xpZGVMYXlvdXRSZWZlcmVuY2UiOnsicHJlZGVmaW5lZExheW91dCI6IkJMQU5LIn19fV19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Google Slides could not be read, so the request may have been carried out. Look in Google Slides before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"presentationId\":\"p1\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "GSlidesAddSlideComponent: expected GOOGLE_OAUTH2 ConnectorInstance, got WRONG_AUTH_TYPE",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

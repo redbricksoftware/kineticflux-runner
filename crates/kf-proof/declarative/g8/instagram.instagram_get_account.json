@@ -1,0 +1,237 @@
+{
+  "formatVersion": 1,
+  "componentId": "instagram.instagram_get_account",
+  "vendor": "instagram",
+  "vendorDisplayName": "Instagram",
+  "vendorIcon": "Instagram",
+  "componentName": "instagram_get_account",
+  "displayName": "Get Account",
+  "description": "Retrieve details for an Instagram Business or Creator account by its IG User ID",
+  "icon": "Instagram",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://graph.facebook.com/v19.0"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/{igUserId}",
+    "pathParams": {
+      "igUserId": {
+        "from": "input",
+        "name": "igUserId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "fields": {
+        "from": "literal",
+        "value": "id,username,name,biography,followers_count,follows_count,media_count,profile_picture_url"
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Instagram Connection",
+      "required": true,
+      "default": null,
+      "info": "Instagram connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "igUserId",
+      "type": "STRING",
+      "displayName": "IG User ID",
+      "required": true,
+      "default": null,
+      "info": "The Instagram Business or Creator account ID (numeric).",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "IG User ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "username",
+      "displayName": "Username",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.username"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "name",
+      "displayName": "Name",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.name"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "biography",
+      "displayName": "Biography",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.biography"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "followersCount",
+      "displayName": "Followers Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.followers_count"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    },
+    {
+      "name": "followsCount",
+      "displayName": "Follows Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.follows_count"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    },
+    {
+      "name": "mediaCount",
+      "displayName": "Media Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.media_count"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    },
+    {
+      "name": "profilePictureUrl",
+      "displayName": "Profile Picture URL",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.profile_picture_url"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

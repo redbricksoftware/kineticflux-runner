@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "componentId": "datadog.datadog_create_event",
+  "vendor": "datadog",
+  "componentName": "datadog_create_event",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "title",
+      "text",
+      "alertType",
+      "tagList",
+      "priority"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "title": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "text": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "alertType": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "info",
+        "values": [
+          "info",
+          "warning",
+          "error",
+          "success"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"info\"|\"warning\"|\"error\"|\"success\""
+        }
+      },
+      "tagList": {
+        "kind": "union",
+        "optional": true,
+        "options": [
+          {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          {
+            "kind": "array",
+            "element": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "errors": {
+              "type": "Invalid input: expected array, received <type>"
+            }
+          }
+        ],
+        "errors": {
+          "union": "Invalid input"
+        }
+      },
+      "priority": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "normal",
+        "values": [
+          "normal",
+          "low"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"normal\"|\"low\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "tagList|0",
+      "canonical": "parseTextList (string JSON/CSV -> string[])",
+      "source": "src/connectors/_textList.ts:2"
+    }
+  ]
+}

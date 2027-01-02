@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "componentId": "harvest.harvest_create_time_entry",
+  "vendor": "harvest",
+  "componentName": "harvest_create_time_entry",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "projectId",
+      "taskId",
+      "spentDate",
+      "hours",
+      "notes"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "projectId": {
+        "kind": "number",
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1"
+        }
+      },
+      "taskId": {
+        "kind": "number",
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1"
+        }
+      },
+      "spentDate": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^\\d{4}-\\d{2}-\\d{2}$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Must be YYYY-MM-DD format"
+        }
+      },
+      "hours": {
+        "kind": "number",
+        "optional": true,
+        "coerce": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received NaN",
+          "min": "Too small: expected number to be >0"
+        }
+      },
+      "notes": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

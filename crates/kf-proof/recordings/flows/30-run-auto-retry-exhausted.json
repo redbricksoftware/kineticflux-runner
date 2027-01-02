@@ -1,0 +1,1428 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "30-run-auto-retry-exhausted",
+  "category": "retry",
+  "description": "Run-level autoRetry exhausts maxRetries=2 on 503",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "runConfig": {
+    "autoRetry": true,
+    "maxRetries": 2,
+    "pollTimeoutMs": 45000
+  },
+  "vendorAnswers": [
+    {
+      "status": 503,
+      "json": {
+        "err": "still down"
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "h1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/always-503",
+          "maxAttempts": 1
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 2,
+      "maxRetries": 2,
+      "autoRetry": true,
+      "result": {
+        "outputs": {}
+      },
+      "error": {
+        "code": "CONNECTOR_NETWORK_ERROR",
+        "type": "RetryableEngineError",
+        "details": {
+          "vertexId": "h1",
+          "componentType": "kineticflux.http_request"
+        },
+        "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+        "retryable": true,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/always-503",
+          "method": "GET",
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+          "errorType": "RetryableEngineError",
+          "retryable": true,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/always-503",
+          "method": "GET",
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+          "errorType": "RetryableEngineError",
+          "retryable": true,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "RetryableEngineError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+          "retryable": true,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "RetryableEngineError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+          "retryable": true,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [
+      {
+        "method": "GET",
+        "path": "/always-503",
+        "headers": [],
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/always-503",
+        "headers": [],
+        "body": ""
+      }
+    ],
+    "terminalNotifications": [
+      {
+        "organizationId": "56af20cb-bcc7-43b9-b63b-6d7ebc0cc520",
+        "flowId": "076f7ece-75c7-4f14-8e64-ca7b7b60618e",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9f00f9e3-bf5d-4f24-86ea-1ad3a28f04d0",
+        "flowId": "4c2b0717-392b-45cc-99f5-2267cec6080e",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "8be84a49-e9f2-4969-9785-0122733b946f",
+        "flowId": "3e6f99ee-8be4-4db3-bc69-cf612defe3a0",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc5b-4a1b-7374-87e1-f1c06ddd4b22",
+        "flowId": "01a2cc5b-4a1c-79f7-9ffa-5acb41d6032f",
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "expected generic_http, got generic-http",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc5b-b9b2-7d4b-ad24-3745b2bc978e",
+        "flowId": "01a2cc5b-b9b5-7066-ac4a-edddacd17345",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc5c-7454-7c34-8b6d-44d759568e0e",
+        "flowId": "01a2cc5c-7456-703f-82bc-84108a3fc277",
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "core.http-request: svc transport error: Connection refused (os error 61)",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc5d-d965-79c1-a6e8-98b8be1e4a0d",
+        "flowId": "01a2cc5d-d967-71a3-b21c-9309db28e505",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc5f-4b53-7c8e-8cb7-020a73ab5efe",
+        "flowId": "01a2cc5f-4b55-7306-b33c-1b44f9b66123",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc60-5e41-768c-9939-012980114900",
+        "flowId": "01a2cc60-5e43-742a-b3bf-c32e0356d600",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc61-76ee-775e-a586-928b86e89552",
+        "flowId": "01a2cc61-76f0-7031-91cf-d150d7f029a1",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc61-f4de-7105-8d6c-4fa683cf845c",
+        "flowId": "01a2cc61-f4df-7443-8411-c312a0401ae1",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc6c-2252-75c2-9cc5-4038eccead3c",
+        "flowId": "01a2cc6c-2254-7727-9e0f-6e159f4acca1",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc6c-93b6-786d-9524-44b80e60b147",
+        "flowId": "01a2cc6c-93b8-76d7-965b-3749e9210100",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc6d-0199-7ba7-8a45-742ff69145d4",
+        "flowId": "01a2cc6d-019b-7903-a2d5-8db56b00d02b",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "01a2cc6d-84c2-7e77-b038-2bd07dd584cd",
+        "flowId": "01a2cc6d-84c4-746c-b713-5fadc1533b97",
+        "status": "SUCCEEDED",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "0f75cf80-12b5-47a4-9b35-cd082833bb5d",
+        "flowId": "0fe730c7-99af-4ebc-87f3-63d8ac163e31",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "a0e978ff-b5d4-41ac-a0af-e70cd307f114",
+        "flowId": "1980dc81-201d-416d-a826-4580bef95622",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "72d7af0c-b888-422f-a058-50b9672a257a",
+        "flowId": "6367a563-40ec-4e32-ac94-c0f3afb60ab1",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h_err' threw: HTTP GET http://127.0.0.1:59473/err → 500 after 1 attempts: {\"err\":\"boom\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "146d1c56-adc0-4e59-84fa-8be80eabd6b4",
+        "flowId": "c45624d6-511b-45fd-9d34-337109d5bee3",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "c1a663aa-75d9-434f-b665-1863eac98554",
+        "flowId": "66983ff7-88b6-47be-8993-b4a957be03f4",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:59473/down → 503 after 3 attempts: {\"err\":\"down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7e20fb95-ca82-4be3-a373-5896b6c9e2ec",
+        "flowId": "9c02b75e-6560-4f92-b480-f8b761ee3e78",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h_err' threw: HTTP GET $VENDOR_URL/err → 500 after 1 attempts: {\"err\":\"boom\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "4cd52bf1-9cd1-4db7-9b75-05712d49e102",
+        "flowId": "187f2229-5c59-4460-9559-e7637506c837",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "d383cbe3-c1f1-45a4-8225-c5307428a7fe",
+        "flowId": "03a44421-5782-4394-98d5-6df306a4d62d",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:58840/fail → 500 after 1 attempts: {\"error\":\"boom\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "54926bd8-a259-462c-8fc5-533543ab07b8",
+        "flowId": "954cadbb-dbc8-4ddf-bf05-6838959f880d",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "8fae0f40-e81b-45ed-b0cf-cae2f54515f1",
+        "flowId": "350bf7f3-ec34-470c-97cc-665d2faae289",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'h1' (input): headers.step: Invalid input: expected string, received number",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "6bbe0496-e67b-49ea-9c11-24db18f92709",
+        "flowId": "520e71ac-fef6-435c-9e67-6ab2af46042b",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "488807bc-7284-4117-a229-495e0181d20c",
+        "flowId": "63e376ef-8282-4530-84a8-e2eb09c2431a",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "70d3fb13-3d01-4518-ba82-80a13cdfbd6b",
+        "flowId": "f8e97eae-3d41-471e-a973-e8eef77e3485",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "8bcb3af8-cdf3-44fd-acfc-b6f45bbe7af7",
+        "flowId": "bdc6ef4a-9036-4252-bf8d-c5f7b0dd9117",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7c21467c-0115-44d9-a910-429b5094a3a7",
+        "flowId": "b958e9e0-de2c-4145-a398-a86a5b8453ad",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "969b1890-a209-466d-b83c-ce6a44d8dcf5",
+        "flowId": "291c0feb-85e1-464b-99c0-df1c862fa5a0",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "3355e936-bae2-45af-8c47-8ef510a8da96",
+        "flowId": "d11997b4-c271-4106-a6c4-0cf0a9d3795a",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7bf6bfa7-744e-454a-88a4-3c05b887ff01",
+        "flowId": "571d59ba-a96b-4283-beb4-afd163f47cbd",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9f6a6f20-c0d5-4321-b912-5d8e8fb8baa7",
+        "flowId": "14d95d55-dbe9-47c3-a628-bb01926b585f",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "f1f3be42-10e6-4938-a66e-877e4792f542",
+        "flowId": "971be210-219c-4601-b3c6-14c647c724cf",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9cab0fe9-074f-426e-953f-bc143f6abb69",
+        "flowId": "7ebd2f2f-f009-4710-960e-0d871317bf59",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "Halt",
+        "errorMessage": "Run halted: {\"vertexId\":\"h1\",\"componentId\":\"kineticflux.http_request\",\"errorType\":\"EngineError\",\"code\":\"CONNECTOR_API_ERROR\",\"message\":\"Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/missing → 404 after 1 attempts: {\\\"error\\\":\\\"not found\\\"}\",\"retryable\":false,\"userMessage\":null,\"timestamp\":\"2026-12-31T18:33:21.659Z\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "b8e5a849-c757-4fbf-877b-bd6cf5090a99",
+        "flowId": "050a102d-4bee-4841-856d-32c591fba00d",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "a16a6348-b6bb-4a46-ad6c-4ce12ccfa3c8",
+        "flowId": "e6c79793-172f-4acb-8f0d-0aa89c0f31bc",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "1da91da1-9ff5-4baf-bbff-52e91890af6c",
+        "flowId": "370d549a-e71e-44ef-acac-fdc92db0a01d",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "fb94bde0-d5f8-43ca-ab53-eda364974986",
+        "flowId": "c052cc00-ead9-4c20-b9c5-c3ff7325e2ce",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "d82a0535-e19b-4c0b-a52a-e903a5253f23",
+        "flowId": "fbd7bfde-8e77-4dee-8222-58143ca18130",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "07a4eef1-49f4-453e-820f-71c9bb426e50",
+        "flowId": "e690edb8-18f8-42fa-a0bd-8aeb98538bf3",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "f6d3fffb-9269-48d6-abeb-11269b8601fe",
+        "flowId": "d485eebe-d835-4b2b-aaf1-3a80449efd3c",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "95a063d4-dbf2-4315-86eb-dce36bbbdc61",
+        "flowId": "3ee0553f-676f-4847-8efd-9c10795527b8",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "c5dfc5fa-f555-437a-bce3-3c72f4c19a79",
+        "flowId": "0c38d6dd-0fe0-4cd3-9fbf-519c2d5b9a23",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "b149967d-e0ae-4c48-9068-678c1561585b",
+        "flowId": "23ab7547-c729-4422-adb9-96a2949e4d87",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "cff66eb1-30a5-46ab-908f-b75a353ddf9d",
+        "flowId": "ba9e51bd-0893-420e-9c97-7fc7b9ccc094",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.flow_return' at vertex 'ret' threw: [\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "b9eec44c-0bb1-4d1b-a35d-ab789e998c43",
+        "flowId": "802189f3-830b-4293-b932-20a4f2088e5a",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "5026c675-84aa-4076-b273-ba12e370cc7d",
+        "flowId": "ce3c9a99-7fe1-4593-86e0-1340cc0acb74",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "926160c6-96e0-403a-9d68-6edf5a895ed5",
+        "flowId": "3189129b-8610-4402-94f6-31b4ead7b725",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "68109944-70eb-43d5-8229-3b1645b66ac0",
+        "flowId": "f74bac02-0c66-4e91-aa12-cc6785ebac11",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "10e7d9cc-fff8-4f6b-bdc2-bbfd87f4bc60",
+        "flowId": "0e8e57fd-d147-4530-9197-d0d8f9286e35",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "a2189823-6a85-451b-af7a-3aac6ffbc401",
+        "flowId": "9c10377f-6d81-4317-aaa8-557096e21aba",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "Halt",
+        "errorMessage": "Run halted: {\"vertexId\":\"h1\",\"componentId\":\"kineticflux.http_request\",\"errorType\":\"EngineError\",\"code\":\"CONNECTOR_API_ERROR\",\"message\":\"Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:59473/missing → 404 after 1 attempts: {\\\"error\\\":\\\"not found\\\"}\",\"retryable\":false,\"userMessage\":null,\"timestamp\":\"2026-12-31T18:30:14.427Z\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "4a0e4804-481c-4d7f-9781-9c9eed39559d",
+        "flowId": "7960a2ca-4faf-4160-a46e-9d7f958fa145",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "8a3840fa-04ec-4b15-b4ac-2d0b2d69091e",
+        "flowId": "3d8ace6f-05b4-4d8a-af0d-afb1f349c874",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "61ed9fee-cf37-4a6b-9b2f-a1cada8f889d",
+        "flowId": "0e238752-e5a4-4dc1-8594-a7c4b6ae9048",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:58840/down → 503 after 3 attempts: {\"err\":\"down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "44036e52-5f55-4e73-b583-61efd1055001",
+        "flowId": "7df81840-897d-424b-bb43-de2f60363507",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "0ff483fc-f1ea-45ed-b7f7-a7e0bafe78eb",
+        "flowId": "9b8a73fe-5609-4dde-a7db-5cb9e9cbc3c1",
+        "flowName": null,
+        "status": "CANCELLED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9f1efc90-173b-43eb-bb28-e1c48f473f50",
+        "flowId": "1c39b6b0-4315-438d-9542-fb53a8b72a9d",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "c5deb0fd-50d8-4a34-859d-484e6776e8b5",
+        "flowId": "5d7e4b70-cef0-4f04-8347-ab5948d50542",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:58840/a failed after 1 attempt(s): no response within 30 s",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "6a462b34-c656-4b5b-9d48-a286cc5b398f",
+        "flowId": "14247ff6-972e-47e2-beac-32259efa335f",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "4b01238a-980c-4247-95f6-559b22905a08",
+        "flowId": "0448560d-c508-4938-ac87-dcd912efdaca",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "052f7447-2c12-4fa1-9dd0-1c4e019e0b33",
+        "flowId": "7c3da6ef-5d4f-4964-b20a-f1fa31a45f2a",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.template-render' at vertex 'r1' threw: Template render failed: \"name\" not defined in [object Object] - 1:12",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "2a1b17c4-f2c8-45c5-9a49-12411851338b",
+        "flowId": "c6f7a892-7a3a-49f1-9e17-b2d32f269efb",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "935a8634-3350-4d71-8ae4-0915de839906",
+        "flowId": "98a7d838-d633-4fbf-b0e1-c078bfb9e895",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "2d5c38e2-9b07-4931-b08c-9f30d1f4e9fb",
+        "flowId": "1353f999-35c2-4325-abdd-5e6bd617527a",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "f5a6e771-194e-4dbe-be71-6c1f53356031",
+        "flowId": "9b6754db-aa36-4a6e-825e-6857509c22b8",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "ffa49fd6-6a39-4132-a627-dea05d194ef2",
+        "flowId": "67c80bc0-0749-465a-b2ce-82ef089e2fee",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:59473/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "67eceb97-8bb6-4c63-80b2-2c19917ead7b",
+        "flowId": "56c5395f-74b3-445d-ba10-21a1d4c1b48f",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "300163fa-5547-4667-80be-5b351e1b9714",
+        "flowId": "5cfde7ed-3e3e-4dd6-a727-9c05fd813f1c",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "95c8bc39-2ca1-4920-9ebd-86eeaf3d8fb3",
+        "flowId": "6a8cca04-eaaa-45c5-b8d6-c875122c9e94",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9483be75-09f5-4d89-91df-cacc80c82975",
+        "flowId": "baa9663b-ff9a-4054-b404-0eb5102f84ae",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "9c45815d-1932-4ccd-b4c5-de8bb76ec845",
+        "flowId": "8f379234-760b-414d-a59d-9dcadbe65506",
+        "flowName": null,
+        "status": "CANCELLED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "b599b3e1-7a85-45ab-b7d2-8d7160e902c3",
+        "flowId": "c974797e-b332-4114-a485-53132ac89a90",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:58840/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "10bf971e-bab0-4fac-8a1d-a963ef644672",
+        "flowId": "3fffa5ab-cde1-4b42-b1c0-c7b7ff00efc3",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "dd3e621a-9111-4ee2-980b-f3ae7372c493",
+        "flowId": "a8437209-592b-4fb3-82fa-cfbba1dad829",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "becb2075-bedf-49e9-808a-4103d56cd34c",
+        "flowId": "f8c20356-4e08-463c-af75-ff28de73e200",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "18a7e944-fdc2-4e0f-a7c2-d4bb0a1b77c0",
+        "flowId": "4825ae88-fbfc-4265-adb0-e529d09a1d9b",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "8d0575af-0a98-45f2-a458-aca675ce746e",
+        "flowId": "85a4f84b-f0d2-402b-bc99-d4c04b999451",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/down → 503 after 3 attempts: {\"err\":\"down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "b1774b25-2a72-4e08-b4d9-e3164650947d",
+        "flowId": "70ec43ae-954a-4929-a93a-d9ed483bb649",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "3145060f-6070-47c4-af20-97f0c0845f74",
+        "flowId": "98f485fb-f875-4eb1-b908-5a891fd5845f",
+        "flowName": null,
+        "status": "TIMED_OUT",
+        "errorType": "timeout",
+        "errorMessage": "exceeded 2s",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "f3ea0354-de57-45e0-92f0-cd0646371f53",
+        "flowId": "d20d3f32-54ac-4fc8-95b3-bca5ae560244",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "e9977045-13fb-4e70-94f6-ab896ae29a18",
+        "flowId": "b6a0e676-8370-4b37-8383-37d82f46dac6",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "ddbf032f-7d82-43c4-a458-528d0a3d6b6d",
+        "flowId": "7026d855-a95c-438c-9307-02f33293c892",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'tpl' (input): data: Data must be an object, whose keys are the variables of the template, or a list",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7aade414-0651-4b42-8070-573f3218cc31",
+        "flowId": "d920bdb8-1da2-43ce-8a7e-57d7a2d1d7e3",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7c9ba44c-d889-49a3-a666-f204e037774d",
+        "flowId": "1228b246-4140-4fe1-b12f-595a6959a061",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.data-mapper' at vertex 'm1' threw: Cannot read properties of undefined (reading 'inferred')",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "618b2f0e-e6ec-44b4-95bf-250d23542190",
+        "flowId": "0017a70d-8db4-4b76-b826-27b0e27d1443",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "4ba6484e-7fd1-43ab-b0fa-3a369a2f7ae6",
+        "flowId": "f70c7b0f-0f18-48d2-be59-1fdd8ccd3406",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "81dbc9d5-9ec7-4e8c-9973-2b824339dd88",
+        "flowId": "51dca1a9-ed65-40a7-8377-abad35d6b5b7",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "522a18dd-715e-4c5a-ace5-cb2f251a0c24",
+        "flowId": "9e3427ff-76b7-40f3-8b33-b61fb403ad2a",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "6d68bd8e-5183-459d-8415-498f8aecb744",
+        "flowId": "a93e464e-3e71-4bab-8afe-b369968cee4d",
+        "flowName": null,
+        "status": "CANCELLED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "19ceb227-c709-416d-9c6d-3954a8873fd6",
+        "flowId": "77824d4a-1320-4364-9d8d-d5a7bc056ced",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "96f8b16c-8b72-4918-bce6-1b78b29456ad",
+        "flowId": "75185020-00f6-47f0-ae34-d6a6bb2ab096",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.flow_return' at vertex 'ret' threw: [\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "a3cbfd13-f56a-4659-9872-d0966456f72c",
+        "flowId": "8061aa6c-5760-4dae-8caa-2921c3f94aeb",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "3dfa4866-695a-418d-9b86-fe72ccae483d",
+        "flowId": "70a344cf-2ea2-43af-a0c7-af7d6c11fd05",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "4a301ca7-ac26-4b4b-9918-18a5cfcf32e8",
+        "flowId": "5760af25-0972-4a1a-9896-39f8b86c0ca7",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "8ff47b91-56ee-48b2-9ef8-35aed0ab179c",
+        "flowId": "438e7578-80aa-4ef0-b771-e0d7271fe379",
+        "flowName": null,
+        "status": "CANCELLED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "566b5704-3304-482f-9941-bdab583853c5",
+        "flowId": "4d2f1d9b-2c84-4a1b-a0f1-ff21fad10dd6",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "a5354411-e4d6-4907-8222-f967d03efb7a",
+        "flowId": "b68372d9-8aec-48ad-85ba-1f8ab7678242",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:58840/missing → 404 after 1 attempts: {\"error\":\"not found\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "e391fc05-a1f8-480f-a894-a2b0b7883cdc",
+        "flowId": "3b2e5f91-4421-4e7a-873f-00e8c029a705",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "efb0eeab-1c76-4ff1-b4b1-bbf4a06c2f94",
+        "flowId": "462049d1-3f17-4c96-b65a-11f58e6158f7",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "a406cc00-2db3-46b7-86bf-0525389c8acc",
+        "flowId": "64415c7d-39cd-4a85-afe4-306a7ba7bc97",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:58840/p1 failed after 1 attempt(s): no response within 30 s",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "6f25e8b9-85cd-441c-af4c-9f43c61b524d",
+        "flowId": "2b35d3e4-d947-43c3-ac26-7fd0687f98c6",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.loop' at vertex 'loop1' threw: EngineError: Component 'core.json-transform' at vertex 'j_bad' threw: parse requires data to be a string",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "5e63a6c1-31ae-42aa-9b22-82743df03612",
+        "flowId": "cbb40578-9c44-4b88-af25-2eab9ad7dce5",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "bf18cd04-691f-4636-bba1-7d1d4b93330d",
+        "flowId": "5777f3d0-8bbe-4da6-9b99-bbe94e9340ef",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "47727851-e33a-43a8-bba6-2e5daae28c96",
+        "flowId": "9d674341-fbe0-4933-b426-0e46ee2b8e14",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "b63415c7-1aeb-4def-86f8-76c90f3fc764",
+        "flowId": "b6f3dcc3-2b6a-4683-8afc-bb670a44484d",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "e3c727bd-1eec-4bf3-b99b-be5fb825220b",
+        "flowId": "229c7eeb-9d12-47e5-9dc8-da18d7865bea",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "92144340-ebed-4445-984e-d718e34b2f34",
+        "flowId": "8e80d286-0739-4bcf-834c-1254bcf8466f",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'm1' (input): leftKey: leftKey is required when mode is not \"concat\"; rightKey: rightKey is required when mode is not \"concat\"",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "ca148611-d004-42f7-9439-11c627b91d4a",
+        "flowId": "d1f843ab-d9d9-48c1-9144-bfa30bdd3c57",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.template-render' at vertex 'r1' threw: Template render failed: \"name\" not defined in [object Object] - 1:12",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "d9e34390-32c9-4ceb-8b13-fd7a0c0f352b",
+        "flowId": "0d321850-0aa4-407d-96f5-a203af2cd8fd",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "3cc0eeb7-950c-425b-86ea-c1c6bd9b85bc",
+        "flowId": "a9282d52-fb9d-4dcb-8ff9-119e32e0b84c",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h_ok' threw: HTTP GET http://127.0.0.1:58840/ok failed after 1 attempt(s): no response within 30 s",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "56af20cb-bcc7-43b9-b63b-6d7ebc0cc520",
+        "flowId": "076f7ece-75c7-4f14-8e64-ca7b7b60618e",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "c9aabaa0-c90f-4431-b03f-35110d4a8258",
+        "flowId": "c8a6121f-9ff6-4147-8585-f217f6786ac9",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "213f880f-66d0-4ca2-aed1-967f27eb869a",
+        "flowId": "2d554dfb-d2c7-4f9e-b768-c0e1c0340546",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.json-transform' at vertex 'j1' threw: JSON parse failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "c208b5b7-c041-4ef2-a050-a6f5617abad9",
+        "flowId": "e0af3ed8-f139-4857-bf13-7460d9cdb028",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7cd26ef9-8f77-46d0-9ba8-fa020aaf3900",
+        "flowId": "474d3a2f-9739-4bf4-a5f6-56bba0321c56",
+        "flowName": null,
+        "status": "TIMED_OUT",
+        "errorType": "timeout",
+        "errorMessage": "exceeded 2s",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "40305c0b-918a-4403-bcaf-d7e7b1f497e3",
+        "flowId": "c2a52f25-995d-45ed-9847-05858cb30eaa",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'eh1' (input): caughtError: Invalid input: expected object, received undefined",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "7eeeda49-21c9-4ac7-ba5e-43fb42247b7e",
+        "flowId": "358f054d-ac62-43bd-ad3c-0e067211855e",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:58840/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "034371ff-7098-4b51-bdf4-e7ff5926066b",
+        "flowId": "a2d93b3d-efa5-41f8-af73-7b6d4bd2426a",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineValidationError",
+        "errorMessage": "Validation failed at vertex 'f' (input): data: Data must be an object, whose keys are the variables of the template, or a list",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "d2a035cb-9f24-45e7-a7fb-349cd8af1244",
+        "flowId": "e2192683-5f43-4bd7-b93d-202971f15017",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET http://127.0.0.1:59473/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "55d725a4-666b-4063-91d0-7bee141eec9b",
+        "flowId": "d7a13bde-1682-4731-b53e-69468bcd0f21",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/always-503 → 503 after 1 attempts: {\"err\":\"still down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 2
+  }
+}

@@ -1,0 +1,7148 @@
+{
+  "format": "kf-probe-recording-v1",
+  "runnerCommit": "805aa64",
+  "fixedNow": "2026-01-01T00:00:00.000Z",
+  "endpoint": "POST /probe/credential-test",
+  "needsConnectorCode": true,
+  "cases": [
+    {
+      "name": "chargebee_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "20ae4af3c609b2e998f156745895fc53098799f5d9c3abc8467e5e96d512af57"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJsaXN0IjpbXX0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-test.chargebee.com/api/v2/subscriptions?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic Y2JfdGVzdF9rZXlfaW52ZW50ZWRfMTo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "chargebee_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "7f4ffa64e0aa417ba53d09d5d1f2332d0322b94fb310f294a9e9dee1796a758d"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-test.chargebee.com/api/v2/subscriptions?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic Y2JfdGVzdF9rZXlfaW52ZW50ZWRfMTo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "94"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Chargebee API key\"}"
+      }
+    },
+    {
+      "name": "chargebee_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d2cdd99f7a629a8c86cef7b6ba88a1b7a74a14060459f212fe883d923f3e6825"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-test.chargebee.com/api/v2/subscriptions?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic Y2JfdGVzdF9rZXlfaW52ZW50ZWRfMTo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "81"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"API key lacks permission for this resource\"}"
+      }
+    },
+    {
+      "name": "chargebee_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "7108eef03170ad26ff9f5bac80bc155fefad1cadd7c22501be1897f652c0b2f6"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-test.chargebee.com/api/v2/subscriptions?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic Y2JfdGVzdF9rZXlfaW52ZW50ZWRfMTo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "82"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by Chargebee — retry shortly\"}"
+      }
+    },
+    {
+      "name": "chargebee_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "c4c16c6fde73bd36620b4656bfb0c0f90c3088cd777df2bce0b96798b2f4be9c"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-test.chargebee.com/api/v2/subscriptions?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic Y2JfdGVzdF9rZXlfaW52ZW50ZWRfMTo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "71"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Chargebee test failed: HTTP 500 \"}"
+      }
+    },
+    {
+      "name": "chargebee_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "01a81cdf7f7e73847e9833f86b5878eed8348637d6ab9ad488aa8200b3442be5"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-test.chargebee.com/api/v2/subscriptions?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic Y2JfdGVzdF9rZXlfaW52ZW50ZWRfMTo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Chargebee — check network and site name\"}"
+      }
+    },
+    {
+      "name": "chargebee_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "fb6cac5098133095e84026ffa929f6607dba2185cfdcf47827d46e0ec1cdde45"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-test.chargebee.com/api/v2/subscriptions?limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic Y2JfdGVzdF9rZXlfaW52ZW50ZWRfMTo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Chargebee — check network and site name\"}"
+      }
+    },
+    {
+      "name": "chargebee_missing_key",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-missing_key"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6e82a2d5d85714bdbee642c0e8b5893818b05402e97f729e1824a2c851a0037e"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"acme-test\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "94"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Chargebee API key\"}"
+      }
+    },
+    {
+      "name": "chargebee_bad_site",
+      "kind": "invalid",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-chargebee-bad_site"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6342def2821d648575f6f90cb460925c1a12b1b8124b73b5643abe94a29915df"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"chargebee\",\"fields\":{\"site\":\"bad.site\",\"apiKey\":\"cb_test_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "171"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Chargebee test failed: Invalid site: expected a bare subdomain label (alphanumeric + hyphens, no dots or slashes), got: \\\"bad.site\\\"\"}"
+      }
+    },
+    {
+      "name": "connectwise_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "63a1468e6321f429265ff23b32a235f79085f8be4ed682cc829a2729371016ec"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"cw-client-invented-1\",\"companyId\":\"acme\",\"publicKey\":\"cw-pub-invented-1\",\"privateKey\":\"cw-priv-invented-1\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ2ZXJzaW9uIjoidjIwMjQifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api-na.myconnectwise.net/v4_6_release/apis/3.0/system/info",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWNtZStjdy1wdWItaW52ZW50ZWQtMTpjdy1wcml2LWludmVudGVkLTE="
+            ],
+            [
+              "clientid",
+              "cw-client-invented-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "connectwise_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "cb262d7062641f0ae6976d04ddee8b4cb44bca51c1af510f164c7e74112e8659"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"cw-client-invented-1\",\"companyId\":\"acme\",\"publicKey\":\"cw-pub-invented-1\",\"privateKey\":\"cw-priv-invented-1\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api-na.myconnectwise.net/v4_6_release/apis/3.0/system/info",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWNtZStjdy1wdWItaW52ZW50ZWQtMTpjdy1wcml2LWludmVudGVkLTE="
+            ],
+            [
+              "clientid",
+              "cw-client-invented-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "145"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your ConnectWise credentials (clientId, companyId, publicKey, privateKey)\"}"
+      }
+    },
+    {
+      "name": "connectwise_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "56d8e28fe5b7fcf61121c709f55bb956dd148b44c66f42d0bcc77e7f6e9e3443"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"cw-client-invented-1\",\"companyId\":\"acme\",\"publicKey\":\"cw-pub-invented-1\",\"privateKey\":\"cw-priv-invented-1\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api-na.myconnectwise.net/v4_6_release/apis/3.0/system/info",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWNtZStjdy1wdWItaW52ZW50ZWQtMTpjdy1wcml2LWludmVudGVkLTE="
+            ],
+            [
+              "clientid",
+              "cw-client-invented-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "101"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the API member may lack required permissions\"}"
+      }
+    },
+    {
+      "name": "connectwise_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "25f6118797e6c5ef8518ec7b1d8dae26478266c0c8a1f6103a6bb680d17ae4c2"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"cw-client-invented-1\",\"companyId\":\"acme\",\"publicKey\":\"cw-pub-invented-1\",\"privateKey\":\"cw-priv-invented-1\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api-na.myconnectwise.net/v4_6_release/apis/3.0/system/info",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWNtZStjdy1wdWItaW52ZW50ZWQtMTpjdy1wcml2LWludmVudGVkLTE="
+            ],
+            [
+              "clientid",
+              "cw-client-invented-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "84"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by ConnectWise — retry shortly\"}"
+      }
+    },
+    {
+      "name": "connectwise_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "dd9e745718beaa55ebd619875e2b7b706abe49ae5e313299a1325a9a8a82ac8c"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"cw-client-invented-1\",\"companyId\":\"acme\",\"publicKey\":\"cw-pub-invented-1\",\"privateKey\":\"cw-priv-invented-1\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api-na.myconnectwise.net/v4_6_release/apis/3.0/system/info",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWNtZStjdy1wdWItaW52ZW50ZWQtMTpjdy1wcml2LWludmVudGVkLTE="
+            ],
+            [
+              "clientid",
+              "cw-client-invented-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "72"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"ConnectWise test failed: HTTP 500\"}"
+      }
+    },
+    {
+      "name": "connectwise_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "01f3ca22db78caec16798cdccc6b4442ecb8005b620569a5d6d4a03958aee7b8"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"cw-client-invented-1\",\"companyId\":\"acme\",\"publicKey\":\"cw-pub-invented-1\",\"privateKey\":\"cw-priv-invented-1\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api-na.myconnectwise.net/v4_6_release/apis/3.0/system/info",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWNtZStjdy1wdWItaW52ZW50ZWQtMTpjdy1wcml2LWludmVudGVkLTE="
+            ],
+            [
+              "clientid",
+              "cw-client-invented-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "112"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach ConnectWise — check your siteUrl and network connection\"}"
+      }
+    },
+    {
+      "name": "connectwise_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "cab42bb8f412ebf045b8854dfa03c50c83da41a824242346e682e954a3cec8e2"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"cw-client-invented-1\",\"companyId\":\"acme\",\"publicKey\":\"cw-pub-invented-1\",\"privateKey\":\"cw-priv-invented-1\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api-na.myconnectwise.net/v4_6_release/apis/3.0/system/info",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWNtZStjdy1wdWItaW52ZW50ZWQtMTpjdy1wcml2LWludmVudGVkLTE="
+            ],
+            [
+              "clientid",
+              "cw-client-invented-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "112"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach ConnectWise — check your siteUrl and network connection\"}"
+      }
+    },
+    {
+      "name": "connectwise_missing_client",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-missing_client"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "80ef78e310b6da18aaa6dbce29a10f410440ff8f2437bf4ac61fb0ac098dc18f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"companyId\":\"acme\",\"publicKey\":\"p\",\"privateKey\":\"s\",\"siteUrl\":\"api-na.myconnectwise.net\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "60"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Client ID is required\"}"
+      }
+    },
+    {
+      "name": "connectwise_ssrf_loopback",
+      "kind": "address refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-connectwise-ssrf_loopback"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "0dba41c961fcbe89f58f875f431e57d71263ad0d0a4e35fc573020af3527d3ae"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"connectwise\",\"fields\":{\"clientId\":\"c\",\"companyId\":\"a\",\"publicKey\":\"p\",\"privateKey\":\"s\",\"siteUrl\":\"127.0.0.1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "78"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"siteUrl is not reachable from this host\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f8487d20279c5b3c814ff5a76c262a75a990b7c28ea4436350f79bde6dfdbc34"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200/\",\"username\":\"elastic\",\"password\":\"es_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjbHVzdGVyX25hbWUiOiJkZW1vIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://es.example.com:9200/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic ZWxhc3RpYzplc19wYXNzX2ludmVudGVkXzE="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "elasticsearch_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d9b14346feb7e5b405edd6d2baa453b136a54bc7fa1b7ab1b810649c38084b73"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200/\",\"username\":\"elastic\",\"password\":\"es_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://es.example.com:9200/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic ZWxhc3RpYzplc19wYXNzX2ludmVudGVkXzE="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "112"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Elasticsearch username and password\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "2f3e5952f2b8c82fe05d5f38fa3381321c64fe20fd96ab73591ee9d68b3162c5"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200/\",\"username\":\"elastic\",\"password\":\"es_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://es.example.com:9200/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic ZWxhc3RpYzplc19wYXNzX2ludmVudGVkXzE="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "102"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the credentials may lack required permissions\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "b893c8443ddda1eb56fe20e2faf41d33faf2c2197e617db2065db43a9baba0a5"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200/\",\"username\":\"elastic\",\"password\":\"es_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://es.example.com:9200/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic ZWxhc3RpYzplc19wYXNzX2ludmVudGVkXzE="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "86"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by Elasticsearch — retry shortly\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f674a6e27ef8cb976c2c67576bc88f9c96158af6f737e14cb3f6f4265fd7d09c"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200/\",\"username\":\"elastic\",\"password\":\"es_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://es.example.com:9200/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic ZWxhc3RpYzplc19wYXNzX2ludmVudGVkXzE="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "74"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Elasticsearch test failed: HTTP 500\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "e2209df73264e35c471e033b6b148fe49536ca0bdb4117419678be3b110e91a4"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200/\",\"username\":\"elastic\",\"password\":\"es_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://es.example.com:9200/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic ZWxhc3RpYzplc19wYXNzX2ludmVudGVkXzE="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "119"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Elasticsearch — check the base URL and your network connection\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "480a5e0b5be49e04a45405ce3bb137f325174a3f0ecbb91f41cf4c9d520249ff"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200/\",\"username\":\"elastic\",\"password\":\"es_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://es.example.com:9200/",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic ZWxhc3RpYzplc19wYXNzX2ludmVudGVkXzE="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "119"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Elasticsearch — check the base URL and your network connection\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_missing_password",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-missing_password"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "abd5f39fc831fe87e1f6e06b9c5f788dbd9f5b34c8b49864d7cf86d03bfef807"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://es.example.com:9200\",\"username\":\"elastic\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "59"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Password is required\"}"
+      }
+    },
+    {
+      "name": "elasticsearch_ssrf_private",
+      "kind": "address refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-elasticsearch-ssrf_private"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "a7ab142b0fc398ab531227f9839220b4fa5dfd48ef9a0151f03dd2a55cbee1f4"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"elasticsearch\",\"fields\":{\"baseUrl\":\"https://10.0.0.5:9200\",\"username\":\"elastic\",\"password\":\"p\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "78"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"baseUrl is not reachable from this host\"}"
+      }
+    },
+    {
+      "name": "freshdesk_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d0a1c3ba247ca6c1955072b5b534bf3199c17aa8c271fc8b179e0fddd53d9e96"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\",\"apiKey\":\"fd_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "W10="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fd.freshdesk.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZmRfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "freshdesk_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "9804b57c18a93b6a49f361ea18c437ce665f5d0d55b545e6f26e34d6e0cb3d85"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\",\"apiKey\":\"fd_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fd.freshdesk.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZmRfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "94"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Freshdesk API key\"}"
+      }
+    },
+    {
+      "name": "freshdesk_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "c3ec8f2a62df313ab5b1116163083ea0712bf12539e6ef5d611c090d70905bea"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\",\"apiKey\":\"fd_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fd.freshdesk.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZmRfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "81"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"API key lacks permission for this resource\"}"
+      }
+    },
+    {
+      "name": "freshdesk_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "c25c817e280ae2b45eedcd17d50ca0e243e7d75bd7d28905fe02ff53abd311b3"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\",\"apiKey\":\"fd_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fd.freshdesk.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZmRfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "82"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by Freshdesk — retry shortly\"}"
+      }
+    },
+    {
+      "name": "freshdesk_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "db259e1f2ed546814de5eda0d92c1f42da505f3fd7abd65934dbb5111cfa4e0f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\",\"apiKey\":\"fd_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fd.freshdesk.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZmRfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "71"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Freshdesk test failed: HTTP 500 \"}"
+      }
+    },
+    {
+      "name": "freshdesk_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "9b7aa8b7a4ba759f0ca43e5e22ab56acc5a6d0f60a9a10e83a7997bdf3747719"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\",\"apiKey\":\"fd_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fd.freshdesk.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZmRfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Freshdesk — check network and subdomain\"}"
+      }
+    },
+    {
+      "name": "freshdesk_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "dc0ca18041a63d62512e36bfb02ff0e4de7cf5820717bc69200c90699720b17c"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\",\"apiKey\":\"fd_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fd.freshdesk.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZmRfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Freshdesk — check network and subdomain\"}"
+      }
+    },
+    {
+      "name": "freshdesk_missing_key",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshdesk-missing_key"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "e1fbce1e636bf0401a5666e5efebb06edf811e7a8fc8b653cb8207c66c1ab40b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshdesk\",\"fields\":{\"subdomain\":\"acme-fd\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "94"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Freshdesk API key\"}"
+      }
+    },
+    {
+      "name": "freshservice_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "7496a5f20b67e3b3c1dd94fd6d5b4f21ed5c9db6f7d501236a906f7844827b5e"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"domain\":\"acme-fs\",\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ0aWNrZXRzIjpbXX0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fs.freshservice.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZnNfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "freshservice_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "bdafbee9446a827449760604a44d50a658c8a65944bb2b6e7636919b7b078559"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"domain\":\"acme-fs\",\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fs.freshservice.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZnNfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "97"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Freshservice API key\"}"
+      }
+    },
+    {
+      "name": "freshservice_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "b62a4a384b479053ed21674d19f16755bbe259465134e5efd4ccfbed90794c68"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"domain\":\"acme-fs\",\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fs.freshservice.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZnNfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "81"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"API key lacks permission for this resource\"}"
+      }
+    },
+    {
+      "name": "freshservice_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "efe6a6c11674dc352648de768d343ee9e1baef67954fdef58532bee8fa412018"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"domain\":\"acme-fs\",\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fs.freshservice.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZnNfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "85"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by Freshservice — retry shortly\"}"
+      }
+    },
+    {
+      "name": "freshservice_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "63f7b1b43e0683ea1aaa5d243684461b128c0a12280350b89ac8142c9c6e4c24"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"domain\":\"acme-fs\",\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fs.freshservice.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZnNfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "74"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Freshservice test failed: HTTP 500 \"}"
+      }
+    },
+    {
+      "name": "freshservice_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "397a35742f93a3510afd5c95bc4a96c6617c21177144cfb6eae796e6e5bcbb48"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"domain\":\"acme-fs\",\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fs.freshservice.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZnNfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Freshservice — check network and domain\"}"
+      }
+    },
+    {
+      "name": "freshservice_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f2fad61b3abbac04ea60ebbe2bb8776b8fa02bc50e2a750413cd1a9170b54fa1"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"domain\":\"acme-fs\",\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-fs.freshservice.com/api/v2/tickets?per_page=1",
+          "headers": [
+            [
+              "authorization",
+              "Basic ZnNfa2V5X2ludmVudGVkXzE6WA=="
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Freshservice — check network and domain\"}"
+      }
+    },
+    {
+      "name": "freshservice_missing_domain",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-freshservice-missing_domain"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6fffa13a417ee38736c3969141daede2a992543e75cdf3d8a247c71a549dfc23"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"freshservice\",\"fields\":{\"apiKey\":\"fs_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "97"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Freshservice API key\"}"
+      }
+    },
+    {
+      "name": "maxio_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "77aa654db38b90054140fbbe2d22eb031b6fcfa29f4bebd536581112e4fb8b20"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJzdGF0cyI6e319"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "maxio_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "110bf6d0b172f4b117285f6fb34658115adf9b9b8454dae9ee92fb739e36883d"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "90"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Maxio API key\"}"
+      }
+    },
+    {
+      "name": "maxio_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6eed3a3e9b1c407a4dee677a842121a1dd32bf82067c88dea28f2f65827ec966"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "98"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the API key may lack required permissions\"}"
+      }
+    },
+    {
+      "name": "maxio_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "447bafc955df1119b7e8309c826737d8f793c9f88dbbf38755804bfdb93e4dfb"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "78"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by Maxio — retry shortly\"}"
+      }
+    },
+    {
+      "name": "maxio_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "32ae8214fc914e1f189e762f95585a0bb68787d4fcca5b834ec71f32c907c99b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "66"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Maxio test failed: HTTP 500\"}"
+      }
+    },
+    {
+      "name": "maxio_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "0ad3023b354b52732d3b8a12caaeff781ec0baab7a5e24a5f573f3a0941fd4f7"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "109"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Maxio — verify your subdomain and network connection\"}"
+      }
+    },
+    {
+      "name": "maxio_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8db6e5c2abf6c504857138a7dc3cca9fa6a383de7d89f9426aa68329c7d7c236"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "109"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Maxio — verify your subdomain and network connection\"}"
+      }
+    },
+    {
+      "name": "maxio_not_found_404",
+      "kind": "not found",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-not_found_404"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "88383d31f1ef750053b1ab8b3487b4f59a41d5bf7cf6999a7f9b4444d7373504"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\",\"apiKey\":\"mx_key_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6Ik5vdCBGb3VuZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-mx.chargify.com/stats.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic bXhfa2V5X2ludmVudGVkXzE6eA=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "93"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Subdomain not found — verify your Chargify subdomain\"}"
+      }
+    },
+    {
+      "name": "maxio_missing_key",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-maxio-missing_key"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "9ddafbac03789d73ca228103ccb6e939de931a3ea2b7017ab449cbb688f8c725"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"maxio\",\"fields\":{\"subdomain\":\"acme-mx\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "58"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"API key is required\"}"
+      }
+    },
+    {
+      "name": "servicenow_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8011a486e21886bc0eb8f37771443d9894f93ef6fcbd7ccad47c412a558bcfee"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\",\"password\":\"sn_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJyZXN1bHQiOltdfQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://dev12345.service-now.com/api/now/table/sys_user?sysparm_limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRtaW46c25fcGFzc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "servicenow_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "05328831fdf00b8bc4f66ab81de24ce1e81fae8ea2b53742e8cd014c8bf64cfb"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\",\"password\":\"sn_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://dev12345.service-now.com/api/now/table/sys_user?sysparm_limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRtaW46c25fcGFzc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "109"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your ServiceNow username and password\"}"
+      }
+    },
+    {
+      "name": "servicenow_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "5d0343eaa4cac827d8a89e790392a305b07e1428019e6c8ce01ba24bf155ff97"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\",\"password\":\"sn_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://dev12345.service-now.com/api/now/table/sys_user?sysparm_limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRtaW46c25fcGFzc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "84"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Credentials lack permission for this resource\"}"
+      }
+    },
+    {
+      "name": "servicenow_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8d12f6e1b5c04b4fb6eb6e32575637ab276fff400b6711f2e4aed8c13c0b8874"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\",\"password\":\"sn_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://dev12345.service-now.com/api/now/table/sys_user?sysparm_limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRtaW46c25fcGFzc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "83"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by ServiceNow — retry shortly\"}"
+      }
+    },
+    {
+      "name": "servicenow_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "ed7dbe52f6393d956a3efcb49a17dda9b680f2a23846846e6137034630d5f4cd"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\",\"password\":\"sn_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://dev12345.service-now.com/api/now/table/sys_user?sysparm_limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRtaW46c25fcGFzc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "72"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"ServiceNow test failed: HTTP 500 \"}"
+      }
+    },
+    {
+      "name": "servicenow_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "ae8c321a68e31dfed7e61eac42d78201b5cdebabbff06e524554c543583cbf10"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\",\"password\":\"sn_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://dev12345.service-now.com/api/now/table/sys_user?sysparm_limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRtaW46c25fcGFzc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "101"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach ServiceNow — check network and instance name\"}"
+      }
+    },
+    {
+      "name": "servicenow_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d8fed9218217b84368743d4cf966eb8d5a7d4140aabfaa2216bd93da62ca24f0"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\",\"password\":\"sn_pass_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://dev12345.service-now.com/api/now/table/sys_user?sysparm_limit=1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWRtaW46c25fcGFzc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "101"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach ServiceNow — check network and instance name\"}"
+      }
+    },
+    {
+      "name": "servicenow_missing_pass",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-servicenow-missing_pass"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "47e8d8fafd761cf6dbb9b4748ef0e9ab409db285bfac5393716d4e016c95a588"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"servicenow\",\"fields\":{\"instance\":\"dev12345\",\"username\":\"admin\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "109"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your ServiceNow username and password\"}"
+      }
+    },
+    {
+      "name": "woocommerce_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "cb287f06ad831ae9ab75fe38ae47d697ce9dfed23dd19d2c899bf3dda9236501"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com/\",\"consumerKey\":\"ck_invented_1\",\"consumerSecret\":\"cs_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlbnZpcm9ubWVudCI6e319"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://shop.example.com/wp-json/wc/v3/system_status",
+          "headers": [
+            [
+              "authorization",
+              "Basic Y2tfaW52ZW50ZWRfMTpjc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "woocommerce_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "9f36ffefb4c6bd35a01929b3f64f4adfd0a3115241dd2fb75d579e5d961f3d46"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com/\",\"consumerKey\":\"ck_invented_1\",\"consumerSecret\":\"cs_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://shop.example.com/wp-json/wc/v3/system_status",
+          "headers": [
+            [
+              "authorization",
+              "Basic Y2tfaW52ZW50ZWRfMTpjc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "121"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your WooCommerce Consumer Key and Consumer Secret\"}"
+      }
+    },
+    {
+      "name": "woocommerce_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "5284cfe2db748d627500bf8ed1ec087268921fbced2b9a0101d2d2e4125f45c8"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com/\",\"consumerKey\":\"ck_invented_1\",\"consumerSecret\":\"cs_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://shop.example.com/wp-json/wc/v3/system_status",
+          "headers": [
+            [
+              "authorization",
+              "Basic Y2tfaW52ZW50ZWRfMTpjc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "126"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Consumer key lacks permission for this resource — ensure Read/Write access is enabled\"}"
+      }
+    },
+    {
+      "name": "woocommerce_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d69510d7ee2a4531a2cfa9af842f572346b56571dbd0d241d6dc7cbe679c1b7d"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com/\",\"consumerKey\":\"ck_invented_1\",\"consumerSecret\":\"cs_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://shop.example.com/wp-json/wc/v3/system_status",
+          "headers": [
+            [
+              "authorization",
+              "Basic Y2tfaW52ZW50ZWRfMTpjc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "84"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by WooCommerce — retry shortly\"}"
+      }
+    },
+    {
+      "name": "woocommerce_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "fb84a088c5dfd73ff477277fb23fa4be9a72a0ea134ec4fb70c637d290a7a36e"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com/\",\"consumerKey\":\"ck_invented_1\",\"consumerSecret\":\"cs_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://shop.example.com/wp-json/wc/v3/system_status",
+          "headers": [
+            [
+              "authorization",
+              "Basic Y2tfaW52ZW50ZWRfMTpjc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "112"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"WooCommerce test failed: HTTP 500 : {\\\"error\\\":\\\"Internal Server Error\\\"}\"}"
+      }
+    },
+    {
+      "name": "woocommerce_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "e60f2b8955dc6cf499d19da96ed02aad6b25152c28e5d917119d280d1c5fbd41"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com/\",\"consumerKey\":\"ck_invented_1\",\"consumerSecret\":\"cs_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://shop.example.com/wp-json/wc/v3/system_status",
+          "headers": [
+            [
+              "authorization",
+              "Basic Y2tfaW52ZW50ZWRfMTpjc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "121"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach WooCommerce store — check the Store URL and network connectivity\"}"
+      }
+    },
+    {
+      "name": "woocommerce_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f9ea7cc3863ec65e313c86e2b50a6be030d6277a4c5f72ffeba6405c17ff7f86"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com/\",\"consumerKey\":\"ck_invented_1\",\"consumerSecret\":\"cs_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://shop.example.com/wp-json/wc/v3/system_status",
+          "headers": [
+            [
+              "authorization",
+              "Basic Y2tfaW52ZW50ZWRfMTpjc19pbnZlbnRlZF8x"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "121"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach WooCommerce store — check the Store URL and network connectivity\"}"
+      }
+    },
+    {
+      "name": "woocommerce_missing_secret",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-missing_secret"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "9ee752de5ee81569a1704dd8588d04cf0b85e675eca9f509d8a004f8bc79c732"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"https://shop.example.com\",\"consumerKey\":\"ck_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "121"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your WooCommerce Consumer Key and Consumer Secret\"}"
+      }
+    },
+    {
+      "name": "woocommerce_ssrf_metadata",
+      "kind": "address refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-woocommerce-ssrf_metadata"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "ffa49c5ae427184d83a7898cd37b0215988fe0a4072188ad8a217c2e5deb8294"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"woocommerce\",\"fields\":{\"storeUrl\":\"http://169.254.169.254/latest\",\"consumerKey\":\"ck\",\"consumerSecret\":\"cs\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "79"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"storeUrl is not reachable from this host\"}"
+      }
+    },
+    {
+      "name": "wufoo_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f3a84fa2663b8f57f823bf94c48b36b591c2c24d96556ca1383614bd89b8f23b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\",\"apiKey\":\"ABCD-1234-EFGH-5678\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJGb3JtcyI6W119"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-wf.wufoo.com/api/v3/forms.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic QUJDRC0xMjM0LUVGR0gtNTY3ODo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "wufoo_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "2844cdd81e6221622d37dda284e82097f493daf441a80bf834b6baed8d47a32e"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\",\"apiKey\":\"ABCD-1234-EFGH-5678\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-wf.wufoo.com/api/v3/forms.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic QUJDRC0xMjM0LUVGR0gtNTY3ODo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "90"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Wufoo API key\"}"
+      }
+    },
+    {
+      "name": "wufoo_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d61a82088b5044c1f49199144dbf9bc9087450876ff741191f75423938514c15"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\",\"apiKey\":\"ABCD-1234-EFGH-5678\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-wf.wufoo.com/api/v3/forms.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic QUJDRC0xMjM0LUVGR0gtNTY3ODo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "81"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"API key lacks permission for this resource\"}"
+      }
+    },
+    {
+      "name": "wufoo_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "0dc79e54751ede24e0dae6d7d68030ffe31267a1b638cd31ad983857e295f5b5"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\",\"apiKey\":\"ABCD-1234-EFGH-5678\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-wf.wufoo.com/api/v3/forms.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic QUJDRC0xMjM0LUVGR0gtNTY3ODo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "78"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by Wufoo — retry shortly\"}"
+      }
+    },
+    {
+      "name": "wufoo_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "79e6f218ed25fc157113187452c7cd398ab83477beaade6526d342d9968f9599"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\",\"apiKey\":\"ABCD-1234-EFGH-5678\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-wf.wufoo.com/api/v3/forms.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic QUJDRC0xMjM0LUVGR0gtNTY3ODo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "67"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Wufoo test failed: HTTP 500 \"}"
+      }
+    },
+    {
+      "name": "wufoo_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "4292409a541bc4df6f4fce359a3647a80422d6695d22e082c93b285dbd667b37"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\",\"apiKey\":\"ABCD-1234-EFGH-5678\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-wf.wufoo.com/api/v3/forms.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic QUJDRC0xMjM0LUVGR0gtNTY3ODo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "92"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Wufoo — check network and subdomain\"}"
+      }
+    },
+    {
+      "name": "wufoo_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "76e8eb50a31b72d4e002cd7972a5702168d8a7d292117462553cc9acc4c26cb5"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\",\"apiKey\":\"ABCD-1234-EFGH-5678\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-wf.wufoo.com/api/v3/forms.json",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic QUJDRC0xMjM0LUVGR0gtNTY3ODo="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "92"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Wufoo — check network and subdomain\"}"
+      }
+    },
+    {
+      "name": "wufoo_missing_key",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-wufoo-missing_key"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d582943feeb6ee9b43ffaf5c1425d8ba102c54da25408efc7b128573803adafc"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"wufoo\",\"fields\":{\"subdomain\":\"acme-wf\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "104"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your Wufoo API key and subdomain\"}"
+      }
+    },
+    {
+      "name": "zendesk_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-good_200"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "4194ebfe2d4147635aebf9228c5f5ca6f5b2d81e9bd290b8e0aa7a81eb7a573f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1c2VyIjp7ImlkIjo0Mn19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "zendesk_auth_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-auth_401"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "ecd5cdc93a670ab4f8e82b85acb85cb704ddfe9e15582ec51af44d0ae431b416"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your email and API token\"}"
+      }
+    },
+    {
+      "name": "zendesk_forbidden_403",
+      "kind": "forbidden",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-forbidden_403"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "20c00b140dca5b34a0224fea4491884d57ea89ea2ddd14a2ece9131f68c12667"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "100"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the API token may lack required permissions\"}"
+      }
+    },
+    {
+      "name": "zendesk_rate_429",
+      "kind": "rate limited",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-rate_429"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "abf0d8e2b7df3534ab867b8d936a0b2a1496876fea7901e0f0d6a559833d89db"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlRvbyBNYW55IFJlcXVlc3RzIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "80"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Rate-limited by Zendesk — retry shortly\"}"
+      }
+    },
+    {
+      "name": "zendesk_vendor_500",
+      "kind": "vendor 500",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-vendor_500"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "da2505d795f418bab70eceaaf5cbc4cf53743e560f3870ad16fac85cda4cfdc5"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "70"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Zendesk test failed: status 500\"}"
+      }
+    },
+    {
+      "name": "zendesk_net_refused",
+      "kind": "vendor away",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-net_refused"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "eae47b373ede53e9270156b0499eb78dfd8923483d85213e223cdc99f67f2a8b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ECONNREFUSED",
+            "message": "connect ECONNREFUSED"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "99"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Zendesk — check your subdomain and network\"}"
+      }
+    },
+    {
+      "name": "zendesk_net_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-net_timeout"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6945f1d2bc4aeb702184ecfd99cd5833f2af337ee09fde3444d3cac8cdf71812"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "99"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Zendesk — check your subdomain and network\"}"
+      }
+    },
+    {
+      "name": "zendesk_not_found_404",
+      "kind": "not found",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-not_found_404"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "4df5bb4757bd02d39c13de7790dfd5bef20f7c31982011c068f41ee858c54727"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6Ik5vdCBGb3VuZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "91"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Subdomain not found — verify the Zendesk subdomain\"}"
+      }
+    },
+    {
+      "name": "zendesk_unauth_no_id",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-unauth_no_id"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "b4cecc031afc38ff4c472df21d4e99a533da421017bb31731563eb1c4b5840f5"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ1c2VyIjp7Im5hbWUiOiJBbm9ueW1vdXMgdXNlciJ9fQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://acme-zd.zendesk.com/api/v2/users/me",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Basic YWdlbnRAZXhhbXBsZS5jb20vdG9rZW46emRfdG9rZW5faW52ZW50ZWRfMQ=="
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your email and API token\"}"
+      }
+    },
+    {
+      "name": "zendesk_bad_subdomain",
+      "kind": "invalid",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-bad_subdomain"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "def17d4551818849f7d7e6d3674c6ed7e3de72a40ab4fff991161acd5bf2d752"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"ACME.BAD\",\"email\":\"agent@example.com\",\"apiToken\":\"zd_token_invented_1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "121"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Invalid subdomain — use only lowercase letters, numbers, and hyphens (e.g. acme)\"}"
+      }
+    },
+    {
+      "name": "zendesk_missing_token",
+      "kind": "missing",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "a2-zendesk-missing_token"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "ef68cc73004320337166d1173d8d3007a641a4428451f8c44113c9de2d46c0e2"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"zendesk\",\"fields\":{\"subdomain\":\"acme-zd\",\"email\":\"agent@example.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "71"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Email and API token are required\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.llm-extract",
+  "vendor": "kineticflux",
+  "componentName": "llm-extract",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "llm",
+      "data",
+      "instructions",
+      "schema",
+      "systemPrompt"
+    ],
+    "fields": {
+      "llm": {
+        "kind": "any"
+      },
+      "data": {
+        "kind": "unknown",
+        "optional": true
+      },
+      "instructions": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "schema": {
+        "kind": "record",
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "systemPrompt": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

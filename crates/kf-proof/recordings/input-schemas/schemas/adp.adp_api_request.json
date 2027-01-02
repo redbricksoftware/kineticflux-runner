@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "componentId": "adp.adp_api_request",
+  "vendor": "adp",
+  "componentName": "adp_api_request",
+  "version": 4,
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "endpoint",
+      "custom_path",
+      "resource_id",
+      "method",
+      "query_params",
+      "body",
+      "result_mode",
+      "timeout",
+      "raise_on_status"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "endpoint": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "custom_path": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "resource_id": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "method": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "GET",
+        "values": [
+          "GET",
+          "POST",
+          "PATCH",
+          "PUT",
+          "DELETE"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"GET\"|\"POST\"|\"PATCH\"|\"PUT\"|\"DELETE\""
+        }
+      },
+      "query_params": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "body": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "key",
+            "value"
+          ],
+          "fields": {
+            "key": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "value": {
+              "kind": "unknown"
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "result_mode": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "Top 20",
+        "values": [
+          "Top 20",
+          "All"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"Top 20\"|\"All\""
+        }
+      },
+      "timeout": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 30,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "raise_on_status": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

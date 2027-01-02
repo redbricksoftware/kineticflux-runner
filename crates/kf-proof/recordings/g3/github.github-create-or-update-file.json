@@ -1,0 +1,785 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g3",
+  "component": "github.github-create-or-update-file",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_create_file",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 201,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50Ijp7Im5hbWUiOiJSRUFETUUubWQiLCJwYXRoIjoiUkVBRE1FLm1kIiwic2hhIjoiOTViOTY2YWUxYzE2NmJkOTJmOGFlN2QxYzMxM2U3MzhjNzMxZGZjMyIsImh0bWxfdXJsIjoiaHR0cHM6Ly9naXRodWIuY29tL2FjbWUvYXBwL2Jsb2IvbWFpbi9SRUFETUUubWQifSwiY29tbWl0Ijp7InNoYSI6Ijc2Mzg0MTdkYjZkNTlmM2M0MzFkM2UxZjI2MWNjNjM3MTU1Njg0Y2QiLCJodG1sX3VybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9hY21lL2FwcC9jb21taXQvNzYzOCJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"sha\":\"95b966ae1c166bd92f8ae7d1c313e738c731dfc3\",\"url\":\"https://github.com/acme/app/blob/main/README.md\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\",\"sha\":\"opt-value\",\"branch\":\"opt-value\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 201,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50Ijp7Im5hbWUiOiJSRUFETUUubWQiLCJwYXRoIjoiUkVBRE1FLm1kIiwic2hhIjoiOTViOTY2YWUxYzE2NmJkOTJmOGFlN2QxYzMxM2U3MzhjNzMxZGZjMyIsImh0bWxfdXJsIjoiaHR0cHM6Ly9naXRodWIuY29tL2FjbWUvYXBwL2Jsb2IvbWFpbi9SRUFETUUubWQifSwiY29tbWl0Ijp7InNoYSI6Ijc2Mzg0MTdkYjZkNTlmM2M0MzFkM2UxZjI2MWNjNjM3MTU1Njg0Y2QiLCJodG1sX3VybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9hY21lL2FwcC9jb21taXQvNzYzOCJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9Iiwic2hhIjoib3B0LXZhbHVlIiwiYnJhbmNoIjoib3B0LXZhbHVlIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"sha\":\"95b966ae1c166bd92f8ae7d1c313e738c731dfc3\",\"url\":\"https://github.com/acme/app/blob/main/README.md\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 201,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb250ZW50Ijp7Im5hbWUiOiJSRUFETUUubWQiLCJwYXRoIjoiUkVBRE1FLm1kIiwic2hhIjoiOTViOTY2YWUxYzE2NmJkOTJmOGFlN2QxYzMxM2U3MzhjNzMxZGZjMyIsImh0bWxfdXJsIjoiaHR0cHM6Ly9naXRodWIuY29tL2FjbWUvYXBwL2Jsb2IvbWFpbi9SRUFETUUubWQifSwiY29tbWl0Ijp7InNoYSI6Ijc2Mzg0MTdkYjZkNTlmM2M0MzFkM2UxZjI2MWNjNjM3MTU1Njg0Y2QiLCJodG1sX3VybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9hY21lL2FwcC9jb21taXQvNzYzOCJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJRMkZtdzZrZzhKK2FnQ0FpWVNaaUwyTWxNakFpQ214cGJtVXkifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"sha\":\"95b966ae1c166bd92f8ae7d1c313e738c731dfc3\",\"url\":\"https://github.com/acme/app/blob/main/README.md\"}"
+      }
+    },
+    {
+      "name": "odd_missing_owner",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): owner: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "owner"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of GitHub could not be read, so the request may have been carried out. Look at the repository before you run the step again: GitHub does not recognize a request that it gets a second time.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of GitHub could not be read, so the request may have been carried out. Look at the repository before you run the step again: GitHub does not recognize a request that it gets a second time.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of GitHub could not be read, so the request may have been carried out. Look at the repository before you run the step again: GitHub does not recognize a request that it gets a second time.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of GitHub could not be read, so the request may have been carried out. Look at the repository before you run the step again: GitHub does not recognize a request that it gets a second time.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "GITHUB_PAT",
+        "creds": {
+          "token": "ghp_invented_token"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/acme/app/contents/README.md",
+          "headers": [
+            [
+              "accept",
+              "application/vnd.github.v3+json"
+            ],
+            [
+              "authorization",
+              "token ghp_invented_token"
+            ],
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "user-agent",
+              "octokit-rest.js/22.0.1 octokit-core.js/7.0.8 Node.js/26"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiZG9jcyIsImNvbnRlbnQiOiJhR2s9In0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of GitHub could not be read, so the request may have been carried out. Look at the repository before you run the step again: GitHub does not recognize a request that it gets a second time.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"owner\":\"acme\",\"repo\":\"app\",\"path\":\"README.md\",\"content\":\"hi\",\"message\":\"docs\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "GitHubCreateOrUpdateFileComponent: expected GITHUB_PAT or GITHUB_APP, got WRONG_AUTH_TYPE",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

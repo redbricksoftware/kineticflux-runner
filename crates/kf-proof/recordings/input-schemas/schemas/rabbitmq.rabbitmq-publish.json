@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "componentId": "rabbitmq.rabbitmq-publish",
+  "vendor": "rabbitmq",
+  "componentName": "rabbitmq-publish",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "exchange",
+      "routingKey",
+      "message",
+      "contentType",
+      "headers",
+      "persistent",
+      "failWhenUnroutable"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "exchange": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "routingKey": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "message": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "contentType": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "headers": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "persistent": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "failWhenUnroutable": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "failWhenUnroutable",
+      "canonical": "blankIsMissing (empty string -> undefined)",
+      "source": "src/connectors/_blankText.ts:28"
+    }
+  ]
+}

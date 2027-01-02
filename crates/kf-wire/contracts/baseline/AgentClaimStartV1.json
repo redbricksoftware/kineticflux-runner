@@ -1,0 +1,16 @@
+{
+  "$id": "https://kineticflux.local/contracts/v1/AgentClaimStartV1.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "runnerInstanceId": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "runnerVersion": {
+      "maxLength": 64,
+      "type": "string"
+    }
+  },
+  "title": "AgentClaimStartV1",
+  "type": "object"
+}

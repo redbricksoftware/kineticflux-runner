@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.current_date",
+  "vendor": "kineticflux",
+  "componentName": "current_date",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "timezone"
+    ],
+    "fields": {
+      "timezone": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "UTC",
+        "values": [
+          "UTC",
+          "America/New_York",
+          "America/Chicago",
+          "America/Denver",
+          "America/Los_Angeles",
+          "Europe/London",
+          "Europe/Paris",
+          "Asia/Tokyo",
+          "Asia/Singapore",
+          "Australia/Sydney"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"UTC\"|\"America/New_York\"|\"America/Chicago\"|\"America/Denver\"|\"America/Los_Angeles\"|\"Europe/London\"|\"Europe/Paris\"|\"Asia/Tokyo\"|\"Asia/Singapore\"|\"Australia/Sydney\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

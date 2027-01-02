@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "componentId": "google.gsheets_create_spreadsheet",
+  "vendor": "google",
+  "componentName": "gsheets_create_spreadsheet",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "title",
+      "sheetNames"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "title": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=500 characters"
+        }
+      },
+      "sheetNames": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "errors": {
+            "type": "Invalid input: expected string, received <type>",
+            "minLength": "Too small: expected string to have >=1 characters",
+            "maxLength": "Too big: expected string to have <=200 characters"
+          }
+        },
+        "maxLength": 100,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "maxLength": "Too big: expected array to have <=100 items"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

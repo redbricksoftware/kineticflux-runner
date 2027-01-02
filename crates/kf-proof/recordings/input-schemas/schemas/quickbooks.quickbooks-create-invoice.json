@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "componentId": "quickbooks.quickbooks-create-invoice",
+  "vendor": "quickbooks",
+  "componentName": "quickbooks-create-invoice",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "customerId",
+      "lineItems"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "customerId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "lineItems": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "amount",
+            "description",
+            "itemId"
+          ],
+          "fields": {
+            "amount": {
+              "kind": "number",
+              "errors": {
+                "type": "Invalid input: expected number, received <type>"
+              }
+            },
+            "description": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "itemId": {
+              "kind": "string",
+              "optional": true,
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

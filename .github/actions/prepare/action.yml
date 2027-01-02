@@ -1,0 +1,48 @@
+name: Prepare
+description: Rust, the native libraries and, for the tests that compare with it, the Node runner.
+
+inputs:
+  cache:
+    description: Name of the cache of compiled crates. Jobs with the same name share it.
+    required: true
+  node-runner:
+    description: Also fetch the Node runner.
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Rust
+      shell: bash
+      # The version of rust-version in Cargo.toml, so that it is named in one place.
+      run: |
+        version="$(sed -nE 's/^rust-version = "(.*)"/\1/p' Cargo.toml)"
+        rustup toolchain install "$version" --profile minimal --component clippy
+        rustup default "$version"
+    - uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+      with:
+        shared-key: ${{ inputs.cache }}
+        save-if: ${{ github.ref == 'refs/heads/main' }}
+    - name: libvips and PDFium
+      shell: bash
+      run: ./tools/fetch-native.sh
+    - if: inputs.node-runner == 'true'
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      with:
+        repository: redbricksoftware/kineticflux-runner-node
+        ref: 9773864c584e43f62718d4c1bf05a1880648f3aa
+        path: node-runner
+        persist-credentials: false
+    - if: inputs.node-runner == 'true'
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: '24'
+        cache: npm
+        cache-dependency-path: node-runner/package-lock.json
+    - if: inputs.node-runner == 'true'
+      name: Packages of the Node runner
+      shell: bash
+      working-directory: node-runner
+      run: |
+        npm ci --omit=dev || npm ci --omit=dev
+        echo "KF_NODE_RUNNER_DIST=$PWD/dist" >>"$GITHUB_ENV"

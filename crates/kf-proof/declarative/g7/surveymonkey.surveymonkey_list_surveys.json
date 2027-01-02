@@ -1,0 +1,190 @@
+{
+  "formatVersion": 1,
+  "componentId": "surveymonkey.surveymonkey_list_surveys",
+  "vendor": "surveymonkey",
+  "vendorDisplayName": "SurveyMonkey",
+  "vendorIcon": "ClipboardList",
+  "componentName": "surveymonkey_list_surveys",
+  "displayName": "List Surveys",
+  "description": "List surveys in a SurveyMonkey account",
+  "icon": "ClipboardList",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.surveymonkey.com/v3"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/surveys",
+    "pathParams": {},
+    "query": {
+      "per_page": {
+        "from": "input",
+        "name": "perPage",
+        "default": 50,
+        "omitIfEmpty": false
+      },
+      "page": {
+        "from": "input",
+        "name": "page",
+        "default": 1,
+        "omitIfEmpty": false
+      },
+      "include": {
+        "from": "literal",
+        "value": "date_created"
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.data"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "SurveyMonkey Connection",
+      "required": true,
+      "default": null,
+      "info": "SurveyMonkey connection to use for this node.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "perPage",
+      "type": "NUMBER",
+      "displayName": "Results Per Page",
+      "required": false,
+      "default": null,
+      "info": "Number of surveys to return per page (default: 50, max: 1000).",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "page",
+      "type": "NUMBER",
+      "displayName": "Page",
+      "required": false,
+      "default": null,
+      "info": "Page number to retrieve (default: 1).",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "surveys",
+      "displayName": "Surveys",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": {
+        "id": {
+          "paths": [
+            "$.id"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "title": {
+          "paths": [
+            "$.title"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "createdAt": {
+          "paths": [
+            "$.date_created"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        }
+      }
+    },
+    {
+      "name": "total",
+      "displayName": "Total Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.total"
+      ],
+      "value": null,
+      "fallbackCountOf": "$.data",
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

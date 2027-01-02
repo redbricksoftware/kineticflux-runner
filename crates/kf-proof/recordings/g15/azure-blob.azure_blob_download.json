@@ -1,0 +1,2449 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g15",
+  "component": "azure-blob.azure_blob_download",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_download",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:tN3sYZlH0Bujs5nV0rgIj+oqfaB9UNuEPrVv8K2WLzw="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "3108306b-62b9-4383-bbe5-9d3aa1deea27"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:/M4hFMYSeFRg1fiXFMzdSH8KkFM7OxBeO4ZmvR0IIF0="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "70865c9d-8f91-4720-89f4-a742bc9ad412"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:TO5NR95veayofinkVQ28KUjkk+OfamswNtaCN+trETw="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "d3a77fc4-b535-4e8f-8289-17dbcae294f1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"a.txt\",\"mimeType\":\"application/octet-stream\",\"sizeBytes\":3},\"blobName\":\"a.txt\",\"mimeType\":\"application/octet-stream\",\"sizeBytes\":3}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b/c%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:HIu6mSEdHkmnVX/xycksmPOB5xgaeNOKzv96GNXveBI="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "212fbcfc-77b5-4cea-81b8-cb9819578181"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b/c%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:mSr8gdjDMmE63Of3VBY673XPZe6LQ5t2q8fcH/4549Y="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "d4daf1a4-89b7-4585-9f86-a2a9b971c310"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b/c%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:XKM26R9mBlHt8u2gyVqd+zJjwveOtm8TFPWYSng6YK8="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "6a831597-dd96-422c-b098-f49328fb0384"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"c%20\\\"\\nline2\",\"mimeType\":\"application/octet-stream\",\"sizeBytes\":3},\"blobName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"mimeType\":\"application/octet-stream\",\"sizeBytes\":3}"
+      }
+    },
+    {
+      "name": "odd_missing_container",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): container: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "container"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:P6sghfh8L09glI6JVfi1fDagAEjpUlXWBfmH5ExW/P0="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "927d2d44-16c3-42ce-be5e-41e4f65d5f80"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:0m8Fz2y5aWwKMRsywXvq/nN3AhvIO2Vu9NprSGzHWR4="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "e5bd6de3-0093-4553-ac35-b7b1dc7afd46"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:ff5L8+Wjc6V7LipOgrA4MVgJ7sG5402mK8StfucXbp4="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "78cbc3d5-3963-4bc0-9f62-f664a1691fef"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "{\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\"}",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:/pO9RxVi9Ih4kJLUnuhi2zsAP5S4jVSnLBYWjZYi5SE="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "9389e90f-8dcd-4b07-867f-42f20df9a50a"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:jEWfdPbzQKks3QCGHczEJaGJciqxVAVGwe8k1Asx7AM="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "7179307e-9a38-422a-8e4d-7a62f4b3c981"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:B0XFP14bDmKKsIyh1KLRmvdW7Sj6APRtRwwoFvFSpZw="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "486ad2c4-a99b-48f5-b9e5-073de41b57e1"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "{\"error\":\"Rate limit exceeded\",\"message\":\"Too many requests\"}",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:QEX86BT1PXBQDqDV1tZkdYgn2f+orDJTjCHZtJ19u80="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "107e9850-c9a5-4577-ada6-25382a6c23ea"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:azA8fzna3bct8eU7J+dOe90r5yLNJjvAxnzyCXVV83s="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "e4ca679e-df17-4098-90e7-a8096053bcba"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:QJ50NLnHyY1EUlFZJvwg5oWIxIWiOWcAzsKI4f8kQ1g="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "dc125bf5-148c-4fab-871b-665cee852e54"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "{\"error\":\"Rate limit exceeded\",\"message\":\"Too many requests\"}",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:BO+lqKugmogV1sxultrMsZON7EeOhPGdxNsNK2zzZK0="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "2df9f866-b84d-4632-9c26-b6f6bec4b646"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:sB8EUAkwwNYNrHdEBXRmlJVAnCaBB9aF7ZT2rbhJekE="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "2d2a27b0-d519-4d8e-88ee-44b843dc6a72"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:SxS+Cupt41GCK+QvdhJFpSp6Esc1viTYVj+LqNv21bg="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "343ef1c3-96ec-465a-8839-05cc0778d563"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:SxS+Cupt41GCK+QvdhJFpSp6Esc1viTYVj+LqNv21bg="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "343ef1c3-96ec-465a-8839-05cc0778d563"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:SxS+Cupt41GCK+QvdhJFpSp6Esc1viTYVj+LqNv21bg="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "343ef1c3-96ec-465a-8839-05cc0778d563"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:SxS+Cupt41GCK+QvdhJFpSp6Esc1viTYVj+LqNv21bg="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "343ef1c3-96ec-465a-8839-05cc0778d563"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "{\"error\":\"Internal Server Error\",\"message\":\"Boom\"}",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:ldoIwHy0aVwk2HzU9Vgz3zCS1u+zqko9Wj8xYnZGAHM="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "30033bba-a7ac-4ead-9516-d30baf49f95d"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:tvsQc2qSbSJsvM38m48hY8ehg8jHncbW0bKRQI3PE0E="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "8a71f27f-a131-4b75-bea9-b7d4fdbf0ec5"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:/9EXYOPZH/Ikd371k8j+4xr10/0rONClONQ8zl29MRg="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "fa2ce891-b609-4aa1-b278-760623d6e700"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "File download response doesn't contain valid content length header",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:SVa/CpwRG2USQgh9kptgFOLwrNO6GzOIkUx/DSc6WGU="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "398658bb-5073-4b34-9b3c-3c84acdd8f03"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:K19g+HI3DidnOxBrREQ/gxdfCHcP0q4mSybpthsdbJQ="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "690c934c-7ab2-4d16-9f29-a6db70e0981e"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:fF6EDrntAqsQOihE79Bw7YIEJoI3OI7C0KrauOFR53Y="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "d4a4df84-35a9-4126-9476-c86139261d78"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "File download response doesn't contain valid content length header",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:79diLxhCkUa3vAs0A6k4gftQm7d/QvocMq/VaFsodUg="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "47a9b808-5483-4626-b921-ce959727c4d2"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:x/7ymDLwBYjNDouc8wQjgl+I3YdZzh52TaWIK9VP4UY="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "039281a0-f889-4193-828f-a0b6a2201a47"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:eXzD3BVPyS8KCJNUT1sDrxL7vCPP6HUNj/MHf3ZwzsI="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "b971ebd8-b994-4004-9b81-e7616e0c1049"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "File download response doesn't contain valid content length header",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:eZDH6hOOtkOxMs31190W+ftJVEfF4gJTofABxrxJelE="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "c3afb5ed-72b7-4194-9126-23bc74ecb4ea"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:n5gvSo2Tqi9QQ+D4PNu0Qgr2RrJ3qRGXQC1KeazBmuQ="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "bfcf1033-c324-4225-a746-5af321588f24"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:XDTi6p4wrPLLu94DXYW5ndJZRd4zwGgSvFqEbTtQum0="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "84aac2d9-1d8f-455d-ae8c-8650eee175df"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "File download response doesn't contain valid content length header",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "AZURE_BLOB_KEY",
+        "creds": {
+          "accountName": "abc",
+          "accountKey": "aW52ZW50ZWQta2V5LTMyLWJ5dGVzLTAwMDAwMDAwMDA="
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"0x8CB171BA9E94B0B\""
+            ],
+            [
+              "last-modified",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "x-ms-request-id",
+              "req-1"
+            ],
+            [
+              "x-ms-version",
+              "2025-05-05"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:P1ytkZcUU5U+ae2vZqZcT2pe7N8eiCI7NBk66YoKRMc="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "782ddbe2-3629-4002-9e06-acf2f4ab1f26"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:qbgX/vcxmxeUmnyKET7fUHJx1E5+Iq0GGnJf4ANG4ik="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "b3efbe3c-abb9-42fe-88f8-22bcf9730f37"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://abc.blob.core.windows.net/c/a.txt",
+          "headers": [
+            [
+              "accept",
+              "application/xml"
+            ],
+            [
+              "authorization",
+              "SharedKey abc:OhHHfjx+BpfTTnI6PWe6F+vxX0YLyqDI9HoHLLXcfAo="
+            ],
+            [
+              "host",
+              "abc.blob.core.windows.net"
+            ],
+            [
+              "user-agent",
+              "azsdk-js-azure-storage-blob/12.34.0 core-rest-pipeline/1.25.1 Node/22.0.0 (Linux 6.1.0; x64)"
+            ],
+            [
+              "x-ms-client-request-id",
+              "7203dd6c-408a-45b0-a2c6-f3c5a06bc000"
+            ],
+            [
+              "x-ms-date",
+              "Thu, 01 Jan 2026 00:00:00 GMT"
+            ],
+            [
+              "x-ms-range",
+              "bytes=0-2"
+            ],
+            [
+              "x-ms-version",
+              "2026-10-06"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Azure Blob Storage could not be read: it is not what Azure Blob Storage documents. Something between the runner and Azure Blob Storage may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"container\":\"c\",\"blobName\":\"a.txt\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType AZURE_BLOB_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

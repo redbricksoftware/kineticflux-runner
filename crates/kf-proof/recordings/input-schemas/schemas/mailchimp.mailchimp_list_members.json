@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "componentId": "mailchimp.mailchimp_list_members",
+  "vendor": "mailchimp",
+  "componentName": "mailchimp_list_members",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "listId",
+      "status",
+      "limit",
+      "offset"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "listId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "status": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "any",
+        "values": [
+          "subscribed",
+          "unsubscribed",
+          "pending",
+          "cleaned",
+          "any"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"subscribed\"|\"unsubscribed\"|\"pending\"|\"cleaned\"|\"any\""
+        }
+      },
+      "limit": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 20,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 1000,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=1000"
+        }
+      },
+      "offset": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 0,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=0"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

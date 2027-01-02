@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # a release runs these tests first
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  # Without them the test programs do not fit on the disk of a runner.
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0 # the catalog is compared with the one before the change
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          cache: check
+      - name: Everything compiles, tests too
+        run: cargo clippy --locked --workspace --all-targets
+      - name: Notices of other people's work are up to date
+        run: |
+          cargo fetch --locked
+          ./tools/third-party-notices.py --check
+      - name: Catalog
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: ./tools/check-catalog.py "$BASE"
+      - name: Scripts
+        run: shellcheck tools/*.sh
+      - name: No private paths
+        run: |
+          if git grep -nE '/(Users|home)/[a-z]' -- . ':!THIRD_PARTY_NOTICES.txt' ':!.github' ':!crates/kf-proof/recordings'; then
+            echo '::error::Use a path relative to this repository, or a setting.'
+            exit 1
+          fi
+
+  tests:
+    name: tests (${{ matrix.lane }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: units
+          - lane: steps-1
+          - lane: steps-2
+          - lane: steps-3
+          - lane: worker
+            servers: postgres redis
+          - lane: servers
+            servers: redis mongodb rabbitmq mysql mssql
+          - lane: kafka
+            servers: kafka
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          cache: ${{ matrix.lane }}
+          node-runner: ${{ matrix.lane != 'units' }}
+      - if: matrix.servers
+        name: Servers
+        env:
+          SERVERS: ${{ matrix.servers }}
+        run: |
+          read -ra servers <<<"$SERVERS"
+          ./tools/test-servers.sh start "${servers[@]}" >>"$GITHUB_ENV"
+      - name: Tests
+        env:
+          LANE: ${{ matrix.lane }}
+        run: ./tools/test-lane.sh "$LANE"
+
+  # The image of every commit on main, as :sha-<commit>, for the tests of the other repositories.
+  image:
+    # Only here: a copy of this repository must not write to its packages.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'redbricksoftware/kineticflux-runner'
+    needs: [check, tests]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/image.yml
+    with:
+      tags: sha-${{ github.sha }} main

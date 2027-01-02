@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.data-mapper",
+  "vendor": "core",
+  "componentName": "data-mapper",
+  "version": 6,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "source",
+      "config",
+      "llm"
+    ],
+    "fields": {
+      "source": {
+        "kind": "unknown"
+      },
+      "config": {
+        "kind": "object",
+        "unknownFields": "passthrough",
+        "fieldOrder": [
+          "mode",
+          "mappings",
+          "errorMode",
+          "outputMode",
+          "cacheMode",
+          "dynamicFields",
+          "source",
+          "target",
+          "ai",
+          "fallbackPayload"
+        ],
+        "fields": {
+          "mode": {
+            "kind": "enum",
+            "optional": true,
+            "values": [
+              "manual",
+              "ai"
+            ],
+            "errors": {
+              "enum": "Invalid option: expected one of \"manual\"|\"ai\""
+            }
+          },
+          "mappings": {
+            "kind": "array",
+            "element": {
+              "kind": "unknown"
+            },
+            "errors": {
+              "type": "Invalid input: expected array, received <type>"
+            }
+          },
+          "errorMode": {
+            "kind": "enum",
+            "optional": true,
+            "values": [
+              "fail",
+              "emitEmpty",
+              "fallback"
+            ],
+            "errors": {
+              "enum": "Invalid option: expected one of \"fail\"|\"emitEmpty\"|\"fallback\""
+            }
+          },
+          "outputMode": {
+            "kind": "enum",
+            "optional": true,
+            "values": [
+              "single",
+              "wrapInArray"
+            ],
+            "errors": {
+              "enum": "Invalid option: expected one of \"single\"|\"wrapInArray\""
+            }
+          },
+          "cacheMode": {
+            "kind": "enum",
+            "optional": true,
+            "values": [
+              "always",
+              "byHash"
+            ],
+            "errors": {
+              "enum": "Invalid option: expected one of \"always\"|\"byHash\""
+            }
+          },
+          "dynamicFields": {
+            "kind": "array",
+            "optional": true,
+            "element": {
+              "kind": "unknown"
+            },
+            "errors": {
+              "type": "Invalid input: expected array, received <type>"
+            }
+          },
+          "source": {
+            "kind": "unknown",
+            "optional": true
+          },
+          "target": {
+            "kind": "unknown",
+            "optional": true
+          },
+          "ai": {
+            "kind": "unknown",
+            "optional": true
+          },
+          "fallbackPayload": {
+            "kind": "unknown",
+            "optional": true
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "llm": {
+        "kind": "unknown",
+        "optional": true
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

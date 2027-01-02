@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.json-transform",
+  "vendor": "core",
+  "componentName": "json-transform",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "operation",
+      "data",
+      "jsonPath",
+      "secondData",
+      "schema",
+      "pretty"
+    ],
+    "fields": {
+      "operation": {
+        "kind": "enum",
+        "values": [
+          "select",
+          "stringify",
+          "parse",
+          "merge",
+          "validate"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"select\"|\"stringify\"|\"parse\"|\"merge\"|\"validate\""
+        }
+      },
+      "data": {
+        "kind": "unknown"
+      },
+      "jsonPath": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "secondData": {
+        "kind": "unknown",
+        "optional": true
+      },
+      "schema": {
+        "kind": "unknown",
+        "optional": true
+      },
+      "pretty": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "superRefine",
+      "path": "<root>",
+      "canonical": "superRefine(multi-field)",
+      "source": "src/components/json-transform/json-transform.component.ts:43"
+    }
+  ]
+}

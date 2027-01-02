@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "format": "kf-server-recording-v1",
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "vendor": "rabbitmq",
+  "component": "rabbitmq.rabbitmq-assert-queue",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "good_assert_queue",
+      "kind": "good",
+      "stateBefore": {
+        "exchanges": [],
+        "queues": [],
+        "bindings": []
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"queue\":\"q-new\",\"durable\":true,\"autoDelete\":false,\"exclusive\":false}",
+      "connection": {
+        "authType": "RABBITMQ_USERPASS",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 25672,
+          "username": "kfuser",
+          "password": "kf_rmq_pass_1",
+          "vhost": "/",
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"queue\":\"q-new\",\"messageCount\":0,\"consumerCount\":0}"
+      },
+      "stateAfter": {
+        "exchanges": [],
+        "queues": [
+          {
+            "messages": 0,
+            "name": "q-new",
+            "durable": true
+          }
+        ],
+        "bindings": []
+      }
+    },
+    {
+      "name": "wrong_password",
+      "kind": "wrong password",
+      "stateBefore": {
+        "exchanges": [],
+        "queues": [],
+        "bindings": []
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"queue\":\"q-new\"}",
+      "connection": {
+        "authType": "RABBITMQ_USERPASS",
+        "creds": {
+          "host": "g17-server.test",
+          "port": 25672,
+          "username": "kfuser",
+          "password": "wrong_password",
+          "vhost": "/",
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Handshake terminated by server: 403 (ACCESS-REFUSED) with message \"ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For details see the broker logfile.\"",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "exchanges": [],
+        "queues": [],
+        "bindings": []
+      }
+    },
+    {
+      "name": "private_behind_public_name",
+      "kind": "private address behind public name",
+      "stateBefore": {
+        "exchanges": [],
+        "queues": [],
+        "bindings": []
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"queue\":\"q-new\"}",
+      "connection": {
+        "authType": "RABBITMQ_USERPASS",
+        "creds": {
+          "host": "private-behind-public.test",
+          "port": 25672,
+          "username": "kfuser",
+          "password": "kf_rmq_pass_1",
+          "vhost": "/",
+          "ssl": false
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "host: host not allowed",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "exchanges": [],
+        "queues": [],
+        "bindings": []
+      }
+    }
+  ]
+}

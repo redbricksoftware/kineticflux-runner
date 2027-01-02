@@ -1,0 +1,1619 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g14",
+  "component": "s3.s3_upload",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_upload",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"6805f2cfc46c0f04559748bb039d69ae\""
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "8b70273f-5e2a-4db3-bb3c-f7afd7dc30bf"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=304f0dd70553748ac5a8da5058a362aa87397ed8fd66176164a3babd4288aae9"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"key\":\"a.txt\",\"etag\":\"\\\"6805f2cfc46c0f04559748bb039d69ae\\\"\",\"versionId\":null,\"sizeBytes\":3}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\",\"bucket\":\"opt-value\",\"contentType\":\"opt-value\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"6805f2cfc46c0f04559748bb039d69ae\""
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://opt-value.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "7f74e5be-5c25-4143-98ca-33ca9ad5c58f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=64a53de56e94fb5ffe51da280f48a401e7e4d640cb09ea02b0df675e47a15dc5"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "opt-value"
+            ],
+            [
+              "host",
+              "opt-value.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"key\":\"a.txt\",\"etag\":\"\\\"6805f2cfc46c0f04559748bb039d69ae\\\"\",\"versionId\":null,\"sizeBytes\":3}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\",\"contentType\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "etag",
+              "\"6805f2cfc46c0f04559748bb039d69ae\""
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "9c75d0e6-3894-474a-bfca-faf6bd3e8bb4"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=a81d916a7eec617e6ca60fcac4179f18cb4c5e1429e7f2be028bb233293b18f7"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "Café 🚀 \"a&b/c%20\"\nline2"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"key\":\"a.txt\",\"etag\":\"\\\"6805f2cfc46c0f04559748bb039d69ae\\\"\",\"versionId\":null,\"sizeBytes\":3}"
+      }
+    },
+    {
+      "name": "odd_missing_file",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): file: Invalid input: expected object, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "file"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "f78819a3-33e4-4547-a5ac-08574e258829"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=d79c507c8a2cb69c7a6c503813d874e2301eef5c09d919b190bbdaa69dd18464"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "c7b129a2-2f5f-4417-8ce1-7822c5cae749"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=f49539fa97175bd80dc81ec683a96948506d5a3b7c2f4668d2fe78f6fcc4d019"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        },
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "c7b129a2-2f5f-4417-8ce1-7822c5cae749"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=c8dd737f96e91bb24f79116df64ddfe19c6aa1d7b6556e22f41d196279629f63"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        },
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "c7b129a2-2f5f-4417-8ce1-7822c5cae749"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=688803d63aa54e7793a3855e2091274de2090e00426ebdae271bd244627b32c3"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a3c7c775-91e0-4d17-a4da-1285a4d20faf"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=0f98dfbd26b20c159a71dbe0c72c4dfae586658d3a62aa076fffb94883c2c027"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        },
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a3c7c775-91e0-4d17-a4da-1285a4d20faf"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=a5fceb251d4b8db65814948f682ddd25902e27f4dd4290dffcad62142d4ed87c"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        },
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a3c7c775-91e0-4d17-a4da-1285a4d20faf"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=40e4e02ca3a91e356bb249bc9af4a39b4a8444bcf0b478efd56e76f9fff22640"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "41867afc-5a37-4bcc-8088-1f2a742d817a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=b35549f230ed14f1186fb615b7d5e6088fc0dc7bf2f9465b19dd44d02cd0b6f2"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        },
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "41867afc-5a37-4bcc-8088-1f2a742d817a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=3b0e8cf985e8ed6467d84e28774e9a104caed76eef19dcad018f2a58b60eef5d"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        },
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "41867afc-5a37-4bcc-8088-1f2a742d817a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=71d5333b21139e4b67a5413b78136d17e41f79eb0d6ecfaf5539ebf7599aa874"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Error: @aws-sdk XML parse error: unexpected content.\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "524e9e41-2083-489a-8130-62f5958dec69"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=68e1f0dda78187b584f8e9099100292994b2586efd4138619a114b303aa01e25"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "49e52dc5-74d0-44ff-8d88-332b665ccc7b"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=da06e75628da0ab4efe3b1d4eb095a6bb54b86dc77837a76c480a5f48f2b10bf"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "fc5a1822-b71a-484f-8905-f5fe482f18ff"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=bc22e1fb13edb59c2cc2638e00e338b7f5a249ab7a4a7db6d5c67721b96b178d"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "6ce55658-bed5-4643-94f9-290037837e54"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=839b8315419733ccf74a23f3bb15c44a59ee2dc7e1439b99096fa62bb3355a9d"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of S3 could not be read, so the request may have been carried out. Look in S3 before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=PutObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "bcbddb30-28e8-49cb-bdb1-d618f916d374"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date;x-amz-sdk-checksum-algorithm;x-amz-user-agent, Signature=3a4dc9a80f79fe5050ff2d8d82b2b0d2568fb3b229e67aec5ed58e4bc1d150d7"
+            ],
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,U,E,e"
+            ],
+            [
+              "x-amz-checksum-crc32",
+              "QdODOg=="
+            ],
+            [
+              "x-amz-content-sha256",
+              "c0ddd62c7717180e7ffb8a15bb9674d3ec92592e0b7ac7d1d5289836b4553be2"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-sdk-checksum-algorithm",
+              "CRC32"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"key\":\"a.txt\",\"etag\":null,\"versionId\":null,\"sizeBytes\":3}"
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"hello.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3},\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType S3_ACCESS_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

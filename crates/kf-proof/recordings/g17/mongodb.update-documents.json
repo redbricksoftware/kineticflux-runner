@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "format": "kf-server-recording-v1",
+  "runnerCommit": "805aa64",
+  "group": "g17",
+  "vendor": "mongodb",
+  "component": "mongodb.update-documents",
+  "version": 4,
+  "kind": "ACTION",
+  "repeatSafety": "unsafe",
+  "cases": [
+    {
+      "name": "good_update_one",
+      "kind": "good",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{\"_id\":\"doc-1\"},\"update\":{\"$set\":{\"score\":99}},\"updateMany\":false}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@g17-server.test:27018/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "ok",
+        "output": "{\"matchedCount\":1,\"modifiedCount\":1,\"acknowledged\":true}"
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 99
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_password",
+      "kind": "wrong password",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{\"_id\":\"doc-1\"},\"update\":{\"$set\":{\"score\":99}}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:wrong_password@g17-server.test:27018/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "MongoDB authentication failed — check your connection string credentials. Authentication failed.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "private_behind_public_name",
+      "kind": "private address behind public name",
+      "stateBefore": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      },
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"collection\":\"items\",\"filter\":{\"_id\":\"doc-1\"},\"update\":{\"$set\":{\"score\":99}}}",
+      "connection": {
+        "authType": "MONGODB_CONNECTION_STRING",
+        "creds": {
+          "connectionString": "mongodb://kfuser:kf_mongo_pass_1@private-behind-public.test:27018/testdb?authSource=admin&directConnection=true"
+        }
+      },
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "mongodb.connectionString: host not allowed",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      },
+      "stateAfter": {
+        "items": [
+          {
+            "_id": "doc-1",
+            "name": "Alice",
+            "score": 10
+          },
+          {
+            "_id": "doc-2",
+            "name": "Bob",
+            "score": 20
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.embedding",
+  "vendor": "core",
+  "componentName": "embedding",
+  "version": 5,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "provider",
+      "model",
+      "text",
+      "openaiCredential",
+      "cohereCredential",
+      "ollamaConnection",
+      "dimensions",
+      "inputType"
+    ],
+    "fields": {
+      "provider": {
+        "kind": "enum",
+        "values": [
+          "openai",
+          "cohere",
+          "ollama"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"openai\"|\"cohere\"|\"ollama\""
+        }
+      },
+      "model": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "text": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "openaiCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "cohereCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "ollamaConnection": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "dimensions": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": false
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >0"
+        }
+      },
+      "inputType": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "search_document",
+          "search_query",
+          "classification",
+          "clustering",
+          "image"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"search_document\"|\"search_query\"|\"classification\"|\"clustering\"|\"image\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

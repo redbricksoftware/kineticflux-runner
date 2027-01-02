@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "stripe.stripe_events_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_invoice_paid_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"id\":\"evt_1\",\"type\":\"invoice.paid\",\"created\":1767225600,\"data\":{\"object\":{\"id\":\"in_1\",\"amount_paid\":1000}}},\"eventTypes\":[\"invoice.paid\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"invoice.paid\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"invoice.paid\",\"eventId\":\"evt_1\",\"objectType\":\"\",\"objectId\":\"in_1\",\"livemode\":false,\"occurredAt\":\"2026-01-01T00:00:00.000Z\",\"raw\":{\"id\":\"evt_1\",\"type\":\"invoice.paid\",\"created\":1767225600,\"data\":{\"object\":{\"id\":\"in_1\",\"amount_paid\":1000}}}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"id\\\":\\\"evt_1\\\",\\\"type\\\":\\\"invoice.paid\\\",\\\"created\\\":1767225600,\\\"data\\\":{\\\"object\\\":{\\\"id\\\":\\\"in_1\\\",\\\"amount_paid\\\":1000}}}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"invoice.paid\",\"eventId\":\"evt_1\",\"objectType\":\"\",\"objectId\":\"in_1\",\"livemode\":false,\"occurredAt\":\"2026-01-01T00:00:00.000Z\",\"raw\":{\"id\":\"evt_1\",\"type\":\"invoice.paid\",\"created\":1767225600,\"data\":{\"object\":{\"id\":\"in_1\",\"amount_paid\":1000}}}}"
+      }
+    },
+    {
+      "name": "ordinary_filter_declined",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"id\":\"evt_2\",\"type\":\"charge.failed\",\"data\":{\"object\":{}}},\"eventTypes\":[\"invoice.paid\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"invoice.paid\"]}",
+        "headers": {},
+        "accepted": false,
+        "declined": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"eventId\":\"\",\"objectType\":\"\",\"objectId\":\"\",\"livemode\":false,\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "ordinary_empty_filter_accepts_all",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"id\":\"evt_3\",\"type\":\"customer.created\",\"data\":{\"object\":{}}},\"eventTypes\":[]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"customer.created\",\"eventId\":\"evt_3\",\"objectType\":\"\",\"objectId\":\"\",\"livemode\":false,\"occurredAt\":\"\",\"raw\":{\"id\":\"evt_3\",\"type\":\"customer.created\",\"data\":{\"object\":{}}}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"bad\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"eventId\":\"\",\"objectType\":\"\",\"objectId\":\"\",\"livemode\":false,\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"eventId\":\"\",\"objectType\":\"\",\"objectId\":\"\",\"livemode\":false,\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"test.event\",\"eventId\":\"\",\"objectType\":\"\",\"objectId\":\"\",\"livemode\":false,\"occurredAt\":\"\",\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

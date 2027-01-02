@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "componentId": "workable.workable_get_job",
+  "vendor": "workable",
+  "vendorDisplayName": "Workable",
+  "vendorIcon": "Users",
+  "componentName": "workable_get_job",
+  "displayName": "Get Job",
+  "description": "Retrieve a single job by its shortcode from Workable",
+  "icon": "Users",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": false,
+      "summary": "Department has its value.",
+      "details": "It was always empty.",
+      "releasedAt": "2026-12-23"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "subdomain-template",
+    "credentialField": "subdomain",
+    "label": "subdomain",
+    "template": "https://{subdomain}.workable.com/spi/v3"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/jobs/{shortcode}",
+    "pathParams": {
+      "shortcode": {
+        "from": "input",
+        "name": "shortcode",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id",
+        "$.shortcode"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Workable Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "shortcode",
+      "type": "STRING",
+      "displayName": "Job Shortcode",
+      "required": true,
+      "default": null,
+      "info": "The unique shortcode for the job (e.g. \"ACME123\").",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "Job ID",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "shortcode",
+      "displayName": "Shortcode",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.shortcode"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "title",
+      "displayName": "Title",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.title"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "department",
+      "displayName": "Department",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.department"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "location",
+      "displayName": "Location",
+      "type": "object",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.location"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "state",
+      "displayName": "State",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.state"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "$id": "https://kineticflux.local/contracts/v1/WireEnumsV1.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "contentBlockErrorReason": {
+      "enum": [
+        "cancelled",
+        "parsing-error",
+        "tool-error",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "flowRunKind": {
+      "enum": [
+        "FULL",
+        "PARTIAL",
+        "SINGLE_VERTEX"
+      ],
+      "type": "string"
+    },
+    "logLevel": {
+      "enum": [
+        "debug",
+        "info",
+        "warn",
+        "error"
+      ],
+      "type": "string"
+    },
+    "loopIterationStatus": {
+      "enum": [
+        "BUILT",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "type": "string"
+    },
+    "providerSource": {
+      "enum": [
+        "KF_TIER",
+        "BYO",
+        "PLATFORM",
+        "PLATFORM_COST_CENTER"
+      ],
+      "type": "string"
+    },
+    "runEventCategory": {
+      "enum": [
+        "terminal",
+        "content"
+      ],
+      "type": "string"
+    },
+    "runPriorityTier": {
+      "enum": [
+        "HIGH",
+        "DEFAULT",
+        "LOW"
+      ],
+      "type": "string"
+    },
+    "runQueueName": {
+      "enum": [
+        "runs-default",
+        "runs-high",
+        "runs-low"
+      ],
+      "type": "string"
+    },
+    "runStatus": {
+      "enum": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED",
+        "FAILED",
+        "TIMED_OUT",
+        "CANCELLED"
+      ],
+      "type": "string"
+    },
+    "terminalRunStatus": {
+      "enum": [
+        "SUCCEEDED",
+        "FAILED",
+        "TIMED_OUT",
+        "CANCELLED"
+      ],
+      "type": "string"
+    },
+    "tierKey": {
+      "enum": [
+        "SWIFT",
+        "FOCUS",
+        "DEEP"
+      ],
+      "type": "string"
+    },
+    "vertexResultStatus": {
+      "enum": [
+        "PENDING",
+        "BUILDING",
+        "BUILT",
+        "CACHED",
+        "FAILED",
+        "FAILED_HANDLED",
+        "SKIPPED",
+        "TIMED_OUT",
+        "CANCELLED"
+      ],
+      "type": "string"
+    },
+    "vertexSkipReason": {
+      "enum": [
+        "upstream-failed",
+        "upstream-cancelled",
+        "reused-from-prior-run",
+        "conditional-branch-not-taken"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "runStatus",
+    "terminalRunStatus",
+    "runPriorityTier",
+    "runQueueName",
+    "flowRunKind",
+    "vertexResultStatus",
+    "vertexSkipReason",
+    "loopIterationStatus",
+    "runEventCategory",
+    "contentBlockErrorReason",
+    "logLevel",
+    "tierKey",
+    "providerSource"
+  ],
+  "title": "WireEnumsV1",
+  "type": "object"
+}

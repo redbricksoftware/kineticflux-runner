@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "componentId": "deepgram.deepgram_transcribe_url",
+  "vendor": "deepgram",
+  "componentName": "deepgram_transcribe_url",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "url",
+      "model",
+      "language",
+      "punctuate"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "url": {
+        "kind": "string",
+        "format": "url",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid URL"
+        }
+      },
+      "model": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "nova-3",
+        "values": [
+          "nova-3",
+          "nova-2",
+          "nova",
+          "enhanced",
+          "base"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"nova-3\"|\"nova-2\"|\"nova\"|\"enhanced\"|\"base\""
+        }
+      },
+      "language": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "punctuate": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "true",
+        "values": [
+          "true",
+          "false"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"true\"|\"false\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

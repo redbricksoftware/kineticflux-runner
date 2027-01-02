@@ -1,0 +1,244 @@
+{
+  "data": {
+    "edges": [
+      {
+        "id": "edge-1",
+        "data": {
+          "kind": "DATA"
+        },
+        "source": "a0000000-0000-4000-8000-000000000001",
+        "target": "a0000000-0000-4000-8000-000000000002",
+        "sourceHandle": "body",
+        "targetHandle": "source"
+      },
+      {
+        "id": "edge-2",
+        "data": {
+          "kind": "DATA"
+        },
+        "source": "a0000000-0000-4000-8000-000000000002",
+        "target": "a0000000-0000-4000-8000-000000000003",
+        "sourceHandle": "result",
+        "targetHandle": "body"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a0000000-0000-4000-8000-000000000001",
+        "data": {
+          "componentId": "generic.webhook_trigger",
+          "componentVersion": 1
+        },
+        "type": "component"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000002",
+        "data": {
+          "config": {
+            "mode": "manual",
+            "source": {
+              "data": {
+                "status": "partially_paid",
+                "notes": null,
+                "billTo": {
+                  "name": "Ada Example",
+                  "email": "ada@example.com"
+                },
+                "totals": {
+                  "subtotal": 880,
+                  "tax": 70.4,
+                  "total": 950.4
+                },
+                "lineItems": [
+                  {
+                    "description": "Design work",
+                    "quantity": 8,
+                    "unitPrice": 110
+                  }
+                ],
+                "invoiceNumber": "INV-0001"
+              },
+              "kind": "sample",
+              "inferred": {
+                "kind": "object",
+                "fields": {
+                  "status": {
+                    "kind": "scalar",
+                    "optional": false,
+                    "scalarType": "string"
+                  },
+                  "notes": {
+                    "kind": "scalar",
+                    "optional": true,
+                    "scalarType": "null"
+                  },
+                  "billTo": {
+                    "kind": "object",
+                    "fields": {
+                      "name": {
+                        "kind": "scalar",
+                        "optional": false,
+                        "scalarType": "string"
+                      },
+                      "email": {
+                        "kind": "scalar",
+                        "optional": false,
+                        "scalarType": "string"
+                      }
+                    },
+                    "optional": false
+                  },
+                  "totals": {
+                    "kind": "object",
+                    "fields": {
+                      "subtotal": {
+                        "kind": "scalar",
+                        "optional": false,
+                        "scalarType": "number"
+                      },
+                      "tax": {
+                        "kind": "scalar",
+                        "optional": false,
+                        "scalarType": "number"
+                      },
+                      "total": {
+                        "kind": "scalar",
+                        "optional": false,
+                        "scalarType": "number"
+                      }
+                    },
+                    "optional": false
+                  },
+                  "lineItems": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "object",
+                      "fields": {
+                        "description": {
+                          "kind": "scalar",
+                          "optional": false,
+                          "scalarType": "string"
+                        },
+                        "quantity": {
+                          "kind": "scalar",
+                          "optional": false,
+                          "scalarType": "number"
+                        },
+                        "unitPrice": {
+                          "kind": "scalar",
+                          "optional": false,
+                          "scalarType": "number"
+                        }
+                      },
+                      "optional": false
+                    },
+                    "optional": false
+                  },
+                  "invoiceNumber": {
+                    "kind": "scalar",
+                    "optional": false,
+                    "scalarType": "string"
+                  }
+                },
+                "optional": false
+              }
+            },
+            "target": {
+              "kind": "manual",
+              "inferred": {
+                "kind": "object",
+                "fields": {
+                  "status": {
+                    "kind": "scalar",
+                    "optional": true,
+                    "scalarType": "string"
+                  },
+                  "newField": {
+                    "kind": "scalar",
+                    "optional": true,
+                    "scalarType": "number"
+                  }
+                },
+                "optional": false
+              }
+            },
+            "mappings": [
+              {
+                "id": "a0000000-0000-4000-8000-000000000005",
+                "scope": "$",
+                "sourcePath": "$.status",
+                "targetPath": "$.status",
+                "transforms": []
+              },
+              {
+                "id": "a0000000-0000-4000-8000-000000000006",
+                "scope": "$",
+                "sourcePath": "$.totals",
+                "targetPath": "$.newField",
+                "transforms": [
+                  {
+                    "kind": "js",
+                    "source": "return value.subtotal;"
+                  }
+                ]
+              }
+            ],
+            "cacheMode": "always",
+            "errorMode": "fail",
+            "outputMode": "single",
+            "dynamicFields": []
+          },
+          "componentId": "core.data-mapper",
+          "componentVersion": 6
+        },
+        "type": "component"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000003",
+        "data": {
+          "url": "https://api.example.com/post",
+          "method": "POST",
+          "bodyType": "json",
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "a0000000-0000-7000-8000-000000000004"
+        },
+        "type": "component"
+      }
+    ],
+    "viewport": {
+      "x": 83.32039192519312,
+      "y": -6.492326631058177,
+      "zoom": 0.6946796903617976
+    }
+  },
+  "inputs": {
+    "a0000000-0000-4000-8000-000000000001": {
+      "body": {
+        "status": "partially_paid",
+        "notes": null,
+        "billTo": {
+          "name": "Ada Example",
+          "email": "ada@example.com"
+        },
+        "totals": {
+          "subtotal": 880,
+          "tax": 70.4,
+          "total": 950.4
+        },
+        "lineItems": [
+          {
+            "description": "Design work",
+            "quantity": 8,
+            "unitPrice": 110
+          }
+        ],
+        "invoiceNumber": "INV-0001"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "query": {}
+    }
+  }
+}

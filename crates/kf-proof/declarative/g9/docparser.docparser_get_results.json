@@ -1,0 +1,184 @@
+{
+  "formatVersion": 1,
+  "componentId": "docparser.docparser_get_results",
+  "vendor": "docparser",
+  "vendorDisplayName": "Docparser",
+  "vendorIcon": "FileSearch",
+  "componentName": "docparser_get_results",
+  "displayName": "Get Results",
+  "description": "Retrieve parsed results from a Docparser parser",
+  "icon": "FileSearch",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": false,
+      "summary": "Page works.",
+      "details": "Every page had the same results as the first one. A loop over pages now gets each result once.",
+      "releasedAt": "2026-12-23"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.docparser.com/v1"
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "apiKey",
+    "passwordField": null,
+    "passwordLiteral": ""
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/results/{parserId}",
+    "pathParams": {
+      "parserId": {
+        "from": "input",
+        "name": "parserId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "offset": {
+        "from": "input",
+        "name": "page",
+        "default": null,
+        "omitIfEmpty": true
+      },
+      "limit": {
+        "from": "input",
+        "name": "limit",
+        "default": null,
+        "omitIfEmpty": true
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Docparser Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "parserId",
+      "type": "STRING",
+      "displayName": "Parser ID",
+      "required": true,
+      "default": null,
+      "info": "The ID of the Docparser parser to retrieve results from.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "page",
+      "type": "NUMBER",
+      "displayName": "Page",
+      "required": false,
+      "default": null,
+      "info": "Page number for paginated results (starts at 1).",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Limit",
+      "required": false,
+      "default": null,
+      "info": "Maximum number of results to return per page (1–10,000). Defaults to 100.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "results",
+      "displayName": "Results",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

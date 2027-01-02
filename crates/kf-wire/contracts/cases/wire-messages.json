@@ -1,0 +1,569 @@
+{
+  "contractVersion": 1,
+  "cases": [
+    {
+      "name": "enums-valid-defaults",
+      "schema": "WireEnumsV1",
+      "expectValid": true,
+      "payload": {
+        "runStatus": "QUEUED",
+        "terminalRunStatus": "SUCCEEDED",
+        "runPriorityTier": "HIGH",
+        "runQueueName": "runs-high",
+        "flowRunKind": "FULL",
+        "vertexResultStatus": "BUILT",
+        "vertexSkipReason": "conditional-branch-not-taken",
+        "loopIterationStatus": "BUILT",
+        "runEventCategory": "terminal",
+        "contentBlockErrorReason": "tool-error",
+        "logLevel": "info",
+        "tierKey": "FOCUS",
+        "providerSource": "KF_TIER"
+      }
+    },
+    {
+      "name": "enums-invalid-run-status-timedout",
+      "schema": "WireEnumsV1",
+      "expectValid": false,
+      "expectErrorIncludes": "runStatus",
+      "payload": {
+        "runStatus": "TIMEDOUT",
+        "terminalRunStatus": "SUCCEEDED",
+        "runPriorityTier": "HIGH",
+        "runQueueName": "runs-high",
+        "flowRunKind": "FULL",
+        "vertexResultStatus": "BUILT",
+        "vertexSkipReason": "upstream-failed",
+        "loopIterationStatus": "BUILT",
+        "runEventCategory": "terminal",
+        "contentBlockErrorReason": "unknown",
+        "logLevel": "info",
+        "tierKey": "FOCUS",
+        "providerSource": "BYO"
+      }
+    },
+    {
+      "name": "run-job-full",
+      "schema": "RunJobV1",
+      "expectValid": true,
+      "payload": {
+        "flowRunId": "01941234-5678-7abc-8def-0123456789ab",
+        "enqueueNonce": "nonce-abc-123",
+        "loadFailures": 2
+      }
+    },
+    {
+      "name": "run-job-missing-nonce-invalid",
+      "schema": "RunJobV1",
+      "expectValid": false,
+      "expectErrorIncludes": "enqueueNonce",
+      "note": "First-release v1 requires enqueueNonce; pre-release omission tolerance dropped.",
+      "payload": {
+        "flowRunId": "01941234-5678-7abc-8def-0123456789ab"
+      }
+    },
+    {
+      "name": "run-job-forward-unknown-field",
+      "schema": "RunJobV1",
+      "expectValid": true,
+      "note": "Readers ignore unknown fields added within v1.",
+      "payload": {
+        "flowRunId": "01941234-5678-7abc-8def-0123456789ab",
+        "enqueueNonce": "nonce-xyz",
+        "futureOptionalField": { "nested": true }
+      }
+    },
+    {
+      "name": "run-job-invalid-empty-nonce",
+      "schema": "RunJobV1",
+      "expectValid": false,
+      "expectErrorIncludes": "enqueueNonce",
+      "payload": {
+        "flowRunId": "01941234-5678-7abc-8def-0123456789ab",
+        "enqueueNonce": ""
+      }
+    },
+    {
+      "name": "run-job-invalid-uuid",
+      "schema": "RunJobV1",
+      "expectValid": false,
+      "expectErrorIncludes": "flowRunId",
+      "payload": {
+        "flowRunId": "not-a-uuid",
+        "enqueueNonce": "abc"
+      }
+    },
+    {
+      "name": "event-run-started",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "run-started",
+        "category": "terminal",
+        "runId": "run-1",
+        "ts": "2026-12-30T12:00:00.000Z"
+      }
+    },
+    {
+      "name": "event-vertex-started-no-loop",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-started",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "http1",
+        "ts": "2026-12-30T12:00:00.100Z"
+      }
+    },
+    {
+      "name": "event-vertex-retrying",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-retrying",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "http1",
+        "ts": "2026-12-30T12:00:01.000Z",
+        "attempt": 1,
+        "maxTries": 3,
+        "error": {
+          "errorType": "HttpError",
+          "code": "TIMEOUT",
+          "message": "upstream timed out",
+          "retryable": true,
+          "userMessage": "The request timed out."
+        },
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 2,
+        "loopIterationPath": "L0123456789ab.0.1"
+      }
+    },
+    {
+      "name": "event-vertex-built-full-billing",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-built",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "llm1",
+        "ts": "2026-12-30T12:00:02.000Z",
+        "outputSummary": { "keys": ["text"], "size": 128 },
+        "usage": [
+          {
+            "inputTokens": 100,
+            "outputTokens": 50,
+            "cacheCreationTokens": 10,
+            "cacheReadTokens": 5,
+            "provider": "anthropic",
+            "model": "claude-sonnet-5-6",
+            "providerSource": "KF_TIER",
+            "tierKey": "FOCUS",
+            "tierVersion": "1.0"
+          }
+        ],
+        "droppedUsage": [
+          {
+            "vertexId": "llm1",
+            "componentType": "core.llm",
+            "dropSeq": 0,
+            "reason": "missing-provider-or-model",
+            "inputTokens": 10,
+            "outputTokens": 0,
+            "durationSec": 2.5,
+            "occurredAt": "2026-12-30T12:00:02.000Z"
+          }
+        ],
+        "connectorApiCalls": [
+          {
+            "connectorSlug": "postmark",
+            "method": "GET",
+            "endpoint": "/templates",
+            "statusCode": 200,
+            "occurredAt": "2026-12-30T12:00:01.900Z",
+            "vertexId": "llm1",
+            "callSeq": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "event-vertex-built-byo-omits-provider-source",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "note": "BYO clients omit providerSource, tierKey, and tierVersion.",
+      "payload": {
+        "type": "vertex-built",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "llm1",
+        "ts": "2026-12-30T12:00:02.000Z",
+        "usage": [
+          {
+            "inputTokens": 20,
+            "outputTokens": 10,
+            "provider": "openai",
+            "model": "gpt-5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "event-vertex-failed",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-failed",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "http1",
+        "ts": "2026-12-30T12:00:03.000Z",
+        "error": {
+          "errorType": "EngineError",
+          "code": null,
+          "message": "failed",
+          "retryable": false,
+          "userMessage": null
+        }
+      }
+    },
+    {
+      "name": "event-vertex-failed-handled",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-failed-handled",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "http1",
+        "ts": "2026-12-30T12:00:03.100Z",
+        "error": {
+          "errorType": "EngineError",
+          "code": "HTTP_500",
+          "message": "server error",
+          "retryable": false,
+          "userMessage": "Handled by error branch."
+        }
+      }
+    },
+    {
+      "name": "event-vertex-cancelled",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-cancelled",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "llm1",
+        "ts": "2026-12-30T12:00:03.200Z"
+      }
+    },
+    {
+      "name": "event-vertex-skipped",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-skipped",
+        "category": "terminal",
+        "runId": "run-1",
+        "vertexId": "elseNode",
+        "ts": "2026-12-30T12:00:03.300Z",
+        "reason": "reused-from-prior-run",
+        "reusedFromRunId": "01941234-5678-7abc-8def-000000000001"
+      }
+    },
+    {
+      "name": "event-loop-iteration-started-missing-path-invalid",
+      "schema": "RunEventV1",
+      "expectValid": false,
+      "expectErrorIncludes": "loopIterationPath",
+      "note": "First-release v1 requires loopIterationPath on loop-iteration-started.",
+      "payload": {
+        "type": "loop-iteration-started",
+        "category": "terminal",
+        "runId": "run-1",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "ts": "2026-12-30T12:00:04.000Z"
+      }
+    },
+    {
+      "name": "event-loop-iteration-finished-with-path",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "loop-iteration-finished",
+        "category": "terminal",
+        "runId": "run-1",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "2.0.7",
+        "status": "BUILT",
+        "ts": "2026-12-30T12:00:04.500Z"
+      }
+    },
+    {
+      "name": "event-loop-iteration-invalid-path",
+      "schema": "RunEventV1",
+      "expectValid": false,
+      "expectErrorIncludes": "loopIterationPath",
+      "payload": {
+        "type": "loop-iteration-finished",
+        "category": "terminal",
+        "runId": "run-1",
+        "loopVertexId": "loop1",
+        "iterationIndex": 0,
+        "iterationTotal": 3,
+        "loopIterationPath": "bad-path",
+        "status": "BUILT",
+        "ts": "2026-12-30T12:00:04.500Z"
+      }
+    },
+    {
+      "name": "event-run-finished",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "run-finished",
+        "category": "terminal",
+        "runId": "run-1",
+        "ts": "2026-12-30T12:00:05.000Z",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "name": "event-run-finished-invalid-status",
+      "schema": "RunEventV1",
+      "expectValid": false,
+      "expectErrorIncludes": "status",
+      "payload": {
+        "type": "run-finished",
+        "category": "terminal",
+        "runId": "run-1",
+        "ts": "2026-12-30T12:00:05.000Z",
+        "status": "TIMEDOUT"
+      }
+    },
+    {
+      "name": "event-log-epoch-ms-number",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "note": "log uses epoch-ms numeric ts today.",
+      "payload": {
+        "type": "log",
+        "category": "content",
+        "runId": "run-1",
+        "vertexId": "http1",
+        "level": "warn",
+        "message": "retrying",
+        "meta": { "status": 503 },
+        "shortened": { "originalBytes": 2048 },
+        "ts": 1798632005000
+      }
+    },
+    {
+      "name": "event-log-invalid-string-ts",
+      "schema": "RunEventV1",
+      "expectValid": false,
+      "expectErrorIncludes": "ts",
+      "payload": {
+        "type": "log",
+        "category": "content",
+        "runId": "run-1",
+        "vertexId": "http1",
+        "level": "info",
+        "message": "wrong ts type",
+        "ts": "2026-12-30T12:00:05.000Z"
+      }
+    },
+    {
+      "name": "event-log-truncated",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "log_truncated",
+        "category": "content",
+        "runId": "run-1",
+        "vertexId": "http1",
+        "dropped": 42,
+        "ts": 1798632005100
+      }
+    },
+    {
+      "name": "event-content-block-tool-result",
+      "schema": "RunEventV1",
+      "expectValid": true,
+      "payload": {
+        "type": "vertex-content-block",
+        "category": "content",
+        "runId": "run-1",
+        "vertexId": "agent1",
+        "ts": "2026-12-30T12:00:06.000Z",
+        "sessionId": "sess-1",
+        "agentDepth": 0,
+        "block": {
+          "type": "tool-result",
+          "toolCallId": "tc-1",
+          "output": { "ok": true },
+          "isError": false,
+          "durationMs": 120,
+          "shortened": { "originalBytes": 10000 }
+        }
+      }
+    },
+    {
+      "name": "stream-entry-with-id",
+      "schema": "RunEventStreamEntryV1",
+      "expectValid": true,
+      "payload": {
+        "id": "01941234-5678-7abc-8def-0123456789ab",
+        "event": {
+          "type": "run-started",
+          "category": "terminal",
+          "runId": "run-1",
+          "ts": "2026-12-30T12:00:00.000Z"
+        }
+      }
+    },
+    {
+      "name": "stream-entry-content-no-id",
+      "schema": "RunEventStreamEntryV1",
+      "expectValid": true,
+      "payload": {
+        "event": {
+          "type": "log_truncated",
+          "category": "content",
+          "runId": "run-1",
+          "vertexId": "v1",
+          "dropped": 5,
+          "ts": 1798632005100
+        }
+      }
+    },
+    {
+      "name": "post-run-terminal-current",
+      "schema": "PostRunTerminalV1",
+      "expectValid": true,
+      "payload": {
+        "organizationId": "01941234-5678-7abc-8def-000000000001",
+        "flowId": "01941234-5678-7abc-8def-000000000002",
+        "flowName": "Nightly Sync",
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "2026-12-30T12:00:10.000Z",
+        "runFinishedSent": true
+      }
+    },
+    {
+      "name": "post-run-terminal-missing-flag-invalid",
+      "schema": "PostRunTerminalV1",
+      "expectValid": false,
+      "expectErrorIncludes": "runFinishedSent",
+      "note": "First-release v1 requires runFinishedSent; pre-release omission tolerance dropped.",
+      "payload": {
+        "organizationId": "01941234-5678-7abc-8def-000000000001",
+        "flowId": "01941234-5678-7abc-8def-000000000002",
+        "status": "FAILED",
+        "finishedAt": "2026-12-30T12:00:10.000Z"
+      }
+    },
+    {
+      "name": "vertex-payload-current",
+      "schema": "CreateVertexPayloadV1",
+      "expectValid": true,
+      "payload": {
+        "vertexId": "http1",
+        "iterationIndex": 1,
+        "loopIterationPath": "0.1",
+        "inputPayload": { "url": "https://example.com" },
+        "outputPayload": { "status": 200 }
+      }
+    },
+    {
+      "name": "vertex-payload-older-omits-path",
+      "schema": "CreateVertexPayloadV1",
+      "expectValid": true,
+      "payload": {
+        "vertexId": "http1",
+        "iterationIndex": null
+      }
+    },
+    {
+      "name": "agent-claim-start-empty-older",
+      "schema": "AgentClaimStartV1",
+      "expectValid": true,
+      "note": "Older agents send an empty body.",
+      "payload": {}
+    },
+    {
+      "name": "agent-claim-start-current",
+      "schema": "AgentClaimStartV1",
+      "expectValid": true,
+      "payload": {
+        "runnerVersion": "1.4.2",
+        "runnerInstanceId": "brave-amber-otter"
+      }
+    },
+    {
+      "name": "agent-terminal-older-omits-retryable-attempt",
+      "schema": "AgentRunTerminalV1",
+      "expectValid": true,
+      "payload": {
+        "status": "FAILED",
+        "error": {
+          "type": "COMPONENT_ERROR",
+          "message": "boom"
+        }
+      }
+    },
+    {
+      "name": "agent-terminal-current",
+      "schema": "AgentRunTerminalV1",
+      "expectValid": true,
+      "payload": {
+        "status": "SUCCEEDED",
+        "result": { "ok": true },
+        "retryable": false,
+        "attempt": 2
+      }
+    },
+    {
+      "name": "agent-terminal-invalid-attempt-zero",
+      "schema": "AgentRunTerminalV1",
+      "expectValid": false,
+      "expectErrorIncludes": "attempt",
+      "payload": {
+        "status": "FAILED",
+        "attempt": 0
+      }
+    },
+    {
+      "name": "agent-snapshot-zero-timeout-no-limits",
+      "schema": "AgentRunSnapshotV1",
+      "expectValid": true,
+      "note": "svc sends timeoutSeconds: 0 when unspecified; older svc omits limits and seedOutputs.",
+      "payload": {
+        "flow": { "data": { "nodes": [], "edges": [] } },
+        "flowRun": { "timeoutSeconds": 0, "attempt": 1 },
+        "actorContext": { "organizationId": "org-1", "userId": null }
+      }
+    },
+    {
+      "name": "agent-snapshot-invalid-timeout-overflow",
+      "schema": "AgentRunSnapshotV1",
+      "expectValid": false,
+      "expectErrorIncludes": "timeoutSeconds",
+      "payload": {
+        "flow": { "data": {} },
+        "flowRun": { "timeoutSeconds": 2147484 },
+        "actorContext": { "organizationId": "org-1" }
+      }
+    }
+  ]
+}

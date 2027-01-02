@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "componentId": "greenhouse.greenhouse_get_candidate",
+  "vendor": "greenhouse",
+  "vendorDisplayName": "Greenhouse",
+  "vendorIcon": "users-logo",
+  "componentName": "greenhouse_get_candidate",
+  "displayName": "Get Candidate",
+  "description": "Retrieve a single candidate from Greenhouse by ID",
+  "icon": "users-logo",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": true,
+      "summary": "Uses Greenhouse Harvest API v3",
+      "details": "Greenhouse has retired versions 1 and 2 of its Harvest API, so the step uses version 3. Enter the connection again with the Client ID and the Client Secret of a Harvest V3 (OAuth) credential; the old API key does not work. The candidate no longer contains applications, attachments, recruiter and coordinator (use List Applications for the first), and is_private is now private. A candidate that does not exist now fails the step.",
+      "releasedAt": "2026-12-23"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://harvest.greenhouse.io/v3"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/candidates",
+    "pathParams": {},
+    "query": {
+      "per_page": {
+        "from": "literal",
+        "value": 50
+      },
+      "ids": {
+        "from": "input",
+        "name": "candidateId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$[0].id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Greenhouse Connection",
+      "required": true,
+      "default": null,
+      "info": "Greenhouse connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "candidateId",
+      "type": "NUMBER",
+      "displayName": "Candidate ID",
+      "required": true,
+      "default": null,
+      "info": "Numeric ID of the Greenhouse candidate to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "candidate",
+      "displayName": "Candidate",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$[0]"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": {},
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

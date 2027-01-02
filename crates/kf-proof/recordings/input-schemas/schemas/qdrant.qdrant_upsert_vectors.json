@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "componentId": "qdrant.qdrant_upsert_vectors",
+  "vendor": "qdrant",
+  "componentName": "qdrant_upsert_vectors",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "collectionName",
+      "points"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "collectionName": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "points": {
+        "kind": "array",
+        "element": {
+          "kind": "object",
+          "unknownFields": "strip",
+          "fieldOrder": [
+            "id",
+            "vector",
+            "payload"
+          ],
+          "fields": {
+            "id": {
+              "kind": "union",
+              "options": [
+                {
+                  "kind": "string",
+                  "errors": {
+                    "type": "Invalid input: expected string, received <type>"
+                  }
+                },
+                {
+                  "kind": "number",
+                  "errors": {
+                    "type": "Invalid input: expected number, received <type>"
+                  }
+                }
+              ],
+              "errors": {
+                "union": "Invalid input"
+              }
+            },
+            "vector": {
+              "kind": "array",
+              "element": {
+                "kind": "number",
+                "errors": {
+                  "type": "Invalid input: expected number, received <type>"
+                }
+              },
+              "errors": {
+                "type": "Invalid input: expected array, received <type>"
+              }
+            },
+            "payload": {
+              "kind": "record",
+              "optional": true,
+              "key": {
+                "kind": "string",
+                "errors": {
+                  "type": "Invalid input: expected string, received <type>"
+                }
+              },
+              "value": {
+                "kind": "unknown"
+              },
+              "errors": {
+                "type": "Invalid input: expected record, received <type>"
+              }
+            }
+          },
+          "errors": {
+            "type": "Invalid input: expected object, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

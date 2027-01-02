@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "componentId": "sftp.sftp_upload",
+  "vendor": "sftp",
+  "componentName": "sftp_upload",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "file",
+      "directory",
+      "fileName",
+      "overwrite"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "file": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              },
+              {
+                "kind": "custom",
+                "customKind": "bytes"
+              }
+            ],
+            "errors": {
+              "union": "Invalid input"
+            }
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "directory": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "fileName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "overwrite": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "file.bytes|0",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/sftp/sftp-upload.component.ts:23"
+    },
+    {
+      "kind": "custom",
+      "path": "file.bytes|1",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/sftp/sftp-upload.component.ts:23"
+    }
+  ]
+}

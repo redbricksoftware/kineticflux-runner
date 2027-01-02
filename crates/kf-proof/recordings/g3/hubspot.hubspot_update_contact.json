@@ -1,0 +1,776 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g3",
+  "component": "hubspot.hubspot_update_contact",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_update",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjUxMiIsInByb3BlcnRpZXMiOnsiZmlyc3RuYW1lIjoiQXVndXN0YSJ9LCJjcmVhdGVkQXQiOiIyMDE5LTEwLTMwVDAzOjMwOjE3Ljg4M1oiLCJ1cGRhdGVkQXQiOiIyMDE5LTEyLTA3VDE2OjUwOjA2LjY3OFoiLCJhcmNoaXZlZCI6ZmFsc2V9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"contactId\":\"512\",\"updatedAt\":\"2019-12-07T16:50:06.678Z\"}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjUxMiIsInByb3BlcnRpZXMiOnsiZmlyc3RuYW1lIjoiQXVndXN0YSJ9LCJjcmVhdGVkQXQiOiIyMDE5LTEwLTMwVDAzOjMwOjE3Ljg4M1oiLCJ1cGRhdGVkQXQiOiIyMDE5LTEyLTA3VDE2OjUwOjA2LjY3OFoiLCJhcmNoaXZlZCI6ZmFsc2V9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"contactId\":\"512\",\"updatedAt\":\"2019-12-07T16:50:06.678Z\"}"
+      }
+    },
+    {
+      "name": "odd_missing_contactId",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): contactId: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "contactId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "HubSpot auth error (401): Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": 3000,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "HubSpot server error (500): Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of HubSpot could not be read, so the request may have been carried out. Look in HubSpot before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of HubSpot could not be read, so the request may have been carried out. Look in HubSpot before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of HubSpot could not be read, so the request may have been carried out. Look in HubSpot before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of HubSpot could not be read, so the request may have been carried out. Look in HubSpot before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "pat-na1-invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts/512",
+          "headers": [
+            [
+              "accept",
+              "application/json, */*;q=0.8"
+            ],
+            [
+              "authorization",
+              "Bearer pat-na1-invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "host",
+              "api.hubapi.com"
+            ],
+            [
+              "user-agent",
+              "hubspot-api-client-nodejs; 14.1.3"
+            ]
+          ],
+          "bodyBase64": "eyJwcm9wZXJ0aWVzIjp7ImZpcnN0bmFtZSI6IkF1Z3VzdGEifX0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Cannot parse content. No Content-Type defined.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"contactId\":\"512\",\"properties\":{\"firstname\":\"Augusta\"}}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "bearer",
+      "input": "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.abc_def-123/xyz== done",
+      "secrets": [],
+      "expected": "Authorization: [REDACTED] done"
+    },
+    {
+      "id": "aws-akia",
+      "input": "key=AKIAIOSFODNN7EXAMPLE end",
+      "secrets": [],
+      "expected": "key=[REDACTED] end"
+    },
+    {
+      "id": "openai-sk",
+      "input": "token sk-proj-AbCdEf1234567890xyz end",
+      "secrets": [],
+      "expected": "token [REDACTED] end"
+    },
+    {
+      "id": "openai-fp-kebab",
+      "input": "slug task-management-board ok",
+      "secrets": [],
+      "expected": "slug task-management-board ok"
+    },
+    {
+      "id": "sendgrid",
+      "input": "SG.abcdefghij12345.klmnopqrst67890",
+      "secrets": [],
+      "expected": "[REDACTED]"
+    },
+    {
+      "id": "slack-xoxb",
+      "input": "xoxb-1234567890-abcdef123456",
+      "secrets": [],
+      "expected": "[REDACTED]"
+    },
+    {
+      "id": "stripe-live",
+      "input": "sk_live_51AbCdEfGhIjKlMnOpQr",
+      "secrets": [],
+      "expected": "[REDACTED]"
+    },
+    {
+      "id": "stripe-pi-secret",
+      "input": "pi_3abc123_secret_xyz789def",
+      "secrets": [],
+      "expected": "[REDACTED]"
+    },
+    {
+      "id": "brevo-xkeysib",
+      "input": "xkeysib-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-XyZ123",
+      "secrets": [],
+      "expected": "[REDACTED]"
+    },
+    {
+      "id": "url-pg-pass",
+      "input": "connect postgres://admin:s3cr3tPass!@db.example.com:5432/app",
+      "secrets": [],
+      "expected": "connect postgres://admin:[REDACTED]@db.example.com:5432/app"
+    },
+    {
+      "id": "url-placeholder-kept",
+      "input": "postgres://admin:<password>@db.example.com:5432/app",
+      "secrets": [],
+      "expected": "postgres://admin:<password>@db.example.com:5432/app"
+    },
+    {
+      "id": "url-encoded-pg",
+      "input": "url=postgres%3A%2F%2Fadmin%3As3cr3tPass%21%40db.example.com%2Fapp",
+      "secrets": [],
+      "expected": "url=postgres%3A%2F%2Fadmin%3A[REDACTED]%40db.example.com%2Fapp"
+    },
+    {
+      "id": "url-token-host",
+      "input": "https://ghp_1234567890abcdef1234@github.com/org/repo.git",
+      "secrets": [],
+      "expected": "https://[REDACTED]@github.com/org/repo.git"
+    },
+    {
+      "id": "url-mysql-tcp",
+      "input": "alice:myDbPwd123@tcp(10.0.0.1:3306)/db",
+      "secrets": [],
+      "expected": "alice:[REDACTED]@tcp(10.0.0.1:3306)/db"
+    },
+    {
+      "id": "jdbc-oracle",
+      "input": "jdbc:oracle:thin:scott/tigerPass@dbhost:1521/orcl",
+      "secrets": [],
+      "expected": "jdbc:oracle:thin:scott/[REDACTED]@dbhost:1521/orcl"
+    },
+    {
+      "id": "jdbc-sqlserver",
+      "input": "jdbc:sqlserver://host;user=sa;password=StrongPwd99;encrypt=true",
+      "secrets": [],
+      "expected": "jdbc:sqlserver://host;user=sa;password=[REDACTED]"
+    },
+    {
+      "id": "query-apikey",
+      "input": "GET https://api.example.com/v1?api_key=abc123xyz789&page=1",
+      "secrets": [],
+      "expected": "GET https://api.example.com/v1?api_key=[REDACTED]&page=1"
+    },
+    {
+      "id": "query-encoded-token",
+      "input": "https%3A%2F%2Fa.test%2Fx%3Faccess_token%3Dtok987654321%26ok%3D1",
+      "secrets": [],
+      "expected": "https%3A%2F%2Fa.test%2Fx%3Faccess_token%3D[REDACTED]%26ok%3D1"
+    },
+    {
+      "id": "azure-account-key",
+      "input": "AccountKey=AbCdEfGhIjKlMnOpQrStUvWxYz0123456789+/==;",
+      "secrets": [],
+      "expected": "AccountKey=[REDACTED];"
+    },
+    {
+      "id": "telegram-bot",
+      "input": "https://api.telegram.org/bot123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw/sendMessage",
+      "secrets": [],
+      "expected": "https://api.telegram.org/bot123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw/sendMessage"
+    },
+    {
+      "id": "slack-webhook",
+      "input": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXX",
+      "secrets": [],
+      "expected": "https://hooks.slack.com/services/[REDACTED]"
+    },
+    {
+      "id": "discord-webhook",
+      "input": "https://discord.com/api/webhooks/123456789012345678/abcdefghijklmnopqrstuvwxyz12345",
+      "secrets": [],
+      "expected": "https://discord.com/api/webhooks/123456789012345678/[REDACTED]"
+    },
+    {
+      "id": "zapier-webhook",
+      "input": "https://hooks.zapier.com/hooks/catch/123456/abcdefg/",
+      "secrets": [],
+      "expected": "https://hooks.zapier.com/hooks/catch/[REDACTED]/"
+    },
+    {
+      "id": "teams-webhook",
+      "input": "https://outlook.office.com/webhook/abc123def456ghi789jkl012/IncomingWebhook",
+      "secrets": [],
+      "expected": "https://outlook.office.com/webhook/[REDACTED]"
+    },
+    {
+      "id": "secret-plain",
+      "input": "leaked: MySuper$ecret\"Line\n2 here",
+      "secrets": [
+        "MySuper$ecret\"Line\n2"
+      ],
+      "expected": "leaked: [REDACTED] here"
+    },
+    {
+      "id": "secret-json-escaped",
+      "input": "body=\"MySuper$ecret\\\"Line\\n2\"",
+      "secrets": [
+        "MySuper$ecret\"Line\n2"
+      ],
+      "expected": "body=\"[REDACTED]\""
+    },
+    {
+      "id": "secret-double-json-escaped",
+      "input": "nested=\"\\\"MySuper$ecret\\\\\\\"Line\\\\n2\\\"\"",
+      "secrets": [
+        "MySuper$ecret\"Line\n2"
+      ],
+      "expected": "nested=\"\\\"[REDACTED]\\\"\""
+    },
+    {
+      "id": "secret-percent-encoded",
+      "input": "q=MySuper%24ecret%22Line%0A2&x=1",
+      "secrets": [
+        "MySuper$ecret\"Line\n2"
+      ],
+      "expected": "q=[REDACTED]&x=1"
+    },
+    {
+      "id": "secret-unicode-escaped",
+      "input": "u=MySuper\\u0024ecret\\\"Line\\n2 end",
+      "secrets": [
+        "MySuper$ecret\"Line\n2"
+      ],
+      "expected": "u=[REDACTED] end"
+    },
+    {
+      "id": "secret-b64-align0",
+      "input": "Basic VmVuZG9yQXBpVG9rZW45ODc2NTQzMjE=",
+      "secrets": [
+        "VendorApiToken987654321"
+      ],
+      "expected": "Basic [REDACTED]="
+    },
+    {
+      "id": "secret-b64-align1",
+      "input": "Basic eFZlbmRvckFwaVRva2VuOTg3NjU0MzIx",
+      "secrets": [
+        "VendorApiToken987654321"
+      ],
+      "expected": "Basic e[REDACTED]"
+    },
+    {
+      "id": "secret-b64-align2",
+      "input": "Basic eHlWZW5kb3JBcGlUb2tlbjk4NzY1NDMyMQ==",
+      "secrets": [
+        "VendorApiToken987654321"
+      ],
+      "expected": "Basic eH[REDACTED]=="
+    },
+    {
+      "id": "secret-b64url-align1",
+      "input": "tok=dVZlbmRvckFwaVRva2VuOTg3NjU0MzIx",
+      "secrets": [
+        "VendorApiToken987654321"
+      ],
+      "expected": "tok=d[REDACTED]"
+    },
+    {
+      "id": "secret-overlap",
+      "input": "xxsecretA_secretBxx",
+      "secrets": [
+        "secretA_s",
+        "_secretBx"
+      ],
+      "expected": "xx[REDACTED]x"
+    },
+    {
+      "id": "secret-with-space-plus",
+      "input": "form=alpha+beta+secret&ok=1",
+      "secrets": [
+        "alpha beta secret"
+      ],
+      "expected": "form=[REDACTED]&ok=1"
+    }
+  ],
+  "secretTextsCases": [
+    {
+      "id": "short-whole-match",
+      "stored": [
+        "pw!",
+        "LongSecretValue99"
+      ],
+      "input": "pw!",
+      "expected": "[REDACTED]"
+    },
+    {
+      "id": "short-inside-word-kept",
+      "stored": [
+        "pw!",
+        "LongSecretValue99"
+      ],
+      "input": "xpw!y",
+      "expected": "xpw!y"
+    },
+    {
+      "id": "long-inside-text",
+      "stored": [
+        "pw!",
+        "LongSecretValue99"
+      ],
+      "input": "got LongSecretValue99 ok",
+      "expected": "got [REDACTED] ok"
+    }
+  ]
+}

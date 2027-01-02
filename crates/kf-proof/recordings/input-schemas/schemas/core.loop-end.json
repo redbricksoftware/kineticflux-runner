@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.loop-end",
+  "vendor": "core",
+  "componentName": "loop-end",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "bodyResult",
+      "loopId"
+    ],
+    "fields": {
+      "bodyResult": {
+        "kind": "unknown"
+      },
+      "loopId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.csv-parser",
+  "vendor": "core",
+  "componentName": "csv-parser",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "operation",
+      "data",
+      "delimiter",
+      "header",
+      "quoteChar",
+      "encoding",
+      "dynamicTyping"
+    ],
+    "fields": {
+      "operation": {
+        "kind": "enum",
+        "values": [
+          "parse",
+          "stringify"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"parse\"|\"stringify\""
+        }
+      },
+      "data": {
+        "kind": "unknown"
+      },
+      "delimiter": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "header": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "quoteChar": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "encoding": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "utf8",
+        "values": [
+          "utf8",
+          "latin1"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"utf8\"|\"latin1\""
+        }
+      },
+      "dynamicTyping": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

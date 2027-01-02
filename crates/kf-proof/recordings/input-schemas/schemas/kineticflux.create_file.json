@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.create_file",
+  "vendor": "kineticflux",
+  "componentName": "create_file",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "data",
+      "format",
+      "filename"
+    ],
+    "fields": {
+      "data": {
+        "kind": "unknown"
+      },
+      "format": {
+        "kind": "enum",
+        "values": [
+          "csv",
+          "json",
+          "xml",
+          "xlsx"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"csv\"|\"json\"|\"xml\"|\"xlsx\""
+        }
+      },
+      "filename": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

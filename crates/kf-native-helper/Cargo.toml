@@ -1,0 +1,20 @@
+[package]
+name = "kf-native-helper"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Isolated stoppable helper process for native document/image operations (PDFium, libvips), and for reading HTML and DOCX."
+
+[dependencies]
+kf-documents = { path = "../kf-documents" }
+pdfium-render = { version = "0.9.8", default-features = false, features = ["pdfium_latest", "thread_safe"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+
+[build-dependencies]
+cc = "1"
+
+[lints]
+workspace = true

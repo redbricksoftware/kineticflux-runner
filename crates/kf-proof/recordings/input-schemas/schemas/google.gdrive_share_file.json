@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "componentId": "google.gdrive_share_file",
+  "vendor": "google",
+  "componentName": "gdrive_share_file",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "fileId",
+      "role",
+      "type",
+      "emailAddress",
+      "sendNotificationEmail"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "fileId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "role": {
+        "kind": "enum",
+        "values": [
+          "reader",
+          "commenter",
+          "writer"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"reader\"|\"commenter\"|\"writer\""
+        }
+      },
+      "type": {
+        "kind": "enum",
+        "values": [
+          "user",
+          "anyone"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"user\"|\"anyone\""
+        }
+      },
+      "emailAddress": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "sendNotificationEmail": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

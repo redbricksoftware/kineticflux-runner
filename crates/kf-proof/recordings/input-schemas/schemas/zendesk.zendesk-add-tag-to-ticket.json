@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "componentId": "zendesk.zendesk-add-tag-to-ticket",
+  "vendor": "zendesk",
+  "componentName": "zendesk-add-tag-to-ticket",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "ticketId",
+      "tags",
+      "mode"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "ticketId": {
+        "kind": "number",
+        "errors": {
+          "type": "Invalid input: expected number, received <type>"
+        }
+      },
+      "tags": {
+        "kind": "array",
+        "element": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected array, received <type>",
+          "minLength": "Too small: expected array to have >=1 items"
+        }
+      },
+      "mode": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "append",
+        "values": [
+          "append",
+          "replace"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"append\"|\"replace\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

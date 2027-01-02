@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "componentId": "bigquery.bigquery-load-from-gcs",
+  "vendor": "bigquery",
+  "componentName": "bigquery-load-from-gcs",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "dataset",
+      "table",
+      "sourceUri",
+      "sourceFormat",
+      "writeDisposition"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "dataset": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "table": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "sourceUri": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/[^\\r\\n]+$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Source URI must be a Cloud Storage URI like gs://my-bucket/path/file.csv"
+        }
+      },
+      "sourceFormat": {
+        "kind": "enum",
+        "values": [
+          "CSV",
+          "JSON",
+          "PARQUET",
+          "AVRO"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"CSV\"|\"JSON\"|\"PARQUET\"|\"AVRO\""
+        }
+      },
+      "writeDisposition": {
+        "kind": "enum",
+        "values": [
+          "WRITE_APPEND",
+          "WRITE_TRUNCATE",
+          "WRITE_EMPTY"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"WRITE_APPEND\"|\"WRITE_TRUNCATE\"|\"WRITE_EMPTY\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

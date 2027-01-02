@@ -1,0 +1,193 @@
+{
+  "formatVersion": 1,
+  "componentId": "ironclad.ironclad_get_workflow",
+  "vendor": "ironclad",
+  "vendorDisplayName": "Ironclad",
+  "vendorIcon": "FileKey",
+  "componentName": "ironclad_get_workflow",
+  "displayName": "Get Workflow",
+  "description": "Retrieve a single Ironclad workflow by its ID",
+  "icon": "FileKey",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "host-selector",
+    "displayName": "Ironclad Environment",
+    "credentialField": "environment",
+    "hosts": {
+      "na": "https://ironcladapp.com/public/api/v1",
+      "eu": "https://eu1.ironcladapp.com/public/api/v1",
+      "demo": "https://demo.ironcladapp.com/public/api/v1"
+    },
+    "defaultKey": "na"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/workflows/{workflowId}",
+    "pathParams": {
+      "workflowId": {
+        "from": "input",
+        "name": "workflowId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Ironclad Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "workflowId",
+      "type": "STRING",
+      "displayName": "Workflow ID",
+      "required": true,
+      "default": null,
+      "info": "The unique identifier of the Ironclad workflow to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "template",
+      "displayName": "Template",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.template"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "status",
+      "displayName": "Status",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.status"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "attributes",
+      "displayName": "Attributes",
+      "type": "object",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.attributes"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "workflow",
+      "displayName": "Workflow",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": {},
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

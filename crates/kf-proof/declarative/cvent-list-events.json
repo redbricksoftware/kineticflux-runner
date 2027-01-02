@@ -1,0 +1,176 @@
+{
+  "formatVersion": 1,
+  "componentId": "cvent.cvent-list-events",
+  "vendor": "cvent",
+  "vendorDisplayName": "Cvent",
+  "vendorIcon": "Calendar",
+  "componentName": "cvent-list-events",
+  "displayName": "List Events",
+  "description": "List events from Cvent. Returns event records with status, dates, and identifiers. Supports cursor-based pagination.",
+  "icon": "Calendar",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "CVENT_OAUTH2"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": false,
+      "summary": "Events and Next Cursor are filled in.",
+      "details": "The step read fields that Cvent does not send, so the list was always empty.",
+      "releasedAt": "2026-12-22"
+    }
+  ],
+  "defaultHeaders": {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "host-selector",
+    "displayName": "Cvent Region",
+    "credentialField": "region",
+    "hosts": {
+      "na": "https://api-platform.cvent.com/ea",
+      "eu": "https://api-platform-eur.cvent.com/ea"
+    },
+    "defaultKey": "na"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/events",
+    "pathParams": {},
+    "query": {
+      "limit": {
+        "from": "input",
+        "name": "limit",
+        "default": 50,
+        "omitIfEmpty": false
+      },
+      "token": {
+        "from": "input",
+        "name": "after",
+        "default": null,
+        "omitIfEmpty": true
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "single-page-cursor",
+    "nextCursorPaths": [
+      "$.paging.nextToken"
+    ],
+    "emptyNextCursorValue": null
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.data"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Cvent Connection",
+      "required": true,
+      "default": null,
+      "info": "Cvent connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "limit",
+      "type": "NUMBER",
+      "displayName": "Limit",
+      "required": false,
+      "default": 50,
+      "info": "Maximum number of events to return (1-200). Defaults to 50.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "after",
+      "type": "STRING",
+      "displayName": "After Cursor",
+      "required": false,
+      "default": null,
+      "info": "Pagination cursor from a previous response nextCursor.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "events",
+      "displayName": "Events",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "nextCursor",
+      "displayName": "Next Cursor",
+      "type": "string",
+      "nullable": true,
+      "from": "pagination",
+      "paths": [
+        "$.nextCursor"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

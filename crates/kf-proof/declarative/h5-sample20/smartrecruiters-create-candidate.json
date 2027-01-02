@@ -1,0 +1,225 @@
+{
+  "formatVersion": 1,
+  "componentId": "smartrecruiters.smartrecruiters_create_candidate",
+  "vendor": "smartrecruiters",
+  "vendorDisplayName": "SmartRecruiters",
+  "vendorIcon": "Users",
+  "componentName": "smartrecruiters_create_candidate",
+  "displayName": "Create Candidate",
+  "description": "Create a candidate for a job posting in SmartRecruiters",
+  "icon": "Users",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.smartrecruiters.com"
+  },
+  "signIn": {
+    "kind": "api-key-header",
+    "credentialField": "apiKey",
+    "headerName": "X-SmartToken",
+    "prefix": ""
+  },
+  "request": {
+    "method": "POST",
+    "pathTemplate": "/jobs/{jobId}/candidates",
+    "pathParams": {
+      "jobId": {
+        "from": "input",
+        "name": "jobId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "json",
+      "fields": {
+        "firstName": {
+          "from": "input",
+          "name": "firstName",
+          "default": null,
+          "omitIfEmpty": false
+        },
+        "lastName": {
+          "from": "input",
+          "name": "lastName",
+          "default": null,
+          "omitIfEmpty": false
+        },
+        "email": {
+          "from": "input",
+          "name": "email",
+          "default": null,
+          "omitIfEmpty": false
+        }
+      },
+      "omitNullOrUndefined": true
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200,
+      201
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "written-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "write-unsafe"
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "SmartRecruiters Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "jobId",
+      "type": "STRING",
+      "displayName": "Job ID",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "firstName",
+      "type": "STRING",
+      "displayName": "First Name",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "lastName",
+      "type": "STRING",
+      "displayName": "Last Name",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "email",
+      "type": "STRING",
+      "displayName": "Email",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "ID",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "firstName",
+      "displayName": "First Name",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.firstName"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "lastName",
+      "displayName": "Last Name",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.lastName"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "email",
+      "displayName": "Email",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.email"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

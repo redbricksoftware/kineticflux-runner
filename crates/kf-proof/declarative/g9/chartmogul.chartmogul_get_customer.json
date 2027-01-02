@@ -1,0 +1,263 @@
+{
+  "formatVersion": 1,
+  "componentId": "chartmogul.chartmogul_get_customer",
+  "vendor": "chartmogul",
+  "vendorDisplayName": "ChartMogul",
+  "vendorIcon": "BarChart2",
+  "componentName": "chartmogul_get_customer",
+  "displayName": "Get Customer",
+  "description": "Retrieve a single customer by UUID from ChartMogul",
+  "icon": "BarChart2",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.chartmogul.com/v1"
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "apiKey",
+    "passwordField": null,
+    "passwordLiteral": ""
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/customers/{customerUuid}",
+    "pathParams": {
+      "customerUuid": {
+        "from": "input",
+        "name": "customerUuid",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.uuid"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "ChartMogul Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "customerUuid",
+      "type": "STRING",
+      "displayName": "Customer UUID",
+      "required": true,
+      "default": null,
+      "info": "The UUID of the ChartMogul customer to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "uuid",
+      "displayName": "UUID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.uuid"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "name",
+      "displayName": "Name",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.name"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "email",
+      "displayName": "Email",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.email"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "status",
+      "displayName": "Status",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.status"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "company",
+      "displayName": "Company",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.company"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "city",
+      "displayName": "City",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.city"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "country",
+      "displayName": "Country",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.country"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "mrr",
+      "displayName": "MRR",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.mrr"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "arr",
+      "displayName": "ARR",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.arr"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "currency",
+      "displayName": "Currency",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.currency"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

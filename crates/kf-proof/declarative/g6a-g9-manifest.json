@@ -1,0 +1,2084 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "group": "g6a",
+      "componentId": "chargebee.chargebee_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "elasticsearch.elasticsearch_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshdesk.freshdesk_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshservice.freshservice_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "maxio.maxio_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "servicenow.servicenow_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "woocommerce.woocommerce_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "wufoo.wufoo_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "elasticsearch.elasticsearch_delete_document",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "elasticsearch.elasticsearch_list_indices",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshdesk.freshdesk_create_ticket",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshdesk.freshdesk_get_ticket",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshdesk.freshdesk_list_tickets",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshservice.freshservice_create_ticket",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshservice.freshservice_get_ticket",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "maxio.maxio_get_subscription",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "maxio.maxio_list_invoices",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "servicenow.servicenow_get_incident",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "servicenow.servicenow_list_incidents",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "woocommerce.woocommerce_get_product",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "woocommerce.woocommerce_list_orders",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "woocommerce.woocommerce_list_products",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "wufoo.wufoo_get_entries",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "wufoo.wufoo_get_form_fields",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "wufoo.wufoo_list_forms",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6a",
+      "componentId": "chargebee.chargebee_create_subscription",
+      "mode": "rust",
+      "category": "idempotency-and-branching",
+      "reason": "Uses auto-generated idempotency key and conditional endpoint (/customers/:id/subscription_for_items vs /subscriptions)."
+    },
+    {
+      "group": "g6a",
+      "componentId": "chargebee.chargebee_get_subscription",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Flattens nested subscription_items array with .find() for item_price_id."
+    },
+    {
+      "group": "g6a",
+      "componentId": "chargebee.chargebee_list_customers",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Unwraps Chargebee list[{customer:{...}}] envelope items into flat customer objects."
+    },
+    {
+      "group": "g6a",
+      "componentId": "chargebee.chargebee_list_subscriptions",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Unwraps Chargebee list[{subscription:{...}}] envelope items into flat subscription objects."
+    },
+    {
+      "group": "g6a",
+      "componentId": "connectwise.connectwise_api_request",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Basic username combines companyId+publicKey and adds extra clientId credential header."
+    },
+    {
+      "group": "g6a",
+      "componentId": "connectwise.connectwise_create_ticket",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Compound Basic username (companyId+publicKey) + clientId header; existing Rust prototype."
+    },
+    {
+      "group": "g6a",
+      "componentId": "connectwise.connectwise_get_ticket",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Compound Basic username (companyId+publicKey) + clientId header."
+    },
+    {
+      "group": "g6a",
+      "componentId": "connectwise.connectwise_list_companies",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Compound Basic username (companyId+publicKey) + clientId header."
+    },
+    {
+      "group": "g6a",
+      "componentId": "connectwise.connectwise_list_tickets",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Compound Basic username (companyId+publicKey) + clientId header."
+    },
+    {
+      "group": "g6a",
+      "componentId": "elasticsearch.elasticsearch_index_document",
+      "mode": "rust",
+      "category": "conditional-request",
+      "reason": "Switches HTTP method and path dynamically (POST /{index}/_doc vs PUT /{index}/_doc/{documentId}) and JSON.parse()s string document input."
+    },
+    {
+      "group": "g6a",
+      "componentId": "elasticsearch.elasticsearch_search",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "JSON.parse()s string query input before sending POST body."
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshdesk.freshdesk_update_ticket",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "Uses blankToUndefined() trimming on optional text fields before building PUT body."
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshservice.freshservice_list_assets",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Parses RFC Link header with hasMore boolean derived alongside perPage/page query params."
+    },
+    {
+      "group": "g6a",
+      "componentId": "freshservice.freshservice_list_tickets",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Parses RFC Link header with hasMore boolean derived alongside perPage/page query params."
+    },
+    {
+      "group": "g6a",
+      "componentId": "maxio.maxio_list_customers",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Unwraps [{customer:{...}}] wrapper objects into flat customer array."
+    },
+    {
+      "group": "g6a",
+      "componentId": "maxio.maxio_list_subscriptions",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Unwraps [{subscription:{...}}] wrapper objects into flat subscription array."
+    },
+    {
+      "group": "g6a",
+      "componentId": "servicenow.servicenow_create_incident",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /api/now/table/incident; declarative_v1 forces retryable=false on write-unsafe 5xx."
+    },
+    {
+      "group": "g6a",
+      "componentId": "servicenow.servicenow_update_incident",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "Uses blankToUndefined() trimming on optional text fields before building PATCH body."
+    },
+    {
+      "group": "g6a",
+      "componentId": "woocommerce.woocommerce_create_order",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "JSON.parse()s string lineItems/billing inputs before POST /orders."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-add-comment",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-add-tag-to-ticket",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format; existing Rust prototype."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-create-ticket",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-create-user",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-get-organization",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-get-user-by-email",
+      "mode": "rust",
+      "category": "multi-step-http",
+      "reason": "Two-step HTTP flow (users/search then users/:id/identities) plus email/token compound Basic auth."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-search-tickets",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-update-organization",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format and blankToUndefined()."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk-update-ticket",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format and blankToUndefined()."
+    },
+    {
+      "group": "g6a",
+      "componentId": "zendesk.zendesk_api_request",
+      "mode": "rust",
+      "category": "auth-compound-basic",
+      "reason": "Zendesk Basic username uses email/token compound format."
+    },
+    {
+      "group": "g6b",
+      "componentId": "auth0.auth0_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "canvas.canvas_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "magento.magento_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopware.shopware_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "splunk.splunk_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "workable.workable_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "auth0.auth0_get_user",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "canvas.canvas_get_course",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "canvas.canvas_list_assignments",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "canvas.canvas_list_courses",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "canvas.canvas_list_students",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "magento.magento_get_order",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "magento.magento_get_product",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "magento.magento_list_orders",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "magento.magento_list_products",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopware.shopware_get_order",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopware.shopware_get_product",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopware.shopware_list_orders",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopware.shopware_list_products",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "splunk.splunk_list_indexes",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "workable.workable_get_job",
+      "mode": "declarative"
+    },
+    {
+      "group": "g6b",
+      "componentId": "auth0.auth0_create_user",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /api/v2/users; declarative_v1 forces retryable=false on write-unsafe 5xx."
+    },
+    {
+      "group": "g6b",
+      "componentId": "auth0.auth0_list_connections",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Computes nextCursor string from start/limit/total arithmetic."
+    },
+    {
+      "group": "g6b",
+      "componentId": "auth0.auth0_list_users",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Computes nextCursor string from start/limit/total arithmetic."
+    },
+    {
+      "group": "g6b",
+      "componentId": "docusign.docusign_api_request",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds accountId path segment (/v2.1/accounts/{accountId})."
+    },
+    {
+      "group": "g6b",
+      "componentId": "docusign.docusign_get_envelope",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds accountId path segment (/v2.1/accounts/{accountId})."
+    },
+    {
+      "group": "g6b",
+      "componentId": "docusign.docusign_list_envelopes",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds accountId path segment (/v2.1/accounts/{accountId})."
+    },
+    {
+      "group": "g6b",
+      "componentId": "docusign.docusign_send_envelope",
+      "mode": "rust",
+      "category": "idempotency-and-host",
+      "reason": "Uses X-DocuSign-Idempotency-Key header plus accountId path-tenant host and multi-auth."
+    },
+    {
+      "group": "g6b",
+      "componentId": "gitlab.gitlab_api_request",
+      "mode": "rust",
+      "category": "host-optional-default",
+      "reason": "Optional baseUrl defaults to https://gitlab.com (defaultUrl not in connector-description.schema.ts)."
+    },
+    {
+      "group": "g6b",
+      "componentId": "gitlab.gitlab_create_issue",
+      "mode": "rust",
+      "category": "host-optional-default",
+      "reason": "Optional baseUrl defaults to https://gitlab.com and uses PRIVATE-TOKEN header + projectId encoding."
+    },
+    {
+      "group": "g6b",
+      "componentId": "gitlab.gitlab_get_project",
+      "mode": "rust",
+      "category": "host-optional-default",
+      "reason": "Optional baseUrl defaults to https://gitlab.com and supports namespace/project %2F encoding."
+    },
+    {
+      "group": "g6b",
+      "componentId": "gitlab.gitlab_list_merge_requests",
+      "mode": "rust",
+      "category": "host-optional-default",
+      "reason": "Optional baseUrl defaults to https://gitlab.com and conditional query params."
+    },
+    {
+      "group": "g6b",
+      "componentId": "gitlab.gitlab_list_projects",
+      "mode": "rust",
+      "category": "host-optional-default",
+      "reason": "Optional baseUrl defaults to https://gitlab.com."
+    },
+    {
+      "group": "g6b",
+      "componentId": "mailchimp.mailchimp_add_subscriber",
+      "mode": "rust",
+      "category": "auth-dc-and-hash",
+      "reason": "Extracts datacenter host from API key suffix and MD5-hashes email into subscriber path segment."
+    },
+    {
+      "group": "g6b",
+      "componentId": "mailchimp.mailchimp_api_request",
+      "mode": "rust",
+      "category": "host-dc-derived",
+      "reason": "Extracts datacenter subdomain from API key suffix (-us21)."
+    },
+    {
+      "group": "g6b",
+      "componentId": "mailchimp.mailchimp_list_audiences",
+      "mode": "rust",
+      "category": "host-dc-derived",
+      "reason": "Extracts datacenter subdomain from API key suffix and reshapes nested stats.member_count."
+    },
+    {
+      "group": "g6b",
+      "componentId": "mailchimp.mailchimp_list_members",
+      "mode": "rust",
+      "category": "host-dc-derived",
+      "reason": "Extracts datacenter subdomain from API key suffix and reshapes merge_fields."
+    },
+    {
+      "group": "g6b",
+      "componentId": "okta.okta_api_request",
+      "mode": "rust",
+      "category": "host-normalizer",
+      "reason": "Strips leading https:// and trailing slash from domain before hostname validation."
+    },
+    {
+      "group": "g6b",
+      "componentId": "okta.okta_assign_user_to_group",
+      "mode": "rust",
+      "category": "http-204-empty-body",
+      "reason": "Non-passthrough PUT returns 204 No Content; existing Rust prototype."
+    },
+    {
+      "group": "g6b",
+      "componentId": "okta.okta_create_user",
+      "mode": "rust",
+      "category": "host-normalizer",
+      "reason": "Normalizes Okta domain, uses SSWS auth prefix, and returns retryable=true on 500."
+    },
+    {
+      "group": "g6b",
+      "componentId": "okta.okta_get_user",
+      "mode": "rust",
+      "category": "host-normalizer",
+      "reason": "Normalizes Okta domain, uses SSWS auth prefix, and reads epoch x-rate-limit-reset."
+    },
+    {
+      "group": "g6b",
+      "componentId": "okta.okta_list_users",
+      "mode": "rust",
+      "category": "host-normalizer",
+      "reason": "Normalizes Okta domain, uses SSWS auth prefix, and reads epoch x-rate-limit-reset."
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopify.shopify-create-product",
+      "mode": "rust",
+      "category": "host-dynamic-version",
+      "reason": "Validates *.myshopify.com shop regex and templates dynamic apiVersion into base URL."
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopify.shopify-get-order",
+      "mode": "rust",
+      "category": "host-dynamic-version",
+      "reason": "Validates *.myshopify.com shop regex and templates dynamic apiVersion into base URL."
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopify.shopify-get-product",
+      "mode": "rust",
+      "category": "host-dynamic-version",
+      "reason": "Validates *.myshopify.com shop regex and templates dynamic apiVersion into base URL."
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopify.shopify-list-orders",
+      "mode": "rust",
+      "category": "host-dynamic-version",
+      "reason": "Validates *.myshopify.com shop regex and templates dynamic apiVersion into base URL."
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopify.shopify-list-products",
+      "mode": "rust",
+      "category": "host-dynamic-version",
+      "reason": "Validates *.myshopify.com shop regex and templates dynamic apiVersion into base URL."
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopify.shopify-update-product",
+      "mode": "rust",
+      "category": "host-dynamic-version",
+      "reason": "Validates *.myshopify.com shop regex, dynamic apiVersion, and blankToUndefined()."
+    },
+    {
+      "group": "g6b",
+      "componentId": "shopify.shopify_api_request",
+      "mode": "rust",
+      "category": "host-dynamic-version",
+      "reason": "Validates *.myshopify.com shop regex and templates dynamic apiVersion into base URL."
+    },
+    {
+      "group": "g6b",
+      "componentId": "splunk.splunk_search",
+      "mode": "rust",
+      "category": "ndjson-and-204",
+      "reason": "Streams NDJSON response lines and accepts 204 No Content empty search result."
+    },
+    {
+      "group": "g6b",
+      "componentId": "splunk.splunk_submit_event",
+      "mode": "rust",
+      "category": "non-json-body",
+      "reason": "Sends text/plain body and parses XML <field k=\"bytes\"> response proof."
+    },
+    {
+      "group": "g6b",
+      "componentId": "workable.workable_create_candidate",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "Concatenates firstName + lastName into candidate.name."
+    },
+    {
+      "group": "g6b",
+      "componentId": "workable.workable_list_candidates",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts hasNext boolean and nextCursor from paging.next URL query param."
+    },
+    {
+      "group": "g6b",
+      "componentId": "workable.workable_list_jobs",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts hasNext boolean and nextCursor from paging.next URL query param."
+    },
+    {
+      "group": "g7",
+      "componentId": "bitly.bitly_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "cohere.cohere_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "constantcontact.constantcontact_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "drift.drift_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "eventbrite.eventbrite_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "formstack.formstack_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "front.front_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "greenhouse.greenhouse_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "helpscout.helpscout_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "huggingface.huggingface_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "hunter.hunter_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "launchdarkly.launchdarkly_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "outreach.outreach_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "salesloft.salesloft_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "surveymonkey.surveymonkey_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "yotpo.yotpo_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "eventbrite.eventbrite_get_event",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "eventbrite.eventbrite_list_attendees",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "formstack.formstack_get_form",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "front.front_get_conversation",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "front.front_list_inboxes",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "greenhouse.greenhouse_get_candidate",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "helpscout.helpscout_get_conversation",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "hunter.hunter_domain_search",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "hunter.hunter_email_finder",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "hunter.hunter_email_verifier",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "salesloft.salesloft_list_activities",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "salesloft.salesloft_list_cadences",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "salesloft.salesloft_list_people",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "surveymonkey.surveymonkey_list_responses",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "surveymonkey.surveymonkey_list_surveys",
+      "mode": "declarative"
+    },
+    {
+      "group": "g7",
+      "componentId": "bitly.bitly_get_link",
+      "mode": "rust",
+      "category": "multi-step-http",
+      "reason": "Fetches /bitlinks/{bitlink} and /clicks/summary in parallel via Promise.all."
+    },
+    {
+      "group": "g7",
+      "componentId": "bitly.bitly_list_links",
+      "mode": "rust",
+      "category": "multi-step-http",
+      "reason": "Fetches /user for default_group_guid before listing group bitlinks."
+    },
+    {
+      "group": "g7",
+      "componentId": "bitly.bitly_shorten_url",
+      "mode": "rust",
+      "category": "conditional-request",
+      "reason": "Switches endpoint (/shorten vs /bitlinks) depending on title input and returns retryable=true on 500."
+    },
+    {
+      "group": "g7",
+      "componentId": "clearbit.clearbit_api_request",
+      "mode": "rust",
+      "category": "host-input-selector",
+      "reason": "Selects host from input apiHost dropdown rather than credential field."
+    },
+    {
+      "group": "g7",
+      "componentId": "clearbit.clearbit_enrich_company",
+      "mode": "rust",
+      "category": "error-202-retryable",
+      "reason": "Clearbit uses HTTP 202 retryable pending enrichment and multi-host product URLs."
+    },
+    {
+      "group": "g7",
+      "componentId": "clearbit.clearbit_enrich_person",
+      "mode": "rust",
+      "category": "error-202-retryable",
+      "reason": "Clearbit uses HTTP 202 retryable pending enrichment and multi-host product URLs."
+    },
+    {
+      "group": "g7",
+      "componentId": "clearbit.clearbit_find_prospects",
+      "mode": "rust",
+      "category": "error-202-retryable",
+      "reason": "Clearbit uses multi-host prospector endpoint and custom HTTP 202 handling."
+    },
+    {
+      "group": "g7",
+      "componentId": "cohere.cohere_embed",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "JSON.parse()s string texts input into array before POST /v2/embed."
+    },
+    {
+      "group": "g7",
+      "componentId": "cohere.cohere_generate",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Flattens message.content[].text blocks and reshapes usage.billed_units."
+    },
+    {
+      "group": "g7",
+      "componentId": "cohere.cohere_rerank",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "JSON.parse()s string documents input into array before POST /v2/rerank."
+    },
+    {
+      "group": "g7",
+      "componentId": "constantcontact.constantcontact_create_contact",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "Splits list tags/string inputs and returns retryable=true on HTTP 500."
+    },
+    {
+      "group": "g7",
+      "componentId": "constantcontact.constantcontact_list_campaigns",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts nextCursor from _links.next.href URL query parameter."
+    },
+    {
+      "group": "g7",
+      "componentId": "constantcontact.constantcontact_list_contact_lists",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts nextCursor from _links.next.href URL query parameter."
+    },
+    {
+      "group": "g7",
+      "componentId": "constantcontact.constantcontact_list_contacts",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts nextCursor from _links.next.href URL query parameter."
+    },
+    {
+      "group": "g7",
+      "componentId": "contentful.contentful_api_request",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds spaceId path segment (/spaces/{spaceId})."
+    },
+    {
+      "group": "g7",
+      "componentId": "contentful.contentful_get_entry",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds spaceId path segment (/spaces/{spaceId})."
+    },
+    {
+      "group": "g7",
+      "componentId": "contentful.contentful_list_content_types",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds spaceId path segment (/spaces/{spaceId})."
+    },
+    {
+      "group": "g7",
+      "componentId": "contentful.contentful_list_entries",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds spaceId path segment (/spaces/{spaceId})."
+    },
+    {
+      "group": "g7",
+      "componentId": "contentful.contentful_search_entries",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Base URL embeds spaceId path segment (/spaces/{spaceId})."
+    },
+    {
+      "group": "g7",
+      "componentId": "drift.drift_get_conversation",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Omits missing optional fields instead of emitting null."
+    },
+    {
+      "group": "g7",
+      "componentId": "drift.drift_list_contacts",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts next cursor from Link header or pagination payload."
+    },
+    {
+      "group": "g7",
+      "componentId": "drift.drift_list_conversations",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts next cursor from Link header or pagination payload."
+    },
+    {
+      "group": "g7",
+      "componentId": "eventbrite.eventbrite_list_events",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Flattens nested name.text/start.utc and computes totalCount/pageCount defaults."
+    },
+    {
+      "group": "g7",
+      "componentId": "formstack.formstack_list_forms",
+      "mode": "rust",
+      "category": "pagination-math",
+      "reason": "Computes hasMore boolean from total/page/perPage arithmetic."
+    },
+    {
+      "group": "g7",
+      "componentId": "formstack.formstack_list_submissions",
+      "mode": "rust",
+      "category": "pagination-math",
+      "reason": "Computes pages and hasMore boolean from total/page/perPage arithmetic."
+    },
+    {
+      "group": "g7",
+      "componentId": "front.front_list_conversations",
+      "mode": "rust",
+      "category": "conditional-request",
+      "reason": "Switches endpoint between /conversations and /conversations/search/{query} when query is provided."
+    },
+    {
+      "group": "g7",
+      "componentId": "greenhouse.greenhouse_list_applications",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts cursor query param token from Link rel=next header."
+    },
+    {
+      "group": "g7",
+      "componentId": "greenhouse.greenhouse_list_candidates",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts cursor query param token from Link rel=next header."
+    },
+    {
+      "group": "g7",
+      "componentId": "greenhouse.greenhouse_list_jobs",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts cursor query param token from Link rel=next header."
+    },
+    {
+      "group": "g7",
+      "componentId": "helpscout.helpscout_create_conversation",
+      "mode": "rust",
+      "category": "output-from-header",
+      "reason": "Reads conversationId from Location response header with empty 201 body."
+    },
+    {
+      "group": "g7",
+      "componentId": "helpscout.helpscout_list_conversations",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Falls back output page number to input page parameter when response omits page.number."
+    },
+    {
+      "group": "g7",
+      "componentId": "helpscout.helpscout_list_customers",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts nextCursor from HAL _links.next.href query parameter."
+    },
+    {
+      "group": "g7",
+      "componentId": "huggingface.huggingface_classify",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "JSON.parse()s candidate labels input and extracts topLabel from sorted results."
+    },
+    {
+      "group": "g7",
+      "componentId": "huggingface.huggingface_embed",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "JSON.parse()s string texts input into array before POST."
+    },
+    {
+      "group": "g7",
+      "componentId": "huggingface.huggingface_generate",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Builds OpenAI-compatible messages array and extracts choices[0].message.content."
+    },
+    {
+      "group": "g7",
+      "componentId": "launchdarkly.launchdarkly_get_flag",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Maps environments object via Object.values()/Object.entries() to booleans."
+    },
+    {
+      "group": "g7",
+      "componentId": "launchdarkly.launchdarkly_list_flags",
+      "mode": "rust",
+      "category": "pagination-offset-loop",
+      "reason": "Computes hasMore from totalCount/items.length offset arithmetic."
+    },
+    {
+      "group": "g7",
+      "componentId": "launchdarkly.launchdarkly_list_projects",
+      "mode": "rust",
+      "category": "pagination-offset-loop",
+      "reason": "Computes hasMore from totalCount/items.length offset arithmetic."
+    },
+    {
+      "group": "g7",
+      "componentId": "launchdarkly.launchdarkly_toggle_flag",
+      "mode": "rust",
+      "category": "json-patch-array",
+      "reason": "Sends JSON-Patch array body and reads nested environments[env].on by dynamic key."
+    },
+    {
+      "group": "g7",
+      "componentId": "outreach.outreach_get_prospect",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Flattens JSON:API data.{id,attributes} into single prospect object."
+    },
+    {
+      "group": "g7",
+      "componentId": "outreach.outreach_list_prospects",
+      "mode": "rust",
+      "category": "pagination-collect",
+      "reason": "Flattens JSON:API data[] items and runs bounded paging loop with truncated flag."
+    },
+    {
+      "group": "g7",
+      "componentId": "outreach.outreach_list_sequences",
+      "mode": "rust",
+      "category": "pagination-collect",
+      "reason": "Flattens JSON:API data[] items and runs bounded paging loop with truncated flag."
+    },
+    {
+      "group": "g7",
+      "componentId": "salesloft.salesloft_create_person",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /v2/people.json; declarative_v1 forces retryable=false on write-unsafe 5xx."
+    },
+    {
+      "group": "g7",
+      "componentId": "surveymonkey.surveymonkey_get_survey_details",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Counts pages[] and nested questions across pages into questionCount/pageCount."
+    },
+    {
+      "group": "g7",
+      "componentId": "yotpo.yotpo_create_review",
+      "mode": "rust",
+      "category": "error-in-200-and-retryable",
+      "reason": "Injects appkey from credentials, uses custom status.code check, and returns retryable=true on 500."
+    },
+    {
+      "group": "g7",
+      "componentId": "yotpo.yotpo_get_product_reviews",
+      "mode": "rust",
+      "category": "host-cdn-override",
+      "reason": "Calls https://api-cdn.yotpo.com (different host from api.yotpo.com) and reads nested response.bottomline."
+    },
+    {
+      "group": "g7",
+      "componentId": "yotpo.yotpo_list_reviews",
+      "mode": "rust",
+      "category": "auth-credential-in-path",
+      "reason": "Embeds credential appKey in URL path (/v1/apps/{appKey}/reviews)."
+    },
+    {
+      "group": "g8",
+      "componentId": "dropbox.dropbox_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "facebook.facebook_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "gusto.gusto_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "instagram.instagram_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "ironclad.ironclad_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "linkedin.linkedin_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "pinterest.pinterest_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "smartsheet.smartsheet_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "square.square_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "whatsapp.whatsapp_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "zoom.zoom_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "zuora.zuora_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "facebook.facebook_get_page",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "instagram.instagram_get_account",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "instagram.instagram_get_media",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "instagram.instagram_list_media",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "ironclad.ironclad_get_workflow",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "linkedin.linkedin-get-post",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "pinterest.pinterest-get-board",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "square.square-list-customers",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "square.square-list-payments",
+      "mode": "declarative"
+    },
+    {
+      "group": "g8",
+      "componentId": "dropbox.dropbox_delete",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Reshapes metadata.{name,path_display,.tag} and rejects Dropbox error_summary envelopes."
+    },
+    {
+      "group": "g8",
+      "componentId": "dropbox.dropbox_download_file",
+      "mode": "rust",
+      "category": "binary-stream-cap",
+      "reason": "Streams binary file bytes from content.dropboxapi.com with _streamCap and returns File handle."
+    },
+    {
+      "group": "g8",
+      "componentId": "dropbox.dropbox_list_folder",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Maps .tag to file/folder type with custom required id validation and Dropbox content headers."
+    },
+    {
+      "group": "g8",
+      "componentId": "dropbox.dropbox_upload_file",
+      "mode": "rust",
+      "category": "binary-stream-cap",
+      "reason": "Uploads binary file handle to content.dropboxapi.com with Dropbox-API-Arg header."
+    },
+    {
+      "group": "g8",
+      "componentId": "facebook.facebook_list_posts",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Flattens nested attachments.data[0].media_type into type enum with status default."
+    },
+    {
+      "group": "g8",
+      "componentId": "facebook.facebook_post_message",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /{pageId}/feed and uses _metaErrors subcodes."
+    },
+    {
+      "group": "g8",
+      "componentId": "gusto.gusto-create-employee",
+      "mode": "rust",
+      "category": "host-and-company-fallback",
+      "reason": "Uses credential companyUuid fallback when input omitted and custom Gusto error mapping."
+    },
+    {
+      "group": "g8",
+      "componentId": "gusto.gusto-get-employee",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Reshapes employee object with nested termination status boolean."
+    },
+    {
+      "group": "g8",
+      "componentId": "gusto.gusto-list-employees",
+      "mode": "rust",
+      "category": "host-and-company-fallback",
+      "reason": "Uses credential companyUuid fallback when input omitted."
+    },
+    {
+      "group": "g8",
+      "componentId": "gusto.gusto-list-payrolls",
+      "mode": "rust",
+      "category": "host-and-company-fallback",
+      "reason": "Uses credential companyUuid fallback and comma-joined query params."
+    },
+    {
+      "group": "g8",
+      "componentId": "ironclad.ironclad_list_records",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Echoes input page/pageSize values when response omits them."
+    },
+    {
+      "group": "g8",
+      "componentId": "ironclad.ironclad_list_workflows",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Echoes input page/pageSize values when response omits them."
+    },
+    {
+      "group": "g8",
+      "componentId": "linkedin.linkedin-create-post",
+      "mode": "rust",
+      "category": "output-from-header",
+      "reason": "Reads postUrn from x-restli-id response header on empty 201 Created response."
+    },
+    {
+      "group": "g8",
+      "componentId": "linkedin.linkedin-get-profile",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Omits missing optional fields instead of emitting null."
+    },
+    {
+      "group": "g8",
+      "componentId": "linkedin.linkedin-list-posts",
+      "mode": "rust",
+      "category": "auth-credential-in-path",
+      "reason": "Embeds credential personUrn in query parameter author."
+    },
+    {
+      "group": "g8",
+      "componentId": "pinterest.pinterest-create-pin",
+      "mode": "rust",
+      "category": "input-and-output-transform",
+      "reason": "Uses blankToUndefined() and builds synthetic pinUrl from returned id."
+    },
+    {
+      "group": "g8",
+      "componentId": "pinterest.pinterest-list-boards",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Omits missing bookmark key instead of emitting null."
+    },
+    {
+      "group": "g8",
+      "componentId": "pinterest.pinterest-list-pins-on-board",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Omits missing bookmark key instead of emitting null."
+    },
+    {
+      "group": "g8",
+      "componentId": "quickbooks.quickbooks-create-invoice",
+      "mode": "rust",
+      "category": "idempotency-and-host",
+      "reason": "Uses auto-generated requestid idempotency param and realmId path-tenant host + minorversion."
+    },
+    {
+      "group": "g8",
+      "componentId": "quickbooks.quickbooks-get-customer",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds realmId in path and always appends minorversion query parameter."
+    },
+    {
+      "group": "g8",
+      "componentId": "quickbooks.quickbooks-list-customers",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds realmId in path, minorversion query param, and SQL-like query string."
+    },
+    {
+      "group": "g8",
+      "componentId": "quickbooks.quickbooks-list-invoices",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds realmId in path, minorversion query param, and SQL-like query string."
+    },
+    {
+      "group": "g8",
+      "componentId": "quickbooks.quickbooks_api_request",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds realmId in path with regex check and always appends minorversion query parameter."
+    },
+    {
+      "group": "g8",
+      "componentId": "ringcentral.ringcentral-get-extension",
+      "mode": "rust",
+      "category": "path-literal-tilde",
+      "reason": "Uses account/~/extension/~ path and RingCentral custom error mapping."
+    },
+    {
+      "group": "g8",
+      "componentId": "ringcentral.ringcentral-list-call-log",
+      "mode": "rust",
+      "category": "path-literal-tilde",
+      "reason": "Uses account/~/extension/~ path and RingCentral custom error mapping."
+    },
+    {
+      "group": "g8",
+      "componentId": "ringcentral.ringcentral-list-messages",
+      "mode": "rust",
+      "category": "path-literal-tilde",
+      "reason": "Uses account/~/extension/~ path and RingCentral custom error mapping."
+    },
+    {
+      "group": "g8",
+      "componentId": "ringcentral.ringcentral-send-sms",
+      "mode": "rust",
+      "category": "path-literal-tilde",
+      "reason": "Uses account/~/extension/~ path and RingCentral custom error mapping."
+    },
+    {
+      "group": "g8",
+      "componentId": "ringcentral.ringcentral_api_request",
+      "mode": "rust",
+      "category": "path-charset-custom",
+      "reason": "Uses custom pathAllowPattern allowing ~ character (not in declarative_v1 default/extended-colon-at)."
+    },
+    {
+      "group": "g8",
+      "componentId": "smartsheet.smartsheet_add_rows",
+      "mode": "rust",
+      "category": "input-transform",
+      "reason": "JSON.parse()s cells/rows input and sends raw JSON array body."
+    },
+    {
+      "group": "g8",
+      "componentId": "smartsheet.smartsheet_get_sheet",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Converts numeric sheet id to string via String() and computes totalRowCount from rows.length."
+    },
+    {
+      "group": "g8",
+      "componentId": "smartsheet.smartsheet_list_columns",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Converts numeric column id to string via String()."
+    },
+    {
+      "group": "g8",
+      "componentId": "smartsheet.smartsheet_list_sheets",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Converts numeric sheet id to string via String()."
+    },
+    {
+      "group": "g8",
+      "componentId": "square.square-create-customer",
+      "mode": "rust",
+      "category": "idempotency-key",
+      "reason": "Generates idempotency_key in POST body and returns retryable=true on HTTP 500."
+    },
+    {
+      "group": "g8",
+      "componentId": "square.square-create-payment-link",
+      "mode": "rust",
+      "category": "idempotency-key",
+      "reason": "Generates idempotency_key in POST body and returns retryable=true on HTTP 500."
+    },
+    {
+      "group": "g8",
+      "componentId": "whatsapp.whatsapp_mark_read",
+      "mode": "rust",
+      "category": "error-in-200-and-retryable",
+      "reason": "Checks success===false in HTTP 200 and uses Meta subcode error mapping."
+    },
+    {
+      "group": "g8",
+      "componentId": "whatsapp.whatsapp_send_media",
+      "mode": "rust",
+      "category": "auth-credential-in-path",
+      "reason": "Embeds credential phoneNumberId in path and checks Meta error subcodes; returns retryable=true on 500."
+    },
+    {
+      "group": "g8",
+      "componentId": "whatsapp.whatsapp_send_message",
+      "mode": "rust",
+      "category": "auth-credential-in-path",
+      "reason": "Embeds credential phoneNumberId in path and checks Meta error subcodes; returns retryable=true on 500."
+    },
+    {
+      "group": "g8",
+      "componentId": "whatsapp.whatsapp_send_template",
+      "mode": "rust",
+      "category": "auth-credential-in-path",
+      "reason": "Embeds credential phoneNumberId in path and checks Meta error subcodes; returns retryable=true on 500."
+    },
+    {
+      "group": "g8",
+      "componentId": "xero.xero-create-invoice",
+      "mode": "rust",
+      "category": "idempotency-and-header",
+      "reason": "Sets Xero-tenant-id header + Idempotency-Key and checks HasErrors in response array."
+    },
+    {
+      "group": "g8",
+      "componentId": "xero.xero-get-contact",
+      "mode": "rust",
+      "category": "auth-uuid-header",
+      "reason": "Validates tenantId UUID format and sends Xero-tenant-id header."
+    },
+    {
+      "group": "g8",
+      "componentId": "xero.xero-list-contacts",
+      "mode": "rust",
+      "category": "auth-uuid-header",
+      "reason": "Validates tenantId UUID format and sends Xero-tenant-id header."
+    },
+    {
+      "group": "g8",
+      "componentId": "xero.xero-list-invoices",
+      "mode": "rust",
+      "category": "auth-uuid-header",
+      "reason": "Validates tenantId UUID format and sends Xero-tenant-id header."
+    },
+    {
+      "group": "g8",
+      "componentId": "xero.xero_api_request",
+      "mode": "rust",
+      "category": "auth-uuid-header",
+      "reason": "Validates tenantId UUID format before sending Xero-tenant-id header."
+    },
+    {
+      "group": "g8",
+      "componentId": "zoom.zoom-create-meeting",
+      "mode": "rust",
+      "category": "json-template-nested",
+      "reason": "Maps nested settings object with timezone defaults and meetingType coercion."
+    },
+    {
+      "group": "g8",
+      "componentId": "zoom.zoom-get-meeting",
+      "mode": "rust",
+      "category": "auth-error-parity",
+      "reason": "Node throws plain Error (no ConnectorError code) on wrong authType."
+    },
+    {
+      "group": "g8",
+      "componentId": "zoom.zoom-list-meetings",
+      "mode": "rust",
+      "category": "auth-error-and-output",
+      "reason": "Node throws plain Error on wrong authType and omits missing optional pagination fields."
+    },
+    {
+      "group": "g8",
+      "componentId": "zoom.zoom-list-recordings",
+      "mode": "rust",
+      "category": "date-default-computed",
+      "reason": "Computes default from/to date window dynamically from current clock."
+    },
+    {
+      "group": "g8",
+      "componentId": "zuora.zuora_get_account",
+      "mode": "rust",
+      "category": "error-in-200-and-transform",
+      "reason": "Checks Zuora success===false in HTTP 200 and flattens basicInfo/metrics sub-objects."
+    },
+    {
+      "group": "g8",
+      "componentId": "zuora.zuora_list_invoices",
+      "mode": "rust",
+      "category": "error-in-200-and-transform",
+      "reason": "Checks Zuora success===false in HTTP 200 and maps invoice fields."
+    },
+    {
+      "group": "g8",
+      "componentId": "zuora.zuora_list_subscriptions",
+      "mode": "rust",
+      "category": "error-in-200-and-transform",
+      "reason": "Checks Zuora success===false in HTTP 200 and maps subscription fields."
+    },
+    {
+      "group": "g9",
+      "componentId": "aircall.aircall_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "amplitude.amplitude_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "bitbucket.bitbucket_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "campaign-monitor.campaign_monitor_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "chartmogul.chartmogul_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "circleci.circleci_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "docparser.docparser_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "lever.lever_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "mixpanel.mixpanel_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "qualaroo.qualaroo_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "recurly.recurly_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "segment.segment_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "shipstation.shipstation_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "toggl.toggl_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "unbounce.unbounce_api_request",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "aircall.aircall_get_call",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "aircall.aircall_list_calls",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "aircall.aircall_list_contacts",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "campaign-monitor.campaign_monitor_list_campaigns",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "chartmogul.chartmogul_get_customer",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "chartmogul.chartmogul_list_mrr",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "circleci.circleci_get_pipeline",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "docparser.docparser_get_results",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "docparser.docparser_list_parsers",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "lever.lever_get_opportunity",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "qualaroo.qualaroo_get_survey",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "qualaroo.qualaroo_list_surveys",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "recurly.recurly_get_account",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "recurly.recurly_list_accounts",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "recurly.recurly_list_subscriptions",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "shipstation.shipstation_list_orders",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "shipstation.shipstation_list_shipments",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "toggl.toggl_list_time_entries",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "toggl.toggl_list_workspaces",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "unbounce.unbounce_get_page",
+      "mode": "declarative"
+    },
+    {
+      "group": "g9",
+      "componentId": "aircall.aircall_create_contact",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /v1/contacts; declarative_v1 forces retryable=false on write-unsafe 5xx."
+    },
+    {
+      "group": "g9",
+      "componentId": "amplitude.amplitude_get_user_activity",
+      "mode": "rust",
+      "category": "multi-step-http",
+      "reason": "Two-step HTTP flow (usersearch then useractivity)."
+    },
+    {
+      "group": "g9",
+      "componentId": "amplitude.amplitude_list_event_types",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Defaults display_name to event_type when absent."
+    },
+    {
+      "group": "g9",
+      "componentId": "amplitude.amplitude_track_event",
+      "mode": "rust",
+      "category": "idempotency-and-host",
+      "reason": "Uses ingest host (api2.amplitude.com), credential api_key in body, and insert_id idempotency."
+    },
+    {
+      "group": "g9",
+      "componentId": "bamboohr.bamboohr_api_request",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds subdomain inside path (/api/gateway.php/{subdomain}/v1)."
+    },
+    {
+      "group": "g9",
+      "componentId": "bamboohr.bamboohr_get_employee",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds subdomain inside path and duplicates fields + raw employee object."
+    },
+    {
+      "group": "g9",
+      "componentId": "bamboohr.bamboohr_list_employees",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds subdomain inside path and reshapes employee directory items."
+    },
+    {
+      "group": "g9",
+      "componentId": "bamboohr.bamboohr_list_timeoff_requests",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds subdomain inside path and flattens nested status.status."
+    },
+    {
+      "group": "g9",
+      "componentId": "bitbucket.bitbucket_create_pull_request",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST pullrequests; declarative_v1 forces retryable=false."
+    },
+    {
+      "group": "g9",
+      "componentId": "bitbucket.bitbucket_get_repository",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Flattens nested owner/links/mainbranch into repository output object."
+    },
+    {
+      "group": "g9",
+      "componentId": "bitbucket.bitbucket_list_pull_requests",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts next cursor from Bitbucket paging next URL."
+    },
+    {
+      "group": "g9",
+      "componentId": "bitbucket.bitbucket_list_repositories",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts next cursor from Bitbucket paging next URL."
+    },
+    {
+      "group": "g9",
+      "componentId": "campaign-monitor.campaign_monitor_create_subscriber",
+      "mode": "rust",
+      "category": "scalar-json-response",
+      "reason": "POST returns bare JSON string email address (not object with written ID) and retryable=true on 500."
+    },
+    {
+      "group": "g9",
+      "componentId": "campaign-monitor.campaign_monitor_list_subscribers",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Computes count/nextCursor from Campaign Monitor paging envelope."
+    },
+    {
+      "group": "g9",
+      "componentId": "chartmogul.chartmogul_list_customers",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts cursor and hasMore from ChartMogul cursor pagination envelope."
+    },
+    {
+      "group": "g9",
+      "componentId": "chartmogul.chartmogul_list_subscriptions",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts cursor and hasMore from ChartMogul cursor pagination envelope."
+    },
+    {
+      "group": "g9",
+      "componentId": "circleci.circleci_list_pipelines",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts next_page_token cursor with Circle-Token header."
+    },
+    {
+      "group": "g9",
+      "componentId": "circleci.circleci_list_workflows",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts next_page_token cursor with Circle-Token header."
+    },
+    {
+      "group": "g9",
+      "componentId": "docparser.docparser_upload_document",
+      "mode": "rust",
+      "category": "multipart-upload",
+      "reason": "Uploads multipart/form-data document fetch/file payload and returns retryable=true on 500."
+    },
+    {
+      "group": "g9",
+      "componentId": "lever.lever_create_note",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST notes; declarative_v1 forces retryable=false."
+    },
+    {
+      "group": "g9",
+      "componentId": "lever.lever_list_opportunities",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts hasNext and next cursor offset token."
+    },
+    {
+      "group": "g9",
+      "componentId": "lever.lever_list_postings",
+      "mode": "rust",
+      "category": "pagination-next-link",
+      "reason": "Extracts hasNext and next cursor offset token."
+    },
+    {
+      "group": "g9",
+      "componentId": "mailgun.mailgun_api_request",
+      "mode": "rust",
+      "category": "auth-basic-literal-user",
+      "reason": "Basic auth uses literal username \"api\" and credential apiKey as password (schema lacks usernameLiteral)."
+    },
+    {
+      "group": "g9",
+      "componentId": "mailgun.mailgun_list_domains",
+      "mode": "rust",
+      "category": "auth-basic-literal-user",
+      "reason": "Basic auth uses literal username \"api\" and credential apiKey as password."
+    },
+    {
+      "group": "g9",
+      "componentId": "mailgun.mailgun_list_events",
+      "mode": "rust",
+      "category": "auth-basic-literal-user",
+      "reason": "Basic auth uses literal username \"api\" and credential apiKey as password."
+    },
+    {
+      "group": "g9",
+      "componentId": "mailgun.mailgun_send_email",
+      "mode": "rust",
+      "category": "auth-basic-literal-user",
+      "reason": "Basic auth uses literal username \"api\" + form-urlencoded body."
+    },
+    {
+      "group": "g9",
+      "componentId": "mixpanel.mixpanel_engage_profile",
+      "mode": "rust",
+      "category": "bare-flag-response",
+      "reason": "Returns bare \"1\" body with credential $token inside JSON array and #profile-set fragment."
+    },
+    {
+      "group": "g9",
+      "componentId": "mixpanel.mixpanel_export_events",
+      "mode": "rust",
+      "category": "ndjson-and-204",
+      "reason": "Streams NDJSON lines from data.mixpanel.com and accepts 204 No Content empty export."
+    },
+    {
+      "group": "g9",
+      "componentId": "mixpanel.mixpanel_track_event",
+      "mode": "rust",
+      "category": "bare-flag-response",
+      "reason": "Returns bare \"1\" body with credential token inside JSON array."
+    },
+    {
+      "group": "g9",
+      "componentId": "qualaroo.qualaroo_list_responses",
+      "mode": "rust",
+      "category": "pagination-and-host",
+      "reason": "Uses api.qualaroo.com host (not app.qualaroo.com), Object.values() normalization, and capped offset loop."
+    },
+    {
+      "group": "g9",
+      "componentId": "segment.segment_group",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /v1/group; declarative_v1 forces retryable=false on write-unsafe 5xx."
+    },
+    {
+      "group": "g9",
+      "componentId": "segment.segment_identify_user",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /v1/identify; declarative_v1 forces retryable=false on write-unsafe 5xx."
+    },
+    {
+      "group": "g9",
+      "componentId": "segment.segment_track_event",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST /v1/track; declarative_v1 forces retryable=false on write-unsafe 5xx."
+    },
+    {
+      "group": "g9",
+      "componentId": "shipstation.shipstation_get_order",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Emits rawOrder alongside flattened fields (items/shipTo defaults)."
+    },
+    {
+      "group": "g9",
+      "componentId": "shipstation.shipstation_get_rates",
+      "mode": "rust",
+      "category": "decimal-and-transform",
+      "reason": "Uses _decimal weight/dimensions conversion for POST /shipments/getrates."
+    },
+    {
+      "group": "g9",
+      "componentId": "toggl.toggl_create_time_entry",
+      "mode": "rust",
+      "category": "error-retryable-parity",
+      "reason": "Node returns retryable=true on HTTP 500 for POST time_entries and embeds workspaceId."
+    },
+    {
+      "group": "g9",
+      "componentId": "toggl.toggl_list_projects",
+      "mode": "rust",
+      "category": "pagination-collect",
+      "reason": "Runs bounded paging loop with truncated flag."
+    },
+    {
+      "group": "g9",
+      "componentId": "twilio.twilio_api_request",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds validated AC* accountSid in base URL path."
+    },
+    {
+      "group": "g9",
+      "componentId": "twilio.twilio_get_message",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds validated AC* accountSid in base URL path."
+    },
+    {
+      "group": "g9",
+      "componentId": "twilio.twilio_list_messages",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds validated AC* accountSid in base URL path."
+    },
+    {
+      "group": "g9",
+      "componentId": "twilio.twilio_send_sms",
+      "mode": "rust",
+      "category": "host-path-tenant",
+      "reason": "Embeds validated AC* accountSid in base URL path + form-urlencoded body."
+    },
+    {
+      "group": "g9",
+      "componentId": "unbounce.unbounce_list_leads",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Computes totalCount fallback from offset input + leads.length."
+    },
+    {
+      "group": "g9",
+      "componentId": "unbounce.unbounce_list_pages",
+      "mode": "rust",
+      "category": "output-transform",
+      "reason": "Computes totalCount fallback from offset input + pages.length."
+    }
+  ]
+}

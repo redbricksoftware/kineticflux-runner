@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "componentId": "maxio.maxio_get_subscription",
+  "vendor": "maxio",
+  "vendorDisplayName": "Maxio",
+  "vendorIcon": "CreditCard",
+  "componentName": "maxio_get_subscription",
+  "displayName": "Get Subscription",
+  "description": "Fetch a single subscription by ID from Maxio (Chargify)",
+  "icon": "CreditCard",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "subdomain-template",
+    "credentialField": "subdomain",
+    "label": "subdomain",
+    "template": "https://{subdomain}.chargify.com"
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "apiKey",
+    "passwordField": null,
+    "passwordLiteral": "x"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/subscriptions/{subscriptionId}.json",
+    "pathParams": {
+      "subscriptionId": {
+        "from": "input",
+        "name": "subscriptionId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.subscription.id",
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.error",
+      "$.errors[0]"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Maxio Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "subscriptionId",
+      "type": "STRING",
+      "displayName": "Subscription ID",
+      "required": true,
+      "default": null,
+      "info": "The numeric ID of the subscription to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "subscription",
+      "displayName": "Subscription",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.subscription",
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": {},
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

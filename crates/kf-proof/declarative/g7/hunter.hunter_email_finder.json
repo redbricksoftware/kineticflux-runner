@@ -1,0 +1,203 @@
+{
+  "formatVersion": 1,
+  "componentId": "hunter.hunter_email_finder",
+  "vendor": "hunter",
+  "vendorDisplayName": "Hunter",
+  "vendorIcon": "Mail",
+  "componentName": "hunter_email_finder",
+  "displayName": "Email Finder",
+  "description": "Find a professional email address given a person's name and company domain using Hunter",
+  "icon": "Mail",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.hunter.io/v2"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/email-finder",
+    "pathParams": {},
+    "query": {
+      "domain": {
+        "from": "input",
+        "name": "domain",
+        "default": null,
+        "omitIfEmpty": false
+      },
+      "first_name": {
+        "from": "input",
+        "name": "firstName",
+        "default": null,
+        "omitIfEmpty": false
+      },
+      "last_name": {
+        "from": "input",
+        "name": "lastName",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.data.email"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Hunter Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "domain",
+      "type": "STRING",
+      "displayName": "Domain",
+      "required": true,
+      "default": null,
+      "info": "Company domain of the person (e.g. stripe.com).",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "firstName",
+      "type": "STRING",
+      "displayName": "First Name",
+      "required": true,
+      "default": null,
+      "info": "First name of the person.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "lastName",
+      "type": "STRING",
+      "displayName": "Last Name",
+      "required": true,
+      "default": null,
+      "info": "Last name of the person.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "email",
+      "displayName": "Email",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.email"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "score",
+      "displayName": "Confidence Score",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.score"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "position",
+      "displayName": "Position",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.position"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "company",
+      "displayName": "Company",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.company"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

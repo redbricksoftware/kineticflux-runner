@@ -1,0 +1,2806 @@
+{
+  "format": "kf-probe-recording-v1",
+  "runnerCommit": "805aa64",
+  "fixedNow": "2026-01-01T00:00:00.000Z",
+  "endpoint": "POST /probe/credential-test",
+  "needsConnectorCode": true,
+  "cases": [
+    {
+      "name": "dynamics365_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0001"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "215896ee21ec68f3e0e9a48f4d24e0850e06256471cfb4dfb102a800522de1b9"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJVc2VySWQiOiJ1MSJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "dynamics365_401_refresh_ok",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0002"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "25cc445de6aa299e758cd6c5304faadecb0e754b10dc045a902dfab3303000aa"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJhdC1uZXctMSJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJVc2VySWQiOiJ1MSJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGb3JnaW52LmNybS5keW5hbWljcy5jb20lMkYuZGVmYXVsdA=="
+        },
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-new-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "dynamics365_401_refresh_fail",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0003"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "01ae7715595012a966a05910c4725179079f992b13afc2b29212c3aa60d8ea6a"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6ImludmFsaWRfZ3JhbnQifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGb3JnaW52LmNybS5keW5hbWljcy5jb20lMkYuZGVmYXVsdA=="
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "183"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access token expired and token refresh failed — verify clientId, clientSecret, and refreshToken (must be scoped to this Dataverse environment)\"}"
+      }
+    },
+    {
+      "name": "dynamics365_401_refresh_retry_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0004"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "fb4702766351dbfd1e86e30f644636624e6e89e15c4bcba5b799d48270bf7015"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJhdC1uZXctMSJ9"
+        },
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGb3JnaW52LmNybS5keW5hbWljcy5jb20lMkYuZGVmYXVsdA=="
+        },
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-new-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "154"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your access token or refresh token (must be issued for this Dataverse environment)\"}"
+      }
+    },
+    {
+      "name": "dynamics365_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0005"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "091cc6e2eeb03cfa1a0dd600fa13ab8eaf1ba62a466eaeb7655e3f6a49163eb4"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "112"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the application may lack required Dataverse permissions\"}"
+      }
+    },
+    {
+      "name": "dynamics365_not_found_404",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0006"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "15db4efc857fb8677078f911948897569441ca87d3a002a34024d2b7e2e79c7d"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6Ik5vdCBGb3VuZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "98"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Dataverse environment not found — verify the dataverseUrl\"}"
+      }
+    },
+    {
+      "name": "dynamics365_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0007"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "0695378fb4b0c225f82280fce5eaa8af68fc48cc9dce8a3c449e2fb249c8d64b"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "66"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Dataverse returned HTTP 500\"}"
+      }
+    },
+    {
+      "name": "dynamics365_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0008"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "3a8c7c141e3a4be109eacf2460f39ba072f2b69733b4ab9af2fa6fe5de4c4c85"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://orginv.crm.dynamics.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://orginv.crm.dynamics.com/api/data/v9.2/WhoAmI",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ],
+            [
+              "odata-maxversion",
+              "4.0"
+            ],
+            [
+              "odata-version",
+              "4.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "108"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Dataverse — check the dataverseUrl and your network\"}"
+      }
+    },
+    {
+      "name": "dynamics365_bad_url",
+      "kind": "bad input",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0009"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "fdde99d717ae06508da7574251f05163ff376d4ce3e1721e6d39b9819eada731"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"dynamics365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\",\"dataverseUrl\":\"https://evil.example.com\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [],
+      "outboundRequests": [],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "183"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"dataverseUrl must be the https URL of a Dataverse environment, such as https://yourorg.crm.dynamics.com or https://yourorg.api.crm4.dynamics.com\"}"
+      }
+    },
+    {
+      "name": "m365_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0010"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6184d64eb2df4367ea59c4cf54c6f65c037b84aba07807c0eede5d2b8dfb00b2"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"m365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InUxIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "m365_401_refresh_ok",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0011"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "5c70a4801f091c4a5992e14523bb2c17b77bd7065219f8ceb0bff6c58ec9b04c"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"m365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJhdC1uZXctMSJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InUxIn0="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGZ3JhcGgubWljcm9zb2Z0LmNvbSUyRi5kZWZhdWx0"
+        },
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-new-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "m365_401_refresh_fail",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0012"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "df74c9d2e267ce9a1b79511211469e72eeb82c7160ca81b65acac8ca9596e2ec"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"m365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6ImludmFsaWRfZ3JhbnQifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGZ3JhcGgubWljcm9zb2Z0LmNvbSUyRi5kZWZhdWx0"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "136"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access token expired and token refresh failed — verify clientId, clientSecret, and refreshToken\"}"
+      }
+    },
+    {
+      "name": "m365_401_refresh_retry_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0013"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "565441fe0e5e470cc823f757667d31c9c6a171059633ed35095d86ecc562f784"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"m365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJhdC1uZXctMSJ9"
+        },
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGZ3JhcGgubWljcm9zb2Z0LmNvbSUyRi5kZWZhdWx0"
+        },
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-new-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "106"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your access token or refresh token\"}"
+      }
+    },
+    {
+      "name": "m365_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0014"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "14b99f99975eeeb0cb444eaba89db3a5158a1375076a94d02464506e792af23a"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"m365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "118"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the application may lack required Microsoft Graph permissions\"}"
+      }
+    },
+    {
+      "name": "m365_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0015"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "433ad3205e397223f81904b639d1640fe61d89d6b98effeaaa19688e149753ac"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"m365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "72"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Microsoft Graph returned HTTP 500\"}"
+      }
+    },
+    {
+      "name": "m365_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0016"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "6ef2ddf4b90ddcaa5fd03c8dbb7f4b67c4cfcf526402f3ad8ce627642f6b9f85"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"m365\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://graph.microsoft.com/v1.0/me",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "93"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Microsoft Graph — check your network\"}"
+      }
+    },
+    {
+      "name": "power-bi_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0017"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "8f1efd27417ac3e0c43f62af4f9f4010b4afc5c84d22375bac99714501c2952d"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"power-bi\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ2YWx1ZSI6W119"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.powerbi.com/v1.0/myorg/groups?$top=1",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "power-bi_401_refresh_ok",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0018"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "4ebee7261cbf88e5ea942f70808e989d073162dbe0ad640dd848eb7633520b24"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"power-bi\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJhdC1uZXctMSJ9"
+        },
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJ2YWx1ZSI6W119"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.powerbi.com/v1.0/myorg/groups?$top=1",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGYW5hbHlzaXMud2luZG93cy5uZXQlMkZwb3dlcmJpJTJGYXBpJTJGLmRlZmF1bHQ="
+        },
+        {
+          "method": "GET",
+          "url": "https://api.powerbi.com/v1.0/myorg/groups?$top=1",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-new-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "power-bi_401_refresh_fail",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0019"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "c0b4e277902b1780fae01bbbabc477d959d9917d14805990ed8c5ec1356fc37f"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"power-bi\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        },
+        {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6ImludmFsaWRfZ3JhbnQifQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.powerbi.com/v1.0/myorg/groups?$top=1",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://login.microsoftonline.com/tenant-inv-1/oauth2/v2.0/token",
+          "headers": [
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT1yZWZyZXNoX3Rva2VuJmNsaWVudF9pZD1jaWQtMSZjbGllbnRfc2VjcmV0PWNzZWMtMSZyZWZyZXNoX3Rva2VuPXJ0LWludi0xJnNjb3BlPWh0dHBzJTNBJTJGJTJGYW5hbHlzaXMud2luZG93cy5uZXQlMkZwb3dlcmJpJTJGYXBpJTJGLmRlZmF1bHQ="
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "166"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access token expired and token refresh failed — verify clientId, clientSecret, and refreshToken (must include Power BI scope)\"}"
+      }
+    },
+    {
+      "name": "power-bi_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0020"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "2ec057a8fd9b75db376ead14251d36ca26fa5f6172d209b847f74b12c1e39e6e"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"power-bi\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkZvcmJpZGRlbiJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.powerbi.com/v1.0/myorg/groups?$top=1",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "111"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — the application may lack required Power BI permissions\"}"
+      }
+    },
+    {
+      "name": "power-bi_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0021"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "d57fca5bd3109d4f7528d90185b202fb5dff91adaa25dae25e11c6a7bdb22903"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"power-bi\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.powerbi.com/v1.0/myorg/groups?$top=1",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "65"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Power BI returned HTTP 500\"}"
+      }
+    },
+    {
+      "name": "power-bi_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0022"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "42bfa7520ade65dcb09f2257ca7c7c760d0bd237c064552a474eabe040be21f8"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"power-bi\",\"fields\":{\"tenantId\":\"tenant-inv-1\",\"clientId\":\"cid-1\",\"clientSecret\":\"csec-1\",\"accessToken\":\"at-inv-1\",\"refreshToken\":\"rt-inv-1\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://api.powerbi.com/v1.0/myorg/groups?$top=1",
+          "headers": [
+            [
+              "authorization",
+              "Bearer at-inv-1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "90"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach Power BI API — check your network\"}"
+      }
+    },
+    {
+      "name": "youtube_good_200",
+      "kind": "good",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0023"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "b8000b41dc17d34f8c30e52102215b22c3adef2486befc6dec57e5d2ed30ff21"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"youtube\",\"fields\":{\"apiKey\":\"AIza_invented_yt_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpdGVtcyI6W119"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=false&id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "x-goog-api-key",
+              "AIza_invented_yt_0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "26"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":true,\"durationMs\":0}"
+      }
+    },
+    {
+      "name": "youtube_refused_401",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0024"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "2062542b90cff7daf1990f8e7d75db2f7d07f041d34bdc3dff239a03f4a532be"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"youtube\",\"fields\":{\"apiKey\":\"AIza_invented_yt_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=false&id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "x-goog-api-key",
+              "AIza_invented_yt_0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "97"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Authentication failed — verify your YouTube Data API key\"}"
+      }
+    },
+    {
+      "name": "youtube_bad_request_400",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0025"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "a56e10b09ff0a75057cf174fdc21eb7244f0abfa957feb3ba02f39b3a511d8f4"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"youtube\",\"fields\":{\"apiKey\":\"AIza_invented_yt_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJjb2RlIjo0MDAsIm1lc3NhZ2UiOiJCYWQgUmVxdWVzdCJ9fQ=="
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=false&id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "x-goog-api-key",
+              "AIza_invented_yt_0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "85"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Bad request — verify your API key is correct\"}"
+      }
+    },
+    {
+      "name": "youtube_refused_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0026"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "67e2f28ea49bf328d09bfb32cabd43e8fe629593e9ba2485a8f4f7ff373f1c59"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"youtube\",\"fields\":{\"apiKey\":\"AIza_invented_yt_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJjb2RlIjo0MDMsIm1lc3NhZ2UiOiJGb3JiaWRkZW4iLCJlcnJvcnMiOlt7InJlYXNvbiI6ImZvcmJpZGRlbiJ9XX19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=false&id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "x-goog-api-key",
+              "AIza_invented_yt_0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "133"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Access denied — check the API key is enabled for YouTube Data API v3 in Google Cloud Console\"}"
+      }
+    },
+    {
+      "name": "youtube_quota_403",
+      "kind": "refused",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0027"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "1265dede3fbea6d0e97e66262ce69f9ebe48c070300bdf9dda486b1686214941"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"youtube\",\"fields\":{\"apiKey\":\"AIza_invented_yt_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJjb2RlIjo0MDMsIm1lc3NhZ2UiOiJRdW90YSBleGNlZWRlZCIsImVycm9ycyI6W3sicmVhc29uIjoicXVvdGFFeGNlZWRlZCJ9XX19"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=false&id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "x-goog-api-key",
+              "AIza_invented_yt_0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "113"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Quota exceeded — the YouTube API quota has been reached; try again later\"}"
+      }
+    },
+    {
+      "name": "youtube_vendor_500",
+      "kind": "vendor error",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0028"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "f2e7be050e739a5da04d65a079fd2144f56427ab3561367b97957825dd38a6e9"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"youtube\",\"fields\":{\"apiKey\":\"AIza_invented_yt_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "statusText": "Internal Server Error",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciJ9"
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=false&id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "x-goog-api-key",
+              "AIza_invented_yt_0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "68"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"YouTube test failed: HTTP 500\"}"
+      }
+    },
+    {
+      "name": "youtube_timeout",
+      "kind": "timeout",
+      "request": {
+        "method": "POST",
+        "path": "/probe/credential-test",
+        "headers": [
+          [
+            "authorization",
+            "Bearer probe-rec-secret-invented-0001"
+          ],
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "x-internal-nonce",
+            "pv-g4-g5-0029"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "461735f0893aaa2fd6d36c2e05291cb14c4ebcf6916d7885d62ff236b289fb07"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ],
+        "body": "{\"vendor\":\"youtube\",\"fields\":{\"apiKey\":\"AIza_invented_yt_0001\"},\"organizationId\":\"org-1\"}"
+      },
+      "preparedAnswers": [
+        {
+          "networkError": {
+            "code": "ETIMEDOUT",
+            "message": "connect ETIMEDOUT"
+          }
+        }
+      ],
+      "outboundRequests": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=false&id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "x-goog-api-key",
+              "AIza_invented_yt_0001"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "content-length",
+            "96"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"ok\":false,\"durationMs\":0,\"reason\":\"Unable to reach YouTube — check your network connection\"}"
+      }
+    }
+  ]
+}

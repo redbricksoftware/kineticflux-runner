@@ -1,0 +1,264 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "34-subflow-missing-output-fails",
+  "category": "subflow",
+  "description": "Callable flow missing required flow_return field fails",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "in1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "generic.flow_input_trigger",
+          "componentVersion": 1,
+          "__inputs": [
+            {
+              "name": "x",
+              "type": "STRING",
+              "required": true
+            }
+          ],
+          "__outputs": [
+            {
+              "name": "out",
+              "type": "STRING",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "ret",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.flow_return",
+          "componentVersion": 2,
+          "__fields": [
+            {
+              "name": "out",
+              "type": "STRING",
+              "required": true
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "in1": {
+      "x": "val"
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "in1": {
+            "x": "val"
+          }
+        }
+      },
+      "error": {
+        "code": "ENGINE_VERTEX_FAILED",
+        "type": "EngineError",
+        "details": {
+          "vertexId": "ret",
+          "componentType": "core.flow_return"
+        },
+        "message": "Component 'core.flow_return' at vertex 'ret' threw: [\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]",
+        "retryable": false,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "in1",
+        "componentId": "generic.flow_input_trigger",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "x": "val",
+          "__inputs": [
+            {
+              "name": "x",
+              "type": "STRING",
+              "required": true
+            }
+          ],
+          "__outputs": [
+            {
+              "name": "out",
+              "type": "STRING",
+              "required": true
+            }
+          ],
+          "componentVersion": 1
+        },
+        "outputPayload": {
+          "x": "val"
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "ret",
+        "componentId": "core.flow_return",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "__fields": [
+            {
+              "name": "out",
+              "type": "STRING",
+              "required": true
+            }
+          ],
+          "componentVersion": 2
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "ENGINE_VERTEX_FAILED",
+          "message": "Component 'core.flow_return' at vertex 'ret' threw: [\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]",
+          "errorType": "EngineError",
+          "retryable": false,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "in1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "in1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "x"
+          ],
+          "size": 11
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "ret",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "ret",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "EngineError",
+          "code": "ENGINE_VERTEX_FAILED",
+          "message": "Component 'core.flow_return' at vertex 'ret' threw: [\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]",
+          "retryable": false,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.flow_return' at vertex 'ret' threw: [\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "84d46d37-2338-4548-92c4-bad69818807e",
+        "flowId": "67453910-6ef7-4b51-bb69-6aed341c2465",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/bad → 400 after 1 attempts: {\"err\":\"bad request\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "EngineError",
+        "errorMessage": "Component 'core.flow_return' at vertex 'ret' threw: [\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 2
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "formatVersion": 1,
+  "componentId": "cloudflare.cloudflare_list_dns_records",
+  "vendor": "cloudflare",
+  "vendorDisplayName": "Cloudflare",
+  "vendorIcon": "Shield",
+  "componentName": "cloudflare_list_dns_records",
+  "displayName": "List DNS Records",
+  "description": "List DNS records for a Cloudflare zone",
+  "icon": "Shield",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.cloudflare.com/client/v4"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/zones/{zoneId}/dns_records",
+    "pathParams": {
+      "zoneId": {
+        "from": "input",
+        "name": "zoneId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "per_page": {
+        "from": "input",
+        "name": "perPage",
+        "default": 25,
+        "omitIfEmpty": false
+      },
+      "page": {
+        "from": "input",
+        "name": "page",
+        "default": 1,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.result"
+      ]
+    },
+    "errorIn200": [
+      {
+        "kind": "field-equals",
+        "paths": [
+          "$.success"
+        ],
+        "equals": false,
+        "messagePaths": [
+          "$.errors[0].message"
+        ],
+        "defaultMessage": "Cloudflare API returned success=false",
+        "messagePrefix": "",
+        "messageSuffix": ""
+      }
+    ]
+  },
+  "errors": {
+    "messagePaths": [
+      "$.errors[0].message",
+      "$.message"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Cloudflare Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "zoneId",
+      "type": "STRING",
+      "displayName": "Zone ID",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "perPage",
+      "type": "NUMBER",
+      "displayName": "Per Page",
+      "required": false,
+      "default": 25,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "page",
+      "type": "NUMBER",
+      "displayName": "Page",
+      "required": false,
+      "default": 1,
+      "info": "",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "records",
+      "displayName": "Records",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": {
+        "id": {
+          "paths": [
+            "$.id"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "type": {
+          "paths": [
+            "$.type"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "name": {
+          "paths": [
+            "$.name"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "content": {
+          "paths": [
+            "$.content"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "ttl": {
+          "paths": [
+            "$.ttl"
+          ],
+          "default": 1,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "proxied": {
+          "paths": [
+            "$.proxied"
+          ],
+          "default": false,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        }
+      }
+    },
+    {
+      "name": "totalCount",
+      "displayName": "Total Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.result_info.total_count"
+      ],
+      "value": null,
+      "fallbackCountOf": "$.result",
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

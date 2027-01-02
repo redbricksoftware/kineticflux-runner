@@ -1,0 +1,203 @@
+{
+  "formatVersion": 1,
+  "componentId": "magento.magento_get_order",
+  "vendor": "magento",
+  "vendorDisplayName": "Magento",
+  "vendorIcon": "ShoppingBag",
+  "componentName": "magento_get_order",
+  "displayName": "Get Order",
+  "description": "Retrieve a single order by ID from a Magento 2 store",
+  "icon": "ShoppingBag",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "domain",
+    "pathSuffix": "/rest/V1",
+    "prependHttps": true
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/orders/{orderId}",
+    "pathParams": {
+      "orderId": {
+        "from": "input",
+        "name": "orderId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.entity_id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Magento Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "orderId",
+      "type": "STRING",
+      "displayName": "Order ID",
+      "required": true,
+      "default": null,
+      "info": "The numeric entity ID of the order to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "entity_id",
+      "displayName": "Entity ID",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.entity_id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "increment_id",
+      "displayName": "Order Number",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.increment_id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "state",
+      "displayName": "State",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.state"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "status",
+      "displayName": "Status",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.status"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "grand_total",
+      "displayName": "Grand Total",
+      "type": "number",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.grand_total"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "items",
+      "displayName": "Line Items",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.items"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

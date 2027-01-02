@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.record_artifact",
+  "vendor": "kineticflux",
+  "componentName": "record_artifact",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "file",
+      "destination",
+      "metadata"
+    ],
+    "fields": {
+      "file": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "custom",
+            "customKind": "bytes"
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "destination": {
+        "kind": "object",
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "kind",
+          "connectorInstanceId",
+          "bucketKey",
+          "expirySeconds"
+        ],
+        "fields": {
+          "kind": {
+            "kind": "literal",
+            "values": [
+              "S3"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"S3\""
+            }
+          },
+          "connectorInstanceId": {
+            "kind": "string",
+            "minLength": 1,
+            "errors": {
+              "type": "Invalid input: expected string, received <type>",
+              "minLength": "connectorInstanceId is required"
+            }
+          },
+          "bucketKey": {
+            "kind": "string",
+            "minLength": 1,
+            "errors": {
+              "type": "Invalid input: expected string, received <type>",
+              "minLength": "bucketKey is required"
+            }
+          },
+          "expirySeconds": {
+            "kind": "number",
+            "optional": true,
+            "int": true,
+            "min": {
+              "value": 1,
+              "inclusive": true
+            },
+            "max": {
+              "value": 2592000,
+              "inclusive": true
+            },
+            "errors": {
+              "type": "Invalid input: expected number, received <type>",
+              "int": "Invalid input: expected int, received number",
+              "min": "Too small: expected number to be >=1",
+              "max": "Too big: expected number to be <=2592000"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "metadata": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "file.bytes",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/record-artifact/record-artifact.component.ts:32"
+    }
+  ]
+}

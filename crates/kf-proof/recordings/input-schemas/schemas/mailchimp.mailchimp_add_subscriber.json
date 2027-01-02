@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "componentId": "mailchimp.mailchimp_add_subscriber",
+  "vendor": "mailchimp",
+  "componentName": "mailchimp_add_subscriber",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "listId",
+      "email",
+      "firstName",
+      "lastName",
+      "status",
+      "changeExistingStatus",
+      "tagList"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "listId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "email": {
+        "kind": "string",
+        "format": "email",
+        "pattern": {
+          "source": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid email address"
+        }
+      },
+      "firstName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "lastName": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "status": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "subscribed",
+        "values": [
+          "subscribed",
+          "pending",
+          "unsubscribed"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"subscribed\"|\"pending\"|\"unsubscribed\""
+        }
+      },
+      "changeExistingStatus": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "tagList": {
+        "kind": "union",
+        "optional": true,
+        "options": [
+          {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          {
+            "kind": "array",
+            "element": {
+              "kind": "string",
+              "errors": {
+                "type": "Invalid input: expected string, received <type>"
+              }
+            },
+            "errors": {
+              "type": "Invalid input: expected array, received <type>"
+            }
+          }
+        ],
+        "errors": {
+          "union": "Invalid input"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "tagList|0",
+      "canonical": "parseTextList (string JSON/CSV -> string[])",
+      "source": "src/connectors/_textList.ts:2"
+    }
+  ]
+}

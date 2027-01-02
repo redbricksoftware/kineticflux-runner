@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "format": "kf-triggers-recording-v1",
+  "runnerCommit": "805aa64",
+  "endpoint": "/triggers/ws",
+  "cases": [
+    {
+      "name": "wrong_token",
+      "kind": "auth rejected",
+      "upgradeRequest": {
+        "method": "GET",
+        "path": "/triggers/ws",
+        "headers": [
+          [
+            "authorization",
+            "Bearer wrong-secret-0000"
+          ],
+          [
+            "x-internal-nonce",
+            "auth-wrong-1"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "c3f528d74356d3ac84aad3f9be8440b42a9e6eb88936ff4d971b8418e68b7043"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ]
+      },
+      "upgradeResponse": {
+        "status": 401,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "connection",
+            "close"
+          ],
+          [
+            "content-length",
+            "58"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"code\":\"UNAUTHORIZED\",\"message\":\"Invalid triggers token\"}"
+      },
+      "frames": [],
+      "closeCode": null,
+      "closeReason": "",
+      "sqsPreparedAnswers": [],
+      "sqsRequests": []
+    },
+    {
+      "name": "nonce_used_twice",
+      "kind": "nonce replay rejected",
+      "upgradeRequest": {
+        "method": "GET",
+        "path": "/triggers/ws",
+        "headers": [
+          [
+            "authorization",
+            "Bearer triggers-rec-secret-invented-0001"
+          ],
+          [
+            "x-internal-nonce",
+            "auth-replay-1"
+          ],
+          [
+            "x-internal-sig-version",
+            "2"
+          ],
+          [
+            "x-internal-signature",
+            "b1f69458e2fe21a9cbf9afa9ab8c4c1970793aeaab0dc3701baf16a49272fb29"
+          ],
+          [
+            "x-internal-timestamp",
+            "1767225600"
+          ]
+        ]
+      },
+      "firstUpgradeResponse": {
+        "status": 101,
+        "headers": [
+          [
+            "connection",
+            "Upgrade"
+          ],
+          [
+            "upgrade",
+            "websocket"
+          ]
+        ],
+        "body": ""
+      },
+      "firstFrames": [
+        {
+          "direction": "client",
+          "kind": "text",
+          "payload": "{\"type\":\"start_poll\",\"trigger\":{\"vendor\":\"unknown\",\"componentName\":\"none\",\"config\":{}},\"creds\":{\"authType\":\"AWS_ACCESS_KEY\",\"creds\":{\"accessKeyId\":\"AKIDEXAMPLE\",\"secretAccessKey\":\"invented_aws_secret_key_0000000000000001\",\"region\":\"us-east-1\",\"queueUrl\":\"https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue\"}},\"receiveForMs\":500,\"maxWaitSeconds\":0}"
+        },
+        {
+          "direction": "server",
+          "kind": "text",
+          "payload": "{\"type\":\"poll_error\",\"error\":{\"message\":\"No poll function registered for \\\"unknown.none\\\"\",\"code\":\"UNKNOWN_TRIGGER\"}}"
+        }
+      ],
+      "upgradeResponse": {
+        "status": 409,
+        "headers": [
+          [
+            "cache-control",
+            "no-store"
+          ],
+          [
+            "connection",
+            "close"
+          ],
+          [
+            "content-length",
+            "106"
+          ],
+          [
+            "content-type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "x-content-type-options",
+            "nosniff"
+          ]
+        ],
+        "body": "{\"code\":\"NONCE_REPLAYED\",\"message\":\"Request nonce already used — re-sign with a fresh nonce and retry.\"}"
+      },
+      "frames": [],
+      "closeCode": null,
+      "closeReason": "",
+      "sqsPreparedAnswers": [],
+      "sqsRequests": []
+    }
+  ]
+}

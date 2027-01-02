@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "componentId": "stripe.stripe_refund",
+  "vendor": "stripe",
+  "componentName": "stripe_refund",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "paymentIntentId",
+      "chargeId",
+      "amount",
+      "reason"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "paymentIntentId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "chargeId": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "amount": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1"
+        }
+      },
+      "reason": {
+        "kind": "enum",
+        "optional": true,
+        "values": [
+          "duplicate",
+          "fraudulent",
+          "requested_by_customer"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"duplicate\"|\"fraudulent\"|\"requested_by_customer\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "formatStatus": "closed",
+  "componentId": "klaviyo.klaviyo_create_profile",
+  "vendor": "klaviyo",
+  "vendorDisplayName": "Klaviyo",
+  "vendorIcon": "Mail",
+  "componentName": "klaviyo_create_profile",
+  "displayName": "Create Profile",
+  "description": "Create a new contact profile in Klaviyo",
+  "icon": "Mail",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": ["API_KEY"],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://a.klaviyo.com/api"
+  },
+  "signIn": {
+    "kind": "none"
+  },
+  "request": {
+    "method": "POST",
+    "pathTemplate": "/profiles",
+    "pathParams": {},
+    "query": {},
+    "headers": [
+      {
+        "kind": "credential",
+        "name": "Authorization",
+        "credentialField": "apiKey",
+        "prefix": "Klaviyo-API-Key "
+      },
+      {
+        "kind": "static",
+        "name": "revision",
+        "value": "2024-10-15"
+      }
+    ],
+    "body": {
+      "kind": "json-template",
+      "template": {
+        "kind": "object",
+        "entries": {
+          "data": {
+            "kind": "object",
+            "entries": {
+              "type": {
+                "kind": "literal",
+                "value": "profile"
+              },
+              "attributes": {
+                "kind": "object",
+                "entries": {
+                  "email": {
+                    "kind": "binding",
+                    "binding": { "from": "input", "name": "email", "default": null, "omitIfEmpty": false }
+                  },
+                  "first_name": {
+                    "kind": "binding",
+                    "binding": { "from": "input", "name": "firstName", "default": null, "omitIfEmpty": false }
+                  },
+                  "last_name": {
+                    "kind": "binding",
+                    "binding": { "from": "input", "name": "lastName", "default": null, "omitIfEmpty": false }
+                  },
+                  "phone_number": {
+                    "kind": "binding",
+                    "binding": { "from": "input", "name": "phoneNumber", "default": null, "omitIfEmpty": false }
+                  },
+                  "properties": {
+                    "kind": "binding",
+                    "binding": { "from": "input", "name": "properties", "default": null, "omitIfEmpty": false }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "passthrough": null
+  },
+  "pages": { "kind": "none" },
+  "successProof": {
+    "allowedStatuses": [200, 201],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "written-id",
+      "paths": ["$.data.id"]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": ["$.errors[0].detail", "$.errors[0].title", "$.detail"],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "write-unsafe"
+  },
+  "inputs": [
+    { "name": "connectorInstanceId", "type": "CONNECTOR_INSTANCE", "displayName": "Klaviyo Connection", "required": true, "default": null, "info": "", "advanced": false, "options": null },
+    { "name": "email", "type": "STRING", "displayName": "Email", "required": true, "default": null, "info": "", "advanced": false, "options": null },
+    { "name": "firstName", "type": "STRING", "displayName": "First Name", "required": false, "default": null, "info": "", "advanced": false, "options": null },
+    { "name": "lastName", "type": "STRING", "displayName": "Last Name", "required": false, "default": null, "info": "", "advanced": false, "options": null },
+    { "name": "phoneNumber", "type": "STRING", "displayName": "Phone Number", "required": false, "default": null, "info": "", "advanced": false, "options": null },
+    { "name": "properties", "type": "JSON", "displayName": "Custom Properties", "required": false, "default": null, "info": "", "advanced": false, "options": null }
+  ],
+  "outputs": [
+    { "name": "id", "displayName": "Profile ID", "type": "string", "nullable": false, "keepNull": false, "from": "body", "paths": ["$.data.id"], "value": null, "fallbackCountOf": null, "countOf": false, "default": "", "mapArray": null },
+    { "name": "email", "displayName": "Email", "type": "string", "nullable": false, "keepNull": false, "from": "body", "paths": ["$.data.attributes.email"], "value": null, "fallbackCountOf": null, "countOf": false, "default": "", "mapArray": null },
+    { "name": "firstName", "displayName": "First Name", "type": "string", "nullable": false, "keepNull": false, "from": "body", "paths": ["$.data.attributes.first_name"], "value": null, "fallbackCountOf": null, "countOf": false, "default": "", "mapArray": null },
+    { "name": "lastName", "displayName": "Last Name", "type": "string", "nullable": false, "keepNull": false, "from": "body", "paths": ["$.data.attributes.last_name"], "value": null, "fallbackCountOf": null, "countOf": false, "default": "", "mapArray": null },
+    { "name": "createdAt", "displayName": "Created At", "type": "string", "nullable": false, "keepNull": false, "from": "body", "paths": ["$.data.attributes.created"], "value": null, "fallbackCountOf": null, "countOf": false, "default": "", "mapArray": null }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "shopify.shopify_events_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_orders_create_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"id\":999,\"name\":\"#1001\",\"total_price\":\"42.00\"},\"headers\":{\"X-Shopify-Topic\":\"orders/create\",\"X-Shopify-Shop-Domain\":\"acme.myshopify.com\"},\"eventTypes\":[\"orders/create\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"orders/create\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+        "headers": {
+          "x-shopify-topic": "orders/create"
+        },
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"orders/create\",\"resourceId\":\"999\",\"shopDomain\":\"acme.myshopify.com\",\"webhookId\":\"\",\"occurredAt\":\"\",\"raw\":{\"id\":999,\"name\":\"#1001\",\"total_price\":\"42.00\"}}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"{\\\"id\\\":999,\\\"name\\\":\\\"#1001\\\",\\\"total_price\\\":\\\"42.00\\\"}\",\"headers\":{\"X-Shopify-Topic\":\"orders/create\",\"X-Shopify-Shop-Domain\":\"acme.myshopify.com\"}}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {
+          "x-shopify-topic": "orders/create"
+        },
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"orders/create\",\"resourceId\":\"999\",\"shopDomain\":\"acme.myshopify.com\",\"webhookId\":\"\",\"occurredAt\":\"\",\"raw\":{\"id\":999,\"name\":\"#1001\",\"total_price\":\"42.00\"}}"
+      }
+    },
+    {
+      "name": "ordinary_filter_declined",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"id\":999},\"headers\":{\"X-Shopify-Topic\":\"orders/paid\"},\"eventTypes\":[\"orders/create\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"orders/create\"]}",
+        "headers": {
+          "x-shopify-topic": "orders/paid"
+        },
+        "accepted": false,
+        "declined": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"resourceId\":\"\",\"shopDomain\":\"\",\"webhookId\":\"\",\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "ordinary_empty_filter_accepts_all",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"id\":999},\"headers\":{\"X-Shopify-Topic\":\"customers/create\"},\"eventTypes\":[]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[]}",
+        "headers": {
+          "x-shopify-topic": "customers/create"
+        },
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"customers/create\",\"resourceId\":\"999\",\"shopDomain\":\"\",\"webhookId\":\"\",\"occurredAt\":\"\",\"raw\":{\"id\":999}}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{bad\",\"headers\":{\"x-shopify-topic\":\"orders/create\"}}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {
+          "x-shopify-topic": "orders/create"
+        },
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"resourceId\":\"\",\"shopDomain\":\"\",\"webhookId\":\"\",\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"resourceId\":\"\",\"shopDomain\":\"\",\"webhookId\":\"\",\"occurredAt\":\"\",\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\",\"headers\":{\"x-shopify-topic\":\"orders/create\"}}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {
+          "x-shopify-topic": "orders/create"
+        },
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"orders/create\",\"resourceId\":\"\",\"shopDomain\":\"\",\"webhookId\":\"\",\"occurredAt\":\"\",\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

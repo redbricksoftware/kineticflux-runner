@@ -1,0 +1,171 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g1",
+  "component": "hubspot.hubspot_events_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_batch_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":[{\"subscriptionType\":\"contact.creation\",\"objectId\":10},{\"subscriptionType\":\"deal.creation\",\"objectId\":20}],\"eventTypes\":[\"deal.creation\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"deal.creation\"],\"endpoint\":\"https://hooks.example.com/wh/1\"}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"deal.creation\",\"eventId\":\"\",\"objectId\":\"20\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":1,\"events\":[{\"subscriptionType\":\"deal.creation\",\"objectId\":20}],\"raw\":[{\"subscriptionType\":\"contact.creation\",\"objectId\":10},{\"subscriptionType\":\"deal.creation\",\"objectId\":20}]}"
+      }
+    },
+    {
+      "name": "ordinary_canvas_data_string",
+      "kind": "ordinary",
+      "inputs": "{\"data\":\"[{\\\"subscriptionType\\\":\\\"contact.creation\\\",\\\"objectId\\\":10}]\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"contact.creation\",\"eventId\":\"\",\"objectId\":\"10\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":1,\"events\":[{\"subscriptionType\":\"contact.creation\",\"objectId\":10}],\"raw\":[{\"subscriptionType\":\"contact.creation\",\"objectId\":10}]}"
+      }
+    },
+    {
+      "name": "ordinary_single_object_accepted",
+      "kind": "ordinary",
+      "inputs": "{\"body\":{\"subscriptionType\":\"deal.creation\",\"objectId\":20},\"eventTypes\":[\"deal.creation\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"deal.creation\"]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"deal.creation\",\"eventId\":\"\",\"objectId\":\"20\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":1,\"events\":[{\"subscriptionType\":\"deal.creation\",\"objectId\":20}],\"raw\":{\"subscriptionType\":\"deal.creation\",\"objectId\":20}}"
+      }
+    },
+    {
+      "name": "ordinary_filter_declined",
+      "kind": "ordinary",
+      "inputs": "{\"body\":[{\"subscriptionType\":\"contact.creation\"}],\"eventTypes\":[\"deal.creation\"]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[\"deal.creation\"]}",
+        "headers": {},
+        "accepted": false,
+        "declined": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"eventId\":\"\",\"objectId\":\"\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":0,\"events\":[],\"raw\":[{\"subscriptionType\":\"contact.creation\"}]}"
+      }
+    },
+    {
+      "name": "ordinary_empty_filter_accepts_all",
+      "kind": "ordinary",
+      "inputs": "{\"body\":[{\"subscriptionType\":\"ticket.creation\"}],\"eventTypes\":[]}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{\"eventTypes\":[]}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"ticket.creation\",\"eventId\":\"\",\"objectId\":\"\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":1,\"events\":[{\"subscriptionType\":\"ticket.creation\"}],\"raw\":[{\"subscriptionType\":\"ticket.creation\"}]}"
+      }
+    },
+    {
+      "name": "odd_malformed_json",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"[invalid\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"eventId\":\"\",\"objectId\":\"\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":0,\"events\":[],\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_empty_payload",
+      "kind": "odd input",
+      "inputs": "{}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"eventId\":\"\",\"objectId\":\"\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":0,\"events\":[],\"raw\":{}}"
+      }
+    },
+    {
+      "name": "odd_reserved_keys",
+      "kind": "odd input",
+      "inputs": "{\"data\":\"{\\\"__proto__\\\":{\\\"polluted\\\":true},\\\"constructor\\\":{\\\"prototype\\\":{\\\"bad\\\":1}},\\\"event\\\":\\\"test.event\\\",\\\"type\\\":\\\"test.event\\\",\\\"action\\\":\\\"created\\\"}\"}",
+      "connection": null,
+      "eventFilter": {
+        "hasFilter": true,
+        "config": "{}",
+        "headers": {},
+        "accepted": true,
+        "declined": false
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"eventType\":\"\",\"eventId\":\"\",\"objectId\":\"\",\"objectTypeId\":\"\",\"propertyName\":\"\",\"propertyValue\":\"\",\"portalId\":\"\",\"occurredAt\":\"\",\"eventCount\":1,\"events\":[{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}],\"raw\":{\"__proto__\":{\"polluted\":true},\"constructor\":{\"prototype\":{\"bad\":1}},\"event\":\"test.event\",\"type\":\"test.event\",\"action\":\"created\"}}"
+      }
+    }
+  ]
+}

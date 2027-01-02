@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.delay",
+  "vendor": "core",
+  "componentName": "delay",
+  "version": 4,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "mode",
+      "durationMs",
+      "untilIso",
+      "passthrough"
+    ],
+    "fields": {
+      "mode": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "duration",
+        "values": [
+          "duration",
+          "until"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"duration\"|\"until\""
+        }
+      },
+      "durationMs": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "min": {
+          "value": 0,
+          "inclusive": true
+        },
+        "max": {
+          "value": 900000,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=0",
+          "max": "durationMs must be ≤ 900000 ms"
+        }
+      },
+      "untilIso": {
+        "kind": "string",
+        "optional": true,
+        "format": "datetime",
+        "pattern": {
+          "source": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "untilIso must be a valid ISO 8601 datetime string"
+        }
+      },
+      "passthrough": {
+        "kind": "unknown",
+        "optional": true
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "untilIso",
+      "canonical": "blankIsMissing (empty string -> undefined)",
+      "source": "src/connectors/_blankText.ts:28"
+    }
+  ]
+}

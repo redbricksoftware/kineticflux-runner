@@ -1,0 +1,96 @@
+{
+  "contractVersion": 1,
+  "keys": [
+    {
+      "defaultValue": "kf:run-events",
+      "description": "Shared Redis Stream carrying RunEventV1 JSON entries for all runs.",
+      "envVar": "RUN_EVENTS_STREAM_KEY",
+      "kind": "stream",
+      "name": "RUN_EVENTS_STREAM_KEY"
+    },
+    {
+      "defaultValue": "kf:run:",
+      "description": "Pub/sub channel prefix for per-run SSE fan-out (`kf:run:<runId>`).",
+      "envVar": null,
+      "kind": "channel-prefix",
+      "name": "RUN_EVENTS_CHANNEL_PREFIX"
+    },
+    {
+      "defaultValue": "kf:run:cancel-requested:",
+      "description": "Durable cancel-intent marker written by svc before publishing cancel.",
+      "envVar": "KF_RUN_CANCEL_REQUEST_KEY_PREFIX",
+      "kind": "key-prefix",
+      "name": "RUN_CANCEL_REQUEST_KEY_PREFIX"
+    },
+    {
+      "defaultValue": "kf:health:worker",
+      "description": "Per-worker liveness heartbeat prefix (`<prefix>:<workerId>`).",
+      "envVar": "WORKER_HEALTH_KEY_PREFIX",
+      "kind": "key-prefix",
+      "name": "WORKER_HEALTH_KEY_PREFIX"
+    },
+    {
+      "defaultValue": "kf:health:reaper",
+      "description": "Per-reaper liveness heartbeat prefix (`<prefix>:<reaperId>`).",
+      "envVar": "REAPER_HEALTH_KEY_PREFIX",
+      "kind": "key-prefix",
+      "name": "REAPER_HEALTH_KEY_PREFIX"
+    },
+    {
+      "defaultValue": "kf:sweeper:lock",
+      "description": "Distributed lock held by the active reaper sweep tick.",
+      "envVar": "SWEEPER_LOCK_KEY",
+      "kind": "key",
+      "name": "SWEEPER_LOCK_KEY"
+    },
+    {
+      "defaultValue": "kf:llm-breaker",
+      "description": "Per-provider LLM circuit-breaker key prefix (`<prefix>:fails|tripped:<provider>`).",
+      "envVar": "LLM_BREAKER_KEY_PREFIX",
+      "kind": "key-prefix",
+      "name": "LLM_BREAKER_KEY_PREFIX"
+    },
+    {
+      "defaultValue": "runs-high",
+      "description": "BullMQ queue for RunPriorityTierENUM.HIGH jobs.",
+      "envVar": null,
+      "kind": "bullmq-queue",
+      "name": "RUN_QUEUE_HIGH"
+    },
+    {
+      "defaultValue": "runs-default",
+      "description": "BullMQ queue for RunPriorityTierENUM.DEFAULT jobs.",
+      "envVar": null,
+      "kind": "bullmq-queue",
+      "name": "RUN_QUEUE_DEFAULT"
+    },
+    {
+      "defaultValue": "runs-low",
+      "description": "BullMQ queue for RunPriorityTierENUM.LOW jobs.",
+      "envVar": null,
+      "kind": "bullmq-queue",
+      "name": "RUN_QUEUE_LOW"
+    },
+    {
+      "defaultValue": "run:<flowRunId>:cancel",
+      "description": "Pub/sub channel published by svc runsCancel.service.ts and subscribed by runner cancelSubscriber.ts.",
+      "envVar": null,
+      "kind": "channel-prefix",
+      "name": "RUN_CANCEL_CHANNEL_PATTERN"
+    },
+    {
+      "defaultValue": "kf:run-events:dlq",
+      "description": "Dead-letter Redis Stream for run-event entries that fail persistence 3 times.",
+      "envVar": "RUN_EVENTS_DLQ_STREAM_KEY",
+      "kind": "stream",
+      "name": "RUN_EVENTS_DLQ_STREAM_KEY"
+    },
+    {
+      "defaultValue": "kf:run-terminal-emitted:",
+      "description": "Emit-once idempotency marker (`<prefix><flowRunId>:<status>`) on POST /internal/runs/:flowRunId/terminal.",
+      "envVar": null,
+      "kind": "key-prefix",
+      "name": "RUN_TERMINAL_EMITTED_KEY_PREFIX"
+    }
+  ]
+}

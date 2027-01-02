@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "38-run-timeout-limit",
+  "category": "timeout",
+  "description": "WORKER_MAX_RUN_TIMEOUT_S=2 kills 15s core.delay run",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "runConfig": {
+    "workerMaxRunTimeoutS": 2,
+    "pollTimeoutMs": 20000,
+    "dedicatedWorker": true
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "d1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.delay",
+          "componentVersion": 4,
+          "mode": "duration",
+          "durationMs": 15000
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "TIMED_OUT",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": null,
+      "error": {
+        "type": "timeout",
+        "message": "exceeded 2s"
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "d1",
+        "componentId": "core.delay",
+        "componentVersion": null,
+        "status": "CANCELLED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-cancelled",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "TIMED_OUT",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "TIMED_OUT",
+        "errorType": "timeout",
+        "errorMessage": "exceeded 2s",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 0
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "componentId": "woocommerce.woocommerce_list_products",
+  "vendor": "woocommerce",
+  "vendorDisplayName": "WooCommerce",
+  "vendorIcon": "shopping-cart-logo",
+  "componentName": "woocommerce_list_products",
+  "displayName": "List Products",
+  "description": "List WooCommerce products",
+  "icon": "shopping-cart-logo",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "WOOCOMMERCE_API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "storeUrl",
+    "pathSuffix": "/wp-json/wc/v3",
+    "prependHttps": false
+  },
+  "signIn": {
+    "kind": "basic",
+    "usernameField": "consumerKey",
+    "passwordField": "consumerSecret",
+    "passwordLiteral": null
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/products",
+    "pathParams": {},
+    "query": {
+      "per_page": {
+        "from": "input",
+        "name": "perPage",
+        "default": 10,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "WooCommerce Connection",
+      "required": true,
+      "default": null,
+      "info": "WooCommerce connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "perPage",
+      "type": "NUMBER",
+      "displayName": "Per Page",
+      "required": false,
+      "default": null,
+      "info": "Number of products per page (1–100). Defaults to 10.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "products",
+      "displayName": "Products",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "componentId": "clickup.clickup_create_task",
+  "vendor": "clickup",
+  "componentName": "clickup_create_task",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "listId",
+      "name",
+      "description",
+      "priority",
+      "status",
+      "assignees",
+      "dueDate"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "listId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "name": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "description": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "priority": {
+        "kind": "number",
+        "optional": true,
+        "coerce": true,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 4,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received NaN",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=4"
+        }
+      },
+      "status": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "assignees": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "number",
+          "int": true,
+          "errors": {
+            "type": "Invalid input: expected number, received <type>",
+            "int": "Invalid input: expected int, received number"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "dueDate": {
+        "kind": "number",
+        "optional": true,
+        "int": true,
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "transform",
+      "path": "assignees",
+      "canonical": "parseAssignees (string -> number[] | undefined)",
+      "source": "src/connectors/clickup/clickup-create-task.component.ts:23"
+    }
+  ]
+}

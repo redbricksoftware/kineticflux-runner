@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "componentId": "whatsapp.whatsapp_messages_trigger",
+  "vendor": "whatsapp",
+  "componentName": "whatsapp_messages_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "data",
+      "eventTypes",
+      "endpoint",
+      "verifyToken"
+    ],
+    "fields": {
+      "data": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "eventTypes": {
+        "kind": "array",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": [],
+        "element": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "endpoint": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "verifyToken": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

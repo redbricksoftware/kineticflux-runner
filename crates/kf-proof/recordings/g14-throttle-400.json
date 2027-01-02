@@ -1,0 +1,2440 @@
+{
+  "cases": [
+    {
+      "component": "aws-dynamodb.aws_dynamodb_get_item",
+      "version": 1,
+      "name": "ddb_400_throttle_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"key\":\"{\\\"id\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJJdGVtIjp7ImlkIjp7IlMiOiIxIn19fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4df80e3c-2f15-4263-8d38-f8b4dc9d9874"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=e749e2c63fe5990fa0832843f55afc347e0e574ca2dff5bbcba8d4c4f6ac373b"
+            ],
+            [
+              "content-length",
+              "42"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3d7d2a9dae5ccff7a934546ffe0cb58fedc9b0c7000a1589639622b6e997285a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.GetItem"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJLZXkiOnsiaWQiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4df80e3c-2f15-4263-8d38-f8b4dc9d9874"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=aa14043e45935dd4c9a3a30d45a6eff5f3feb1063e5b39b2d3d5840668adfaa9"
+            ],
+            [
+              "content-length",
+              "42"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3d7d2a9dae5ccff7a934546ffe0cb58fedc9b0c7000a1589639622b6e997285a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.GetItem"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJLZXkiOnsiaWQiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4df80e3c-2f15-4263-8d38-f8b4dc9d9874"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=138791b82d3df4853cb2e726019225cc3c1c547a65259cbf6dad5a58a5801441"
+            ],
+            [
+              "content-length",
+              "42"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3d7d2a9dae5ccff7a934546ffe0cb58fedc9b0c7000a1589639622b6e997285a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.GetItem"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJLZXkiOnsiaWQiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"item\":{\"id\":\"1\"}}"
+      }
+    },
+    {
+      "component": "aws-dynamodb.aws_dynamodb_get_item",
+      "version": 1,
+      "name": "ddb_400_throttle_exhausted",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"tableName\":\"tbl\",\"key\":\"{\\\"id\\\":\\\"1\\\"}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJjb20uYW1hem9uYXdzLmR5bmFtb2RiLnYyMDEyMDgxMCNQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "0c49941c-291e-478f-aa57-d1e1a39684cb"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=dce9b55ab3ed2159250b3a5d7d1a54a1f89c47827f686b99902e67af10accb2b"
+            ],
+            [
+              "content-length",
+              "42"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3d7d2a9dae5ccff7a934546ffe0cb58fedc9b0c7000a1589639622b6e997285a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.GetItem"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJLZXkiOnsiaWQiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "0c49941c-291e-478f-aa57-d1e1a39684cb"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=9803df2cd2ee2b30959b0b8ca7e358cfb1e73cdd9a4f4eb2b8df3dae6e048e6c"
+            ],
+            [
+              "content-length",
+              "42"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3d7d2a9dae5ccff7a934546ffe0cb58fedc9b0c7000a1589639622b6e997285a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.GetItem"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJLZXkiOnsiaWQiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "0c49941c-291e-478f-aa57-d1e1a39684cb"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=bd27c727ba609a388d70326ad4b469aa1c489d8e33a8d3c8d93fbaeb09fe1179"
+            ],
+            [
+              "content-length",
+              "42"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3d7d2a9dae5ccff7a934546ffe0cb58fedc9b0c7000a1589639622b6e997285a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.GetItem"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJLZXkiOnsiaWQiOnsiUyI6IjEifX19"
+        },
+        {
+          "method": "POST",
+          "url": "https://dynamodb.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "0c49941c-291e-478f-aa57-d1e1a39684cb"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=4; max=4"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/dynamodb/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=7cd7bcd9c54b2947ae296c476fbbc33b9da0e2a890501f7846bab2354bd60524"
+            ],
+            [
+              "content-length",
+              "42"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "dynamodb.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/dynamodb#3.1197.0 m/d,E,P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "3d7d2a9dae5ccff7a934546ffe0cb58fedc9b0c7000a1589639622b6e997285a"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "DynamoDB_20120810.GetItem"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUYWJsZU5hbWUiOiJ0YmwiLCJLZXkiOnsiaWQiOnsiUyI6IjEifX19"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "component": "aws-kinesis.aws_kinesis_put_record",
+      "version": 1,
+      "name": "kinesis_put_400_throttle_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIGZvciBzaGFyZCJ9"
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJQcm92aXNpb25lZFRocm91Z2hwdXRFeGNlZWRlZEV4Y2VwdGlvbiIsIm1lc3NhZ2UiOiJSYXRlIGV4Y2VlZGVkIGZvciBzaGFyZCJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJTaGFyZElkIjoic2hhcmRJZC0wMDAwMDAwMDAwMDAiLCJTZXF1ZW5jZU51bWJlciI6IjEyMzQ1In0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "55c01956-0a64-402e-98f1-4733f68799df"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=637970688bfb2eea3394b101fdcc276668170978029b403493972f5f79874fb8"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "55c01956-0a64-402e-98f1-4733f68799df"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=348089f9b490058eeb542ecf791c1515fc400f0d7879b67af5c8eeb4da1a0a2c"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "55c01956-0a64-402e-98f1-4733f68799df"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=bb117fcfbf9fccbd439d880d5560b57af5007a994089de5e4eed6388bda46387"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"shardId\":\"shardId-000000000000\",\"sequenceNumber\":\"12345\"}"
+      }
+    },
+    {
+      "component": "aws-kinesis.aws_kinesis_put_record",
+      "version": 1,
+      "name": "kinesis_put_400_validation_single_req",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJWYWxpZGF0aW9uRXhjZXB0aW9uIiwibWVzc2FnZSI6IkludmFsaWQgaW5wdXQifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "6028b51c-8c07-4733-aa62-a157311a7099"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=ffbf33efb0102c5bcb2917a4c7ecbc76cde2771efe6c0163d3dea408b441bcb1"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Invalid input",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "component": "aws-kinesis.aws_kinesis_put_record",
+      "version": 1,
+      "name": "kinesis_put_500_single_req",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"streamName\":\"orders\",\"partitionKey\":\"pk-1\",\"data\":\"{\\\"ok\\\":true}\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJJbnRlcm5hbEZhaWx1cmUiLCJtZXNzYWdlIjoiQm9vbSJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJTaGFyZElkIjoic2hhcmRJZC0wMDAwMDAwMDAwMDAiLCJTZXF1ZW5jZU51bWJlciI6IjEyMzQ1In0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://kinesis.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              ":authority",
+              "kinesis.us-east-1.amazonaws.com"
+            ],
+            [
+              "amz-sdk-invocation-id",
+              "f3c70a9a-bff4-4e6f-a7f7-979e84516be7"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/kinesis/aws4_request, SignedHeaders=:authority;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=d8e0677375feb94346bf8e67d0fd82ca45340ffbeb58ad2b168197fb9c0a9365"
+            ],
+            [
+              "content-length",
+              "71"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/kinesis#3.1197.0 m/P,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "eaa83704c854162f1160d4b7743d46d38f8a0c723e899a8af19b86ee3ca3f5fd"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Kinesis_20131202.PutRecord"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJEYXRhIjoiZXlKdmF5STZkSEoxWlgwPSIsIlN0cmVhbU5hbWUiOiJvcmRlcnMiLCJQYXJ0aXRpb25LZXkiOiJway0xIn0="
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "component": "aws-lambda.aws_lambda_invoke",
+      "version": 1,
+      "name": "lambda_invoke_400_header_throttle_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"functionName\":\"my-fn\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-errortype",
+              "TooManyRequestsException:"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiUmF0ZSBleGNlZWRlZCJ9"
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-errortype",
+              "TooManyRequestsException:"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJtZXNzYWdlIjoiUmF0ZSBleGNlZWRlZCJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJhIjoxfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://lambda.us-east-1.amazonaws.com/2015-03-31/functions/my-fn/invocations",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4c7f7cbd-fcb2-4d17-959f-d9cc95f4d40a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/lambda/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-invocation-type;x-amz-log-type;x-amz-user-agent, Signature=5cc59ccd0bcd3a7cb530e5dedd327d248bb60b0c73b62dcd342c231bf600311c"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "host",
+              "lambda.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/lambda#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-invocation-type",
+              "RequestResponse"
+            ],
+            [
+              "x-amz-log-type",
+              "None"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://lambda.us-east-1.amazonaws.com/2015-03-31/functions/my-fn/invocations",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4c7f7cbd-fcb2-4d17-959f-d9cc95f4d40a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/lambda/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-invocation-type;x-amz-log-type;x-amz-user-agent, Signature=267be79564abe35c1e0855446dffd8bd39590dbfdb33dc3256d4f0f54849b6ba"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "host",
+              "lambda.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/lambda#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-invocation-type",
+              "RequestResponse"
+            ],
+            [
+              "x-amz-log-type",
+              "None"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://lambda.us-east-1.amazonaws.com/2015-03-31/functions/my-fn/invocations",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "4c7f7cbd-fcb2-4d17-959f-d9cc95f4d40a"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/lambda/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-invocation-type;x-amz-log-type;x-amz-user-agent, Signature=55e008737554c5f0d826cc71d2edc7a01e0a1f4e088178236575103cea644737"
+            ],
+            [
+              "content-type",
+              "application/octet-stream"
+            ],
+            [
+              "host",
+              "lambda.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/lambda#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-invocation-type",
+              "RequestResponse"
+            ],
+            [
+              "x-amz-log-type",
+              "None"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"statusCode\":200,\"payload\":\"{\\\"a\\\":1}\"}"
+      }
+    },
+    {
+      "component": "sqs.sqs-send-message",
+      "version": 1,
+      "name": "sqs_send_400_throttle_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"messageBody\":\"hello\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/kf-queue"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJUaHJvdHRsaW5nRXhjZXB0aW9uIiwibWVzc2FnZSI6IlJlcXVlc3Qgd2FzIHRocm90dGxlZCJ9"
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJUaHJvdHRsaW5nRXhjZXB0aW9uIiwibWVzc2FnZSI6IlJlcXVlc3Qgd2FzIHRocm90dGxlZCJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJNZXNzYWdlSWQiOiJtc2ctMSIsIk1ENU9mTWVzc2FnZUJvZHkiOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MiJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d4810874-f034-4d6e-9a8f-7bc80c3ddf1f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=6a01cf4d1a58c9ca36a2cd7ba44442d837417770fdaa36515585698a79016a7d"
+            ],
+            [
+              "content-length",
+              "94"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "549ef49d9ddc5c25cdfe030d940c917c16de2501460eada2e56a08c4ed3c575c"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8ifQ=="
+        },
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d4810874-f034-4d6e-9a8f-7bc80c3ddf1f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=0d47a5f11eb8f88c30f7a4c0756374413604a6f06e9cd39bbd54902cb6963985"
+            ],
+            [
+              "content-length",
+              "94"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "549ef49d9ddc5c25cdfe030d940c917c16de2501460eada2e56a08c4ed3c575c"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8ifQ=="
+        },
+        {
+          "method": "POST",
+          "url": "https://sqs.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d4810874-f034-4d6e-9a8f-7bc80c3ddf1f"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sqs/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent;x-amzn-query-mode, Signature=fe3bc778322d1b9f422fa37e51b25b98603b370cfb46b975c1fa29578c1eca15"
+            ],
+            [
+              "content-length",
+              "94"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.0"
+            ],
+            [
+              "host",
+              "sqs.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sqs#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "549ef49d9ddc5c25cdfe030d940c917c16de2501460eada2e56a08c4ed3c575c"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "AmazonSQS.SendMessage"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ],
+            [
+              "x-amzn-query-mode",
+              "true"
+            ]
+          ],
+          "bodyBase64": "eyJRdWV1ZVVybCI6Imh0dHBzOi8vc3FzLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tLzEyMzQ1Njc4OTAxMi9rZi1xdWV1ZSIsIk1lc3NhZ2VCb2R5IjoiaGVsbG8ifQ=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"messageId\":\"msg-1\"}"
+      }
+    },
+    {
+      "component": "aws-sns.aws_sns_publish",
+      "version": 1,
+      "name": "sns_publish_400_xml_throttle_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"topicArn\":\"arn:aws:sns:us-east-1:123456789012:alerts\",\"message\":\"Hello\"}",
+      "connection": {
+        "authType": "AWS_SNS",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "text/xml"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48RXJyb3JSZXNwb25zZT48RXJyb3I+PENvZGU+VGhyb3R0bGluZzwvQ29kZT48TWVzc2FnZT5SYXRlIGV4Y2VlZGVkPC9NZXNzYWdlPjwvRXJyb3I+PFJlcXVlc3RJZD5yZXEtMTwvUmVxdWVzdElkPjwvRXJyb3JSZXNwb25zZT4="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "text/xml"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48RXJyb3JSZXNwb25zZT48RXJyb3I+PENvZGU+VGhyb3R0bGluZzwvQ29kZT48TWVzc2FnZT5SYXRlIGV4Y2VlZGVkPC9NZXNzYWdlPjwvRXJyb3I+PFJlcXVlc3RJZD5yZXEtMTwvUmVxdWVzdElkPjwvRXJyb3JSZXNwb25zZT4="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/xml"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "PFB1Ymxpc2hSZXNwb25zZSB4bWxucz0iaHR0cHM6Ly9zbnMuYW1hem9uYXdzLmNvbS9kb2MvMjAxMC0wMy0zMS8iPjxQdWJsaXNoUmVzdWx0PjxNZXNzYWdlSWQ+OTRmMjBjZTYtMTNjNS00M2EwLTlhOWUtY2E1MmQ4MTZlOTBiPC9NZXNzYWdlSWQ+PC9QdWJsaXNoUmVzdWx0PjxSZXNwb25zZU1ldGFkYXRhPjxSZXF1ZXN0SWQ+ZjE4N2EzYzE8L1JlcXVlc3RJZD48L1Jlc3BvbnNlTWV0YWRhdGE+PC9QdWJsaXNoUmVzcG9uc2U+"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "28dd63a6-46cf-4618-85df-485e6ae096c1"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=9ced272146f52f7dfb53b2d65e067a5e2e9131fbeef1770140e86cacc42f14ce"
+            ],
+            [
+              "content-length",
+              "108"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7f5dddd6ea249c6ba3098ad3f83ecf74463f55ab51826ad8591d5e2095ba1dfe"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPVB1Ymxpc2gmVmVyc2lvbj0yMDEwLTAzLTMxJk1lc3NhZ2U9SGVsbG8mVG9waWNBcm49YXJuJTNBYXdzJTNBc25zJTNBdXMtZWFzdC0xJTNBMTIzNDU2Nzg5MDEyJTNBYWxlcnRz"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "28dd63a6-46cf-4618-85df-485e6ae096c1"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=fe19b11d3773353ce45107766c4cb9412889ec54f9ca1e71b9dcb86a1e17cad4"
+            ],
+            [
+              "content-length",
+              "108"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7f5dddd6ea249c6ba3098ad3f83ecf74463f55ab51826ad8591d5e2095ba1dfe"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPVB1Ymxpc2gmVmVyc2lvbj0yMDEwLTAzLTMxJk1lc3NhZ2U9SGVsbG8mVG9waWNBcm49YXJuJTNBYXdzJTNBc25zJTNBdXMtZWFzdC0xJTNBMTIzNDU2Nzg5MDEyJTNBYWxlcnRz"
+        },
+        {
+          "method": "POST",
+          "url": "https://sns.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "28dd63a6-46cf-4618-85df-485e6ae096c1"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=2fa71a90fbf5766ca67ddec9d2180f091049c024e13894f1fdc739e6d812d413"
+            ],
+            [
+              "content-length",
+              "108"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "sns.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/sns#3.1197.0 m/e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "7f5dddd6ea249c6ba3098ad3f83ecf74463f55ab51826ad8591d5e2095ba1dfe"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "QWN0aW9uPVB1Ymxpc2gmVmVyc2lvbj0yMDEwLTAzLTMxJk1lc3NhZ2U9SGVsbG8mVG9waWNBcm49YXJuJTNBYXdzJTNBc25zJTNBdXMtZWFzdC0xJTNBMTIzNDU2Nzg5MDEyJTNBYWxlcnRz"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"messageId\":\"94f20ce6-13c5-43a0-9a9e-ca52d816e90b\"}"
+      }
+    },
+    {
+      "component": "s3.s3_download",
+      "version": 1,
+      "name": "s3_download_400_xml_slowdown_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"key\":\"a.txt\"}",
+      "connection": {
+        "authType": "S3_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1",
+          "bucket": "kf-bucket"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-length",
+              "3"
+            ],
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "etag",
+              "\"6805f2cfc46c0f04559748bb039d69ae\""
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/xml"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48RXJyb3I+PENvZGU+U2xvd0Rvd248L0NvZGU+PE1lc3NhZ2U+UmVkdWNlIHlvdXIgcmVxdWVzdCByYXRlPC9NZXNzYWdlPjxSZXF1ZXN0SWQ+cmVxLTE8L1JlcXVlc3RJZD48L0Vycm9yPg=="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/xml"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48RXJyb3I+PENvZGU+U2xvd0Rvd248L0NvZGU+PE1lc3NhZ2U+UmVkdWNlIHlvdXIgcmVxdWVzdCByYXRlPC9NZXNzYWdlPjxSZXF1ZXN0SWQ+cmVxLTE8L1JlcXVlc3RJZD48L0Vycm9yPg=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/plain"
+            ],
+            [
+              "etag",
+              "\"6805f2cfc46c0f04559748bb039d69ae\""
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "aGkh"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "HEAD",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "a5f1d049-2e0e-4e59-aee2-ae7742601447"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=babcc3a71f1df4808f96a1c57fc65955cb62dc27576492bec83e8118ae181601"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=GetObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "db9726c6-c08e-4dc6-990c-40d40a5c0850"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-checksum-mode;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=c3c579720ab17c52fc231c1143cef9b7a32beea8289f1b89fe5de5fb85fba4e5"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,E,e"
+            ],
+            [
+              "x-amz-checksum-mode",
+              "ENABLED"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=GetObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "db9726c6-c08e-4dc6-990c-40d40a5c0850"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-checksum-mode;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=291ee62e1797d7a4b12e539121f5f0bca1344404f371736f6da78173066f21c9"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,E,e"
+            ],
+            [
+              "x-amz-checksum-mode",
+              "ENABLED"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        },
+        {
+          "method": "GET",
+          "url": "https://kf-bucket.s3.us-east-1.amazonaws.com/a.txt?x-id=GetObject",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "db9726c6-c08e-4dc6-990c-40d40a5c0850"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/s3/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;host;x-amz-checksum-mode;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=f77529480dd263db01a31ea067364b46d042f84b817bf191b47d0760475d1889"
+            ],
+            [
+              "host",
+              "kf-bucket.s3.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/s3#3.1197.0 m/Z,b,E,e"
+            ],
+            [
+              "x-amz-checksum-mode",
+              "ENABLED"
+            ],
+            [
+              "x-amz-content-sha256",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"file\":{\"handleType\":\"file\",\"bytes\":\"aGkh\",\"filename\":\"a.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":3}}"
+      }
+    },
+    {
+      "component": "aws-comprehend.aws_comprehend_detect_sentiment",
+      "version": 1,
+      "name": "comprehend_400_throttle_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"text\":\"Great product\",\"languageCode\":\"en\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJUaHJvdHRsaW5nRXhjZXB0aW9uIiwibWVzc2FnZSI6IlJhdGUgZXhjZWVkZWQifQ=="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJUaHJvdHRsaW5nRXhjZXB0aW9uIiwibWVzc2FnZSI6IlJhdGUgZXhjZWVkZWQifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJTZW50aW1lbnQiOiJQT1NJVElWRSIsIlNlbnRpbWVudFNjb3JlIjp7IlBvc2l0aXZlIjowLjk5LCJOZWdhdGl2ZSI6MCwiTmV1dHJhbCI6MC4wMSwiTWl4ZWQiOjB9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d767152c-dbe7-416a-a3fd-fb13fb4e2158"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=0b9151606bbb8b28c0c8dbc1beac9d2f58cf43c34e95400ea1d1f2938d4b1849"
+            ],
+            [
+              "content-length",
+              "44"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "a21264d7ea478fb890baf1ff6e408c0d9c9a6447f920cab8b2ea37e4f36b10a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectSentiment"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiR3JlYXQgcHJvZHVjdCIsIkxhbmd1YWdlQ29kZSI6ImVuIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d767152c-dbe7-416a-a3fd-fb13fb4e2158"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=1760da959ebb6e040803501fae2f85def5de4d3e5d582085009609bdc51f990f"
+            ],
+            [
+              "content-length",
+              "44"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "a21264d7ea478fb890baf1ff6e408c0d9c9a6447f920cab8b2ea37e4f36b10a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectSentiment"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiR3JlYXQgcHJvZHVjdCIsIkxhbmd1YWdlQ29kZSI6ImVuIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://comprehend.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "d767152c-dbe7-416a-a3fd-fb13fb4e2158"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/comprehend/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=e50bf22d532f192d55c44eab4b991a56d17e7d760ec3256441c5d6fb991327ea"
+            ],
+            [
+              "content-length",
+              "44"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "comprehend.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/comprehend#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "a21264d7ea478fb890baf1ff6e408c0d9c9a6447f920cab8b2ea37e4f36b10a6"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "Comprehend_20171127.DetectSentiment"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJUZXh0IjoiR3JlYXQgcHJvZHVjdCIsIkxhbmd1YWdlQ29kZSI6ImVuIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"sentiment\":\"POSITIVE\",\"scores\":{\"positive\":0.99,\"negative\":0,\"neutral\":0.01,\"mixed\":0}}"
+      }
+    },
+    {
+      "component": "aws-redshift.aws-redshift-execute-statement",
+      "version": 1,
+      "name": "redshift_400_throttle_then_ok",
+      "kind": "aws_400_throttle",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"database\":\"dev\",\"sql\":\"SELECT 1\",\"workgroupName\":\"w\"}",
+      "connection": {
+        "authType": "AWS_ACCESS_KEY",
+        "creds": {
+          "accessKeyId": "AKIDEXAMPLE",
+          "secretAccessKey": "invented_aws_secret_key_0000000000000001",
+          "region": "us-east-1"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJUaHJvdHRsaW5nRXhjZXB0aW9uIiwibWVzc2FnZSI6IlJhdGUgZXhjZWVkZWQifQ=="
+        },
+        {
+          "status": 400,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJfX3R5cGUiOiJUaHJvdHRsaW5nRXhjZXB0aW9uIiwibWVzc2FnZSI6IlJhdGUgZXhjZWVkZWQifQ=="
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "x-amzn-requestid",
+              "req-1"
+            ]
+          ],
+          "bodyBase64": "eyJJZCI6ImQ5YjZjMGM5LTA3NDctNGJmNC1iMTQyLWU4ODgzMTIyZjc2NiIsIkNyZWF0ZWRBdCI6MTU5ODMyMzE3NS44MjMsIlN0YXR1cyI6IkZJTklTSEVEIiwiSGFzUmVzdWx0U2V0IjpmYWxzZX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "244bf871-3e36-427e-a268-eceb02b69635"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=1; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=2d5e7560937e3f20479864fa00ee1c0e7f6645370d720695ffd80a039883153f"
+            ],
+            [
+              "content-length",
+              "104"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "8d4c66cbde7e79555a4eff6542ed4618c2da75030fa8bb519b91fb065377e191"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ExecuteStatement"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJTcWwiOiJTRUxFQ1QgMSIsIkRhdGFiYXNlIjoiZGV2IiwiV29ya2dyb3VwTmFtZSI6InciLCJDbGllbnRUb2tlbiI6InNwdnFraHY5YTR1Z3NkNWdsOWYwMmo0amUzc24yYjdhIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "244bf871-3e36-427e-a268-eceb02b69635"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=2; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=f7f0866d176beadc1765b9a4b65c48030c69b45bcc5ef50e08fc470df7fa500f"
+            ],
+            [
+              "content-length",
+              "104"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "8d4c66cbde7e79555a4eff6542ed4618c2da75030fa8bb519b91fb065377e191"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ExecuteStatement"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJTcWwiOiJTRUxFQ1QgMSIsIkRhdGFiYXNlIjoiZGV2IiwiV29ya2dyb3VwTmFtZSI6InciLCJDbGllbnRUb2tlbiI6InNwdnFraHY5YTR1Z3NkNWdsOWYwMmo0amUzc24yYjdhIn0="
+        },
+        {
+          "method": "POST",
+          "url": "https://redshift-data.us-east-1.amazonaws.com/",
+          "headers": [
+            [
+              "amz-sdk-invocation-id",
+              "244bf871-3e36-427e-a268-eceb02b69635"
+            ],
+            [
+              "amz-sdk-request",
+              "attempt=3; max=3"
+            ],
+            [
+              "authorization",
+              "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/redshift-data/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=cd5c131572323f7d80f571d09c2be1d790f71bbea39bfed8a08d1ddecbf6de3b"
+            ],
+            [
+              "content-length",
+              "104"
+            ],
+            [
+              "content-type",
+              "application/x-amz-json-1.1"
+            ],
+            [
+              "host",
+              "redshift-data.us-east-1.amazonaws.com"
+            ],
+            [
+              "user-agent",
+              "aws-sdk-js/3.1197.0 ua/2.1 os/linux#6.1.0 lang/js md/nodejs#22.0.0 api/redshift-data#3.1197.0 m/E,e"
+            ],
+            [
+              "x-amz-content-sha256",
+              "8d4c66cbde7e79555a4eff6542ed4618c2da75030fa8bb519b91fb065377e191"
+            ],
+            [
+              "x-amz-date",
+              "20260101T000000Z"
+            ],
+            [
+              "x-amz-target",
+              "RedshiftData.ExecuteStatement"
+            ],
+            [
+              "x-amz-user-agent",
+              "aws-sdk-js/3.1197.0"
+            ]
+          ],
+          "bodyBase64": "eyJTcWwiOiJTRUxFQ1QgMSIsIkRhdGFiYXNlIjoiZGV2IiwiV29ya2dyb3VwTmFtZSI6InciLCJDbGllbnRUb2tlbiI6InNwdnFraHY5YTR1Z3NkNWdsOWYwMmo0amUzc24yYjdhIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"statementId\":\"d9b6c0c9-0747-4bf4-b142-e8883122f766\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "formatVersion": 1,
+  "componentId": "canvas.canvas_list_students",
+  "vendor": "canvas",
+  "vendorDisplayName": "Canvas LMS",
+  "vendorIcon": "GraduationCap",
+  "componentName": "canvas_list_students",
+  "displayName": "List Students",
+  "description": "List students enrolled in a Canvas LMS course",
+  "icon": "GraduationCap",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": false,
+      "summary": "Cursor and Next Cursor, to get every page.",
+      "details": "Pass Next Cursor to Cursor to get the next students. It is empty on the last page. Before, everything after the first page was out of reach.",
+      "releasedAt": "2026-12-23"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "credential-url",
+    "credentialField": "domain",
+    "pathSuffix": "/api/v1",
+    "prependHttps": true
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/courses/{courseId}/students",
+    "pathParams": {
+      "courseId": {
+        "from": "input",
+        "name": "courseId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "per_page": {
+        "from": "input",
+        "name": "perPage",
+        "default": 10,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "single-page-link-header",
+    "headerName": "link",
+    "cursorInput": "cursor",
+    "emptyNextCursorValue": ""
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Canvas Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "courseId",
+      "type": "STRING",
+      "displayName": "Course ID",
+      "required": true,
+      "default": null,
+      "info": "The Canvas ID of the course to list students for.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "perPage",
+      "type": "NUMBER",
+      "displayName": "Per Page",
+      "required": false,
+      "default": 10,
+      "info": "Number of students to return per page. Defaults to 10.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "cursor",
+      "type": "STRING",
+      "displayName": "Cursor",
+      "required": false,
+      "default": null,
+      "info": "Next Cursor of the last page, to get the page after it. Leave empty for the first page.",
+      "advanced": true,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "students",
+      "displayName": "Students",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "nextCursor",
+      "displayName": "Next Cursor",
+      "type": "string",
+      "nullable": false,
+      "from": "pagination",
+      "paths": [
+        "$.nextCursor"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "componentId": "slack.slack_chat_trigger",
+  "vendor": "slack",
+  "componentName": "slack_chat_trigger",
+  "version": 2,
+  "kind": "TRIGGER",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "data"
+    ],
+    "fields": {
+      "data": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

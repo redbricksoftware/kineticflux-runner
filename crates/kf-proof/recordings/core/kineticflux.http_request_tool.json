@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "core",
+  "component": "kineticflux.http_request_tool",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "build_get_tool",
+      "kind": "ordinary",
+      "inputs": "{\"toolName\":\"get_weather\",\"toolDescription\":\"Fetch current weather\",\"method\":\"GET\",\"url\":\"https://weather.example.invalid/v1/current\",\"connectorInstanceId\":\"01950000-0000-7000-8000-000000000201\",\"timeout\":5}",
+      "connection": {
+        "authType": "API_KEY",
+        "vendor": "generic_http",
+        "creds": {
+          "headerName": "x-api-key",
+          "value": "inv-http-tool-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"tools\":[{\"$tool\":{\"name\":\"get_weather\",\"description\":\"Fetch current weather\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}}}]}"
+      }
+    },
+    {
+      "name": "invalid_empty_name",
+      "kind": "odd input",
+      "inputs": "{\"toolName\":\"\",\"toolDescription\":\"Fetch current weather\",\"method\":\"GET\",\"url\":\"https://weather.example.invalid/v1/current\",\"connectorInstanceId\":\"01950000-0000-7000-8000-000000000201\",\"timeout\":5}",
+      "connection": {
+        "authType": "API_KEY",
+        "vendor": "generic_http",
+        "creds": {
+          "headerName": "x-api-key",
+          "value": "inv-http-tool-key-0001"
+        }
+      },
+      "eventFilter": null,
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "billingUsage": [],
+      "contentBlocks": [],
+      "logs": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v-rec-1' (input): toolName: Invalid string: must match pattern /^[a-zA-Z0-9_-]+$/",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "toolName"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "28-step-retry-exhausted",
+  "category": "retry",
+  "description": "http_request exhausts maxAttempts=3 on 503",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "vendorAnswers": [
+    {
+      "seq": 1,
+      "status": 503,
+      "json": {
+        "err": "down"
+      }
+    },
+    {
+      "seq": 2,
+      "status": 503,
+      "json": {
+        "err": "down"
+      }
+    },
+    {
+      "seq": 3,
+      "status": 503,
+      "json": {
+        "err": "down"
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "h1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/down",
+          "maxAttempts": 3,
+          "retryOnStatuses": [
+            "503"
+          ]
+        }
+      }
+    ],
+    "edges": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "FAILED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {}
+      },
+      "error": {
+        "code": "CONNECTOR_NETWORK_ERROR",
+        "type": "RetryableEngineError",
+        "details": {
+          "vertexId": "h1",
+          "componentType": "kineticflux.http_request"
+        },
+        "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/down → 503 after 3 attempts: {\"err\":\"down\"}",
+        "retryable": true,
+        "userMessage": null
+      },
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/down",
+          "method": "GET",
+          "maxAttempts": 3,
+          "retryOnStatuses": [
+            "503"
+          ],
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": null,
+        "error": {
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/down → 503 after 3 attempts: {\"err\":\"down\"}",
+          "errorType": "RetryableEngineError",
+          "retryable": true,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "RetryableEngineError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/down → 503 after 3 attempts: {\"err\":\"down\"}",
+          "retryable": true,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "FAILED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [
+      {
+        "method": "GET",
+        "path": "/down",
+        "headers": [],
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/down",
+        "headers": [],
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/down",
+        "headers": [],
+        "body": ""
+      }
+    ],
+    "terminalNotifications": [
+      {
+        "organizationId": "c208b5b7-c041-4ef2-a050-a6f5617abad9",
+        "flowId": "e0af3ed8-f139-4857-bf13-7460d9cdb028",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/down → 503 after 3 attempts: {\"err\":\"down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/down → 503 after 3 attempts: {\"err\":\"down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 1
+  }
+}

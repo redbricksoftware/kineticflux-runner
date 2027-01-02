@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "componentId": "linkedin.linkedin-create-post",
+  "vendor": "linkedin",
+  "componentName": "linkedin-create-post",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "commentary",
+      "visibility"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "commentary": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "visibility": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "PUBLIC",
+        "values": [
+          "PUBLIC",
+          "CONNECTIONS"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"PUBLIC\"|\"CONNECTIONS\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

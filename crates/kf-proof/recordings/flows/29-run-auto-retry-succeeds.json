@@ -1,0 +1,394 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "29-run-auto-retry-succeeds",
+  "category": "retry",
+  "description": "Run-level autoRetry succeeds on attempt 2 with seedOutputs",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "runConfig": {
+    "autoRetry": true,
+    "maxRetries": 2,
+    "pollTimeoutMs": 45000
+  },
+  "vendorAnswers": [
+    {
+      "seq": 1,
+      "status": 503,
+      "json": {
+        "err": "transient"
+      }
+    },
+    {
+      "seq": 2,
+      "status": 200,
+      "json": {
+        "ok": true,
+        "recoveredOnAttempt": 2
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "prep",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.logger",
+          "componentVersion": 2,
+          "level": "info",
+          "message": "prep"
+        }
+      },
+      {
+        "id": "h1",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "kineticflux.http_request",
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901",
+          "method": "GET",
+          "url": "$VENDOR_URL/flaky-run",
+          "maxAttempts": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "prep",
+        "sourceHandle": "data",
+        "target": "h1",
+        "targetHandle": "headers"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "prep": {
+      "data": {
+        "x-step": "1"
+      }
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "maxRetries": 2,
+      "autoRetry": true,
+      "result": {
+        "outputs": {
+          "h1": {
+            "body": {
+              "ok": true,
+              "recoveredOnAttempt": 2
+            }
+          },
+          "prep": {
+            "data": {
+              "x-step": "1"
+            }
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": {
+        "prep": {
+          "data": {
+            "x-step": "1"
+          }
+        }
+      }
+    },
+    "vertexResults": [
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "FAILED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/flaky-run",
+          "method": "GET",
+          "headers": {
+            "x-step": "1"
+          },
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": {
+          "body": {
+            "ok": true,
+            "recoveredOnAttempt": 2
+          }
+        },
+        "error": {
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/flaky-run → 503 after 1 attempts: {\"err\":\"transient\"}",
+          "errorType": "RetryableEngineError",
+          "retryable": true,
+          "userMessage": null
+        },
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "h1",
+        "componentId": "kineticflux.http_request",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "url": "$VENDOR_URL/flaky-run",
+          "method": "GET",
+          "headers": {
+            "x-step": "1"
+          },
+          "maxAttempts": 1,
+          "componentVersion": 9,
+          "connectorInstanceId": "01950000-0000-7000-8000-000000000901"
+        },
+        "outputPayload": {
+          "body": {
+            "ok": true,
+            "recoveredOnAttempt": 2
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "prep",
+        "componentId": "core.logger",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "x-step": "1"
+          },
+          "level": "info",
+          "message": "prep",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "data": {
+            "x-step": "1"
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "prep",
+        "componentId": "core.logger",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "x-step": "1"
+          },
+          "level": "info",
+          "message": "prep",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "data": {
+            "x-step": "1"
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "prep",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "prep",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "data"
+          ],
+          "size": 23
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-failed",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "error": {
+          "errorType": "RetryableEngineError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/flaky-run → 503 after 1 attempts: {\"err\":\"transient\"}",
+          "retryable": true,
+          "userMessage": null
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "prep",
+        "ts": "$TIMESTAMP",
+        "reason": "reused-from-prior-run",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "h1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "body"
+          ],
+          "size": 43
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [
+      {
+        "method": "GET",
+        "path": "/flaky-run",
+        "headers": [
+          [
+            "x-step",
+            "1"
+          ]
+        ],
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/flaky-run",
+        "headers": [
+          [
+            "x-step",
+            "1"
+          ]
+        ],
+        "body": ""
+      }
+    ],
+    "terminalNotifications": [
+      {
+        "organizationId": "8d0575af-0a98-45f2-a458-aca675ce746e",
+        "flowId": "85a4f84b-f0d2-402b-bc99-d4c04b999451",
+        "flowName": null,
+        "status": "FAILED",
+        "errorType": "RetryableEngineError",
+        "errorMessage": "Component 'kineticflux.http_request' at vertex 'h1' threw: HTTP GET $VENDOR_URL/down → 503 after 3 attempts: {\"err\":\"down\"}",
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 3
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "componentId": "pandadoc.pandadoc_list_documents",
+  "vendor": "pandadoc",
+  "vendorDisplayName": "PandaDoc",
+  "vendorIcon": "FileSignature",
+  "componentName": "pandadoc_list_documents",
+  "displayName": "List Documents",
+  "description": "List documents in PandaDoc",
+  "icon": "FileSignature",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.pandadoc.com/public/v1"
+  },
+  "signIn": {
+    "kind": "api-key-header",
+    "credentialField": "apiKey",
+    "headerName": "Authorization",
+    "prefix": "API-Key "
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/documents",
+    "pathParams": {},
+    "query": {
+      "count": {
+        "from": "input",
+        "name": "count",
+        "default": 50,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.results"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.detail",
+      "$.message"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": [
+      {
+        "kind": "http-status",
+        "httpStatuses": [
+          408
+        ],
+        "code": "CONNECTOR_NETWORK_ERROR",
+        "retryable": true
+      }
+    ]
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "PandaDoc Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "count",
+      "type": "NUMBER",
+      "displayName": "Count",
+      "required": false,
+      "default": 50,
+      "info": "",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "documents",
+      "displayName": "Documents",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.results"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

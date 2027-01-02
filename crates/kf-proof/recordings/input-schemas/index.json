@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "totalSteps": 920,
+  "totalCases": 61002,
+  "goodAcceptedCount": 920,
+  "goodRejected": [],
+  "counts": {
+    "zodTypes": {
+      "string": 3574,
+      "optional": 2020,
+      "object": 965,
+      "default": 729,
+      "number": 619,
+      "record": 390,
+      "unknown": 271,
+      "enum": 266,
+      "boolean": 216,
+      "array": 89,
+      "nullable": 66,
+      "custom": 32,
+      "union": 26,
+      "literal": 22,
+      "pipe": 17,
+      "any": 5,
+      "coerce:number": 3
+    },
+    "checkKinds": {
+      "min_length": 1686,
+      "number_format": 558,
+      "greater_than": 521,
+      "less_than": 361,
+      "string_format": 72,
+      "overwrite": 38,
+      "max_length": 33,
+      "custom": 14,
+      "length_equals": 1
+    },
+    "unknownFieldModes": {
+      "strip": 956,
+      "strict": 6,
+      "passthrough": 3
+    }
+  },
+  "skippedHugeBoundaries": [
+    {
+      "componentId": "core.template-render",
+      "kind": "string.maxLength",
+      "value": 524288
+    },
+    {
+      "componentId": "core.vector-search",
+      "kind": "array.maxLength",
+      "value": 1000
+    },
+    {
+      "componentId": "google.gsheets_append_values",
+      "kind": "array.maxLength",
+      "value": 10000
+    },
+    {
+      "componentId": "google.gsheets_update_values",
+      "kind": "array.maxLength",
+      "value": 10000
+    },
+    {
+      "componentId": "snowflake.snowflake-insert-rows",
+      "kind": "array.maxLength",
+      "value": 100000
+    }
+  ],
+  "byHand": [
+    {
+      "kind": "transform",
+      "canonical": "blankIsMissing (empty string -> undefined)",
+      "source": "src/connectors/_blankText.ts:28",
+      "stepCount": 8,
+      "steps": [
+        "core.delay",
+        "core.sms-send",
+        "intercom.intercom-create-contact",
+        "pinterest.pinterest-create-pin",
+        "pipedrive.pipedrive_create_person",
+        "rabbitmq.rabbitmq-publish",
+        "stripe.stripe_create_customer",
+        "stripe.stripe_list_customers"
+      ]
+    },
+    {
+      "kind": "transform",
+      "canonical": "parseTextList (string JSON/CSV -> string[])",
+      "source": "src/connectors/_textList.ts:2",
+      "stepCount": 3,
+      "steps": [
+        "datadog.datadog_create_event",
+        "datadog.datadog_post_metric",
+        "mailchimp.mailchimp_add_subscriber"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/shared/fileHandleSchema.ts:6",
+      "stepCount": 2,
+      "steps": [
+        "core.image-resize",
+        "core.text-extract"
+      ]
+    },
+    {
+      "kind": "superRefine",
+      "canonical": "superRefine(multi-field)",
+      "source": "src/components/api-poller/api-poller.component.ts:68",
+      "stepCount": 1,
+      "steps": [
+        "core.api-poller"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/file-upload/file-upload.component.ts:48",
+      "stepCount": 1,
+      "steps": [
+        "core.file-upload"
+      ]
+    },
+    {
+      "kind": "superRefine",
+      "canonical": "superRefine(multi-field)",
+      "source": "src/components/http-request/http-request.component.ts:113",
+      "stepCount": 1,
+      "steps": [
+        "kineticflux.http_request"
+      ]
+    },
+    {
+      "kind": "superRefine",
+      "canonical": "superRefine(multi-field)",
+      "source": "src/components/json-transform/json-transform.component.ts:43",
+      "stepCount": 1,
+      "steps": [
+        "core.json-transform"
+      ]
+    },
+    {
+      "kind": "superRefine",
+      "canonical": "superRefine(multi-field)",
+      "source": "src/components/merge/merge.component.ts:19",
+      "stepCount": 1,
+      "steps": [
+        "core.merge"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/record-artifact/record-artifact.component.ts:32",
+      "stepCount": 1,
+      "steps": [
+        "kineticflux.record_artifact"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/sendgrid-send-email/sendgrid-send-email.component.ts:43",
+      "stepCount": 1,
+      "steps": [
+        "core.sendgrid-send-email"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/smtp-send-email/smtp-send-email.component.ts:64",
+      "stepCount": 1,
+      "steps": [
+        "core.smtp-send-email"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/speech-to-text/speech-to-text.component.ts:84",
+      "stepCount": 1,
+      "steps": [
+        "core.speech-to-text"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "(v) => v === null || v === undefined || typeof v === 'object'",
+      "source": "src/components/template-render/template-render.component.ts:24",
+      "message": "Data must be an object, whose keys are the variables of the template, or a list",
+      "stepCount": 1,
+      "steps": [
+        "core.template-render"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "(v) => { if (v.operation === 'query' && (!v.queryVector || v.queryVector.length === 0)) { return false; } return true; }",
+      "source": "src/components/vector-search/vector-search.component.ts:53",
+      "message": "queryVector is required for operation=query",
+      "stepCount": 1,
+      "steps": [
+        "core.vector-search"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "(v) => { if (v.operation === 'upsert' && (!v.documents || v.documents.length === 0)) { return false; } return true; }",
+      "source": "src/components/vector-search/vector-search.component.ts:62",
+      "message": "documents must contain at least one entry for operation=upsert",
+      "stepCount": 1,
+      "steps": [
+        "core.vector-search"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/azure-blob/azure-blob-upload.component.ts:25",
+      "stepCount": 1,
+      "steps": [
+        "azure-blob.azure_blob_upload"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/box/box-upload-file.component.ts:23",
+      "stepCount": 1,
+      "steps": [
+        "box.box_upload_file"
+      ]
+    },
+    {
+      "kind": "transform",
+      "canonical": "parseAssignees (string -> number[] | undefined)",
+      "source": "src/connectors/clickup/clickup-create-task.component.ts:23",
+      "stepCount": 1,
+      "steps": [
+        "clickup.clickup_create_task"
+      ]
+    },
+    {
+      "kind": "transform",
+      "canonical": "parseJsonText (JSON string -> object/undefined)",
+      "source": "src/connectors/cloudflare/cloudflare-create-dns-record.component.ts:14",
+      "stepCount": 1,
+      "steps": [
+        "cloudflare.cloudflare_create_dns_record"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/dropbox/dropbox-upload-file.component.ts:24",
+      "stepCount": 1,
+      "steps": [
+        "dropbox.dropbox_upload_file"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/gcs/gcs-upload-object.component.ts:23",
+      "stepCount": 1,
+      "steps": [
+        "gcs.gcs-upload-object"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/gdrive/gdrive-upload-file.component.ts:44",
+      "stepCount": 1,
+      "steps": [
+        "google.gdrive_upload_file"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "z.custom<FileHandle>()",
+      "source": "src/connectors/gmail/gmail-send-email.component.ts:156",
+      "stepCount": 1,
+      "steps": [
+        "google.gmail_send_email"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "isBase64",
+      "source": "src/connectors/ldap/_shared.ts:522",
+      "message": "No valid base64",
+      "stepCount": 1,
+      "steps": [
+        "ldap.ldap-modify-entry"
+      ]
+    },
+    {
+      "kind": "transform",
+      "canonical": "ldap value preprocess (Uint8Array/bigint -> $base64/string)",
+      "source": "src/connectors/ldap/ldap-modify-entry.component.ts:25",
+      "stepCount": 1,
+      "steps": [
+        "ldap.ldap-modify-entry"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/m365/m365-upload-onedrive-file.component.ts:25",
+      "stepCount": 1,
+      "steps": [
+        "m365.m365-upload-onedrive-file"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/m365/m365-upload-sharepoint-file.component.ts:27",
+      "stepCount": 1,
+      "steps": [
+        "m365.m365-upload-sharepoint-file"
+      ]
+    },
+    {
+      "kind": "transform",
+      "canonical": "notion filter 'database' -> 'data_source'",
+      "source": "src/connectors/notion/notion-search.component.ts:15",
+      "stepCount": 1,
+      "steps": [
+        "notion.notion-search"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "(v) => (v.ids && v.ids.length > 0) || selectsPoints(v.filter)",
+      "source": "src/connectors/qdrant/qdrant-delete-vectors.component.ts:19",
+      "message": "Provide ids, or a filter with a condition at every level. Qdrant reads a filter without one as every point.",
+      "stepCount": 1,
+      "steps": [
+        "qdrant.qdrant_delete_vectors"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/s3/s3-upload.component.ts:33",
+      "stepCount": 1,
+      "steps": [
+        "s3.s3_upload"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/sftp/sftp-upload.component.ts:23",
+      "stepCount": 1,
+      "steps": [
+        "sftp.sftp_upload"
+      ]
+    },
+    {
+      "kind": "custom",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/connectors/slack/slack-upload-file.component.ts:40",
+      "stepCount": 1,
+      "steps": [
+        "slack.slack_upload_file"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "(v) => v.mode !== 'nearVector' || (v.vector && v.vector.length > 0)",
+      "source": "src/connectors/weaviate/weaviate-search.component.ts:30",
+      "message": "vector is required for nearVector mode",
+      "stepCount": 1,
+      "steps": [
+        "weaviate.weaviate_search"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "(v) => v.mode !== 'hybrid' || (v.query && v.query.trim() !== '')",
+      "source": "src/connectors/weaviate/weaviate-search.component.ts:33",
+      "message": "query is required for hybrid mode",
+      "stepCount": 1,
+      "steps": [
+        "weaviate.weaviate_search"
+      ]
+    },
+    {
+      "kind": "refine",
+      "canonical": "(v) => !(v.certainty !== undefined && v.certainty !== '' && v.distance !== undefined && v.distance !== '')",
+      "source": "src/connectors/weaviate/weaviate-search.component.ts:36",
+      "message": "certainty and distance are mutually exclusive",
+      "stepCount": 1,
+      "steps": [
+        "weaviate.weaviate_search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "formatVersion": 1,
+  "componentId": "hunter.hunter_domain_search",
+  "vendor": "hunter",
+  "vendorDisplayName": "Hunter",
+  "vendorIcon": "Mail",
+  "componentName": "hunter_domain_search",
+  "displayName": "Domain Search",
+  "description": "Search for email addresses found at a given company domain using Hunter",
+  "icon": "Mail",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.hunter.io/v2"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/domain-search",
+    "pathParams": {},
+    "query": {
+      "domain": {
+        "from": "input",
+        "name": "domain",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.data.emails"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Hunter Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "domain",
+      "type": "STRING",
+      "displayName": "Domain",
+      "required": true,
+      "default": null,
+      "info": "Company domain to search for email addresses (e.g. stripe.com).",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "domain",
+      "displayName": "Domain",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data.domain"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "emails",
+      "displayName": "Emails",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data.emails"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": null
+    },
+    {
+      "name": "organization",
+      "displayName": "Organization",
+      "type": "string",
+      "nullable": true,
+      "from": "body",
+      "paths": [
+        "$.data.organization"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    },
+    {
+      "name": "totalResults",
+      "displayName": "Total Results",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.meta.results"
+      ],
+      "value": null,
+      "fallbackCountOf": "$.data.emails",
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

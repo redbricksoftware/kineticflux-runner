@@ -1,0 +1,221 @@
+{
+  "formatVersion": 1,
+  "componentId": "salesloft.salesloft_list_cadences",
+  "vendor": "salesloft",
+  "vendorDisplayName": "SalesLoft",
+  "vendorIcon": "Users",
+  "componentName": "salesloft_list_cadences",
+  "displayName": "List Cadences",
+  "description": "List cadences (sequences) in SalesLoft with pagination",
+  "icon": "Users",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 2,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [
+    {
+      "version": 2,
+      "breaking": true,
+      "summary": "active says whether a cadence is active.",
+      "details": "Until now it was false for every cadence. Now it is true for those that run, and false for a draft and for one that waits for a review, is archived, has expired or is deleted.",
+      "releasedAt": "2026-12-23"
+    }
+  ],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.salesloft.com/v2"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "apiKey"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/cadences.json",
+    "pathParams": {},
+    "query": {
+      "per_page": {
+        "from": "input",
+        "name": "perPage",
+        "default": 25,
+        "omitIfEmpty": false
+      },
+      "page": {
+        "from": "input",
+        "name": "page",
+        "default": 1,
+        "omitIfEmpty": false
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "list-in",
+      "paths": [
+        "$.data"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "SalesLoft Connection",
+      "required": true,
+      "default": null,
+      "info": "SalesLoft connection to use for this action.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "perPage",
+      "type": "NUMBER",
+      "displayName": "Per Page",
+      "required": false,
+      "default": null,
+      "info": "Number of cadences per page (1–100). Defaults to 25.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "page",
+      "type": "NUMBER",
+      "displayName": "Page",
+      "required": false,
+      "default": null,
+      "info": "Page number (1-indexed). Defaults to 1.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "cadences",
+      "displayName": "Cadences",
+      "type": "array",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": [],
+      "mapArray": {
+        "id": {
+          "paths": [
+            "$.id"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "name": {
+          "paths": [
+            "$.name"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "active": {
+          "paths": [
+            "$.active"
+          ],
+          "default": true,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "archived_at": {
+          "paths": [
+            "$.archived_at"
+          ],
+          "default": null,
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "created_at": {
+          "paths": [
+            "$.created_at"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        },
+        "updated_at": {
+          "paths": [
+            "$.updated_at"
+          ],
+          "default": "",
+          "requiredNonEmpty": false,
+          "allowedValues": null,
+          "omitIfNotType": null
+        }
+      }
+    },
+    {
+      "name": "count",
+      "displayName": "Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.data"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": true,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

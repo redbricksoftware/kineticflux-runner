@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "componentId": "kineticflux.http_request",
+  "vendor": "kineticflux",
+  "componentName": "http_request",
+  "version": 9,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "method",
+      "url",
+      "queryParams",
+      "headers",
+      "bodyType",
+      "body",
+      "connectorInstanceId",
+      "timeoutSeconds",
+      "maxAttempts",
+      "retryOnStatuses",
+      "followRedirects",
+      "retryNonIdempotent"
+    ],
+    "fields": {
+      "method": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "GET",
+        "values": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"GET\"|\"POST\"|\"PUT\"|\"PATCH\"|\"DELETE\"|\"HEAD\""
+        }
+      },
+      "url": {
+        "kind": "string",
+        "format": "url",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid URL"
+        }
+      },
+      "queryParams": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "headers": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "bodyType": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "none",
+        "values": [
+          "none",
+          "json",
+          "raw",
+          "form-urlencoded"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"none\"|\"json\"|\"raw\"|\"form-urlencoded\""
+        }
+      },
+      "body": {
+        "kind": "unknown",
+        "optional": true
+      },
+      "connectorInstanceId": {
+        "kind": "string",
+        "format": "uuid",
+        "pattern": {
+          "source": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid UUID"
+        }
+      },
+      "timeoutSeconds": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 30,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 300,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=300"
+        }
+      },
+      "maxAttempts": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 3,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 10,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=10"
+        }
+      },
+      "retryOnStatuses": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "number",
+          "coerce": true,
+          "int": true,
+          "errors": {
+            "type": "Invalid input: expected number, received NaN",
+            "int": "Invalid input: expected int, received number"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "followRedirects": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "retryNonIdempotent": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "superRefine",
+      "path": "<root>",
+      "canonical": "superRefine(multi-field)",
+      "source": "src/components/http-request/http-request.component.ts:113"
+    }
+  ]
+}

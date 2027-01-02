@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "componentId": "aws-lambda.aws_lambda_invoke",
+  "vendor": "aws-lambda",
+  "componentName": "aws_lambda_invoke",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "functionName",
+      "payload",
+      "invocationType",
+      "logType"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "functionName": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "payload": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "invocationType": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "RequestResponse",
+        "values": [
+          "RequestResponse",
+          "Event",
+          "DryRun"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"RequestResponse\"|\"Event\"|\"DryRun\""
+        }
+      },
+      "logType": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "None",
+        "values": [
+          "None",
+          "Tail"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"None\"|\"Tail\""
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.discord-message",
+  "vendor": "core",
+  "componentName": "discord-message",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "discordConnection",
+      "content",
+      "username",
+      "avatarUrl",
+      "embeds",
+      "tts"
+    ],
+    "fields": {
+      "discordConnection": {
+        "kind": "string",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "content": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "username": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "avatarUrl": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "embeds": {
+        "kind": "array",
+        "optional": true,
+        "element": {
+          "kind": "record",
+          "key": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "value": {
+            "kind": "unknown"
+          },
+          "errors": {
+            "type": "Invalid input: expected record, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected array, received <type>"
+        }
+      },
+      "tts": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

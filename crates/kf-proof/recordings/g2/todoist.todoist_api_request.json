@@ -1,0 +1,550 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g2",
+  "component": "todoist.todoist_api_request",
+  "version": 2,
+  "kind": "ACTION",
+  "repeatSafety": "dynamic",
+  "cases": [
+    {
+      "name": "ordinary_get_json",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\",\"path\":\"/items\",\"queryParams\":{\"q\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"headers\":{\"x-trace\":\"1\"},\"timeoutSeconds\":15,\"raiseOnStatus\":false}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpdGVtcyI6W3siaWQiOiIxIn1dfQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.todoist.com/api/v1/items?q=Caf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "x-trace",
+              "1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":200,\"headers\":{\"content-type\":\"application/json\"},\"body\":{\"items\":[{\"id\":\"1\"}]}}"
+      }
+    },
+    {
+      "name": "ordinary_post_json",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"POST\",\"path\":\"/items\",\"body\":{\"name\":\"Ada\",\"note\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 201,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjIiLCJuYW1lIjoiQWRhIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.todoist.com/api/v1/items",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJuYW1lIjoiQWRhIiwibm90ZSI6IkNhZsOpIPCfmoAgXCJhJmIvYyUyMFwiXG5saW5lMiJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":201,\"headers\":{\"content-type\":\"application/json\"},\"body\":{\"id\":\"2\",\"name\":\"Ada\"}}"
+      }
+    },
+    {
+      "name": "ordinary_put_json",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"PUT\",\"path\":\"/items/1\",\"body\":{\"name\":\"Ada Put\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjEiLCJuYW1lIjoiQWRhIFB1dCJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://api.todoist.com/api/v1/items/1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJuYW1lIjoiQWRhIFB1dCJ9"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":200,\"headers\":{\"content-type\":\"application/json\"},\"body\":{\"id\":\"1\",\"name\":\"Ada Put\"}}"
+      }
+    },
+    {
+      "name": "ordinary_patch_json",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"PATCH\",\"path\":\"/items/1\",\"body\":{\"name\":\"Ada Patch\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6IjEiLCJuYW1lIjoiQWRhIFBhdGNoIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://api.todoist.com/api/v1/items/1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJuYW1lIjoiQWRhIFBhdGNoIn0="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":200,\"headers\":{\"content-type\":\"application/json\"},\"body\":{\"id\":\"1\",\"name\":\"Ada Patch\"}}"
+      }
+    },
+    {
+      "name": "ordinary_delete",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"DELETE\",\"path\":\"/items/1\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://api.todoist.com/api/v1/items/1",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":204,\"headers\":{},\"body\":null}"
+      }
+    },
+    {
+      "name": "odd_missing_path",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): path: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "path"
+          ]
+        }
+      }
+    },
+    {
+      "name": "odd_invalid_method",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"TRACE\",\"path\":\"/items\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): method: Invalid option: expected one of \"GET\"|\"POST\"|\"PUT\"|\"PATCH\"|\"DELETE\"",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "method"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\",\"path\":\"/items\",\"queryParams\":{\"q\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"headers\":{\"x-trace\":\"1\"},\"timeoutSeconds\":15,\"raiseOnStatus\":false}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.todoist.com/api/v1/items?q=Caf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "x-trace",
+              "1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":401,\"headers\":{\"content-type\":\"application/json\"},\"body\":{\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\"}}"
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\",\"path\":\"/items\",\"queryParams\":{\"q\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"headers\":{\"x-trace\":\"1\"},\"timeoutSeconds\":15,\"raiseOnStatus\":false}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.todoist.com/api/v1/items?q=Caf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "x-trace",
+              "1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":429,\"headers\":{\"content-type\":\"application/json\",\"retry-after\":\"3\"},\"body\":{\"error\":\"Rate limit exceeded\",\"message\":\"Too many requests\"}}"
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\",\"path\":\"/items\",\"queryParams\":{\"q\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"headers\":{\"x-trace\":\"1\"},\"timeoutSeconds\":15,\"raiseOnStatus\":false}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.todoist.com/api/v1/items?q=Caf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "x-trace",
+              "1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":429,\"headers\":{\"content-type\":\"application/json\",\"retry-after\":\"Thu, 01 Jan 2026 00:00:05 GMT\"},\"body\":{\"error\":\"Rate limit exceeded\",\"message\":\"Too many requests\"}}"
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\",\"path\":\"/items\",\"queryParams\":{\"q\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"headers\":{\"x-trace\":\"1\"},\"timeoutSeconds\":15,\"raiseOnStatus\":false}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "todoist_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.todoist.com/api/v1/items?q=Caf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer todoist_invented"
+            ],
+            [
+              "x-trace",
+              "1"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"status\":500,\"headers\":{\"content-type\":\"application/json\"},\"body\":{\"error\":\"Internal Server Error\",\"message\":\"Boom\"}}"
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\",\"path\":\"/items\",\"queryParams\":{\"q\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"headers\":{\"x-trace\":\"1\"},\"timeoutSeconds\":15,\"raiseOnStatus\":false}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"method\":\"GET\",\"path\":\"/items\",\"queryParams\":{\"q\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"},\"headers\":{\"x-trace\":\"1\"},\"timeoutSeconds\":15,\"raiseOnStatus\":false}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

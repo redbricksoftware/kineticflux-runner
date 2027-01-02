@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.loop",
+  "vendor": "core",
+  "componentName": "loop",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "items",
+      "itemsPath",
+      "concurrency",
+      "errorMode",
+      "endVertexId"
+    ],
+    "fields": {
+      "items": {
+        "kind": "unknown"
+      },
+      "itemsPath": {
+        "kind": "string",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "",
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "concurrency": {
+        "kind": "number",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": 1,
+        "int": true,
+        "min": {
+          "value": 1,
+          "inclusive": true
+        },
+        "max": {
+          "value": 10,
+          "inclusive": true
+        },
+        "errors": {
+          "type": "Invalid input: expected number, received <type>",
+          "int": "Invalid input: expected int, received number",
+          "min": "Too small: expected number to be >=1",
+          "max": "Too big: expected number to be <=10"
+        }
+      },
+      "errorMode": {
+        "kind": "enum",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": "fail-fast",
+        "values": [
+          "fail-fast",
+          "continue"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"fail-fast\"|\"continue\""
+        }
+      },
+      "endVertexId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

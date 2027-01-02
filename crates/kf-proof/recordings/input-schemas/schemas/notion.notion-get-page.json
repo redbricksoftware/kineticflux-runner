@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "componentId": "notion.notion-get-page",
+  "vendor": "notion",
+  "componentName": "notion-get-page",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "pageId"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "pageId": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$",
+          "flags": "i"
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Must be a valid Notion ID (UUID with or without hyphens)"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

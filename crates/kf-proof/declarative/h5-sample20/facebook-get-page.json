@@ -1,0 +1,242 @@
+{
+  "formatVersion": 1,
+  "componentId": "facebook.facebook_get_page",
+  "vendor": "facebook",
+  "vendorDisplayName": "Facebook",
+  "vendorIcon": "Share2",
+  "componentName": "facebook_get_page",
+  "displayName": "Get Page",
+  "description": "Fetch a Facebook Page by ID with closed Meta Graph error.code remapping.",
+  "icon": "Share2",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "API_KEY"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://graph.facebook.com/v19.0"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/{pageId}",
+    "pathParams": {
+      "pageId": {
+        "from": "input",
+        "name": "pageId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {
+      "fields": {
+        "from": "literal",
+        "value": "id,name,fan_count,about,link,category"
+      }
+    },
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.error.message",
+      "$.message"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": [
+      {
+        "kind": "body-field-in",
+        "httpStatuses": [],
+        "path": "$.error.code",
+        "values": [
+          102,
+          190
+        ],
+        "code": "CONNECTOR_AUTH_FAILED",
+        "retryable": false
+      },
+      {
+        "kind": "body-field-in",
+        "httpStatuses": [],
+        "path": "$.error.code",
+        "values": [
+          4,
+          17,
+          32,
+          341,
+          613,
+          80001,
+          80002
+        ],
+        "code": "CONNECTOR_RATE_LIMITED",
+        "retryable": true
+      },
+      {
+        "kind": "http-status",
+        "httpStatuses": [
+          404
+        ],
+        "code": "CONNECTOR_API_ERROR",
+        "retryable": false
+      }
+    ]
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Facebook Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "pageId",
+      "type": "STRING",
+      "displayName": "Page ID",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "id",
+      "displayName": "ID",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.id"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "name",
+      "displayName": "Name",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.name"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "fanCount",
+      "displayName": "Fan Count",
+      "type": "number",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.fan_count"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": 0,
+      "mapArray": null
+    },
+    {
+      "name": "about",
+      "displayName": "About",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.about"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "link",
+      "displayName": "Link",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.link"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    },
+    {
+      "name": "category",
+      "displayName": "Category",
+      "type": "string",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$.category"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": "",
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

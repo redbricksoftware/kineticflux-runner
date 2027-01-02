@@ -1,0 +1,1576 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g15",
+  "component": "gcs.gcs-delete-object",
+  "version": 1,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_delete",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/3db71866-3ed2-4e96-a534-fa21cda23a39"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "3db71866-3ed2-4e96-a534-fa21cda23a39"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/Caf%C3%A9%20%F0%9F%9A%80%20%22a%26b%2Fc%2520%22%0Aline2?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/4ed26331-f213-4f18-85eb-1636c911c9d9"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "4ed26331-f213-4f18-85eb-1636c911c9d9"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "odd_missing_bucket",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): bucket: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "bucket"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/b241082b-fe04-4365-8a32-200ba5811873"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "b241082b-fe04-4365-8a32-200ba5811873"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Unauthorized",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/82e4b9b5-eae6-40ff-b09f-21549e0b380c"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "82e4b9b5-eae6-40ff-b09f-21549e0b380c"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/afd06039-13b9-4c9c-99c5-7de692c87160"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "afd06039-13b9-4c9c-99c5-7de692c87160"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "Rate limit exceeded",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/4fcb2d32-7000-473f-9ac2-0bacfa40837a"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "4fcb2d32-7000-473f-9ac2-0bacfa40837a"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "Internal Server Error",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_403",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 403,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJjb2RlIjo0MDMsIm1lc3NhZ2UiOiJDYWxsZXIgZG9lcyBub3QgaGF2ZSBzdG9yYWdlLm9iamVjdHMuZGVsZXRlIGFjY2VzcyB0byB0aGUgR29vZ2xlIENsb3VkIFN0b3JhZ2Ugb2JqZWN0LiJ9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/75148cee-a8f6-4342-83d0-7c217ba021de"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "75148cee-a8f6-4342-83d0-7c217ba021de"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Caller does not have storage.objects.delete access to the Google Cloud Storage object.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_404",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 404,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6eyJjb2RlIjo0MDQsIm1lc3NhZ2UiOiJObyBzdWNoIG9iamVjdDogYmJiL28ifX0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/47999875-3a51-4caa-a44a-4fc69aeaf1a2"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "47999875-3a51-4caa-a44a-4fc69aeaf1a2"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "No such object: bbb/o",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/91401e3d-28d0-43b3-a1ec-f1ec0bc43601"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "91401e3d-28d0-43b3-a1ec-f1ec0bc43601"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/6a8889cf-0bed-42b7-a31e-e5edbc4dcdce"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "6a8889cf-0bed-42b7-a31e-e5edbc4dcdce"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Google Cloud Storage could not be read, so the request may have been carried out. Look in Google Cloud Storage before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/71496c9b-d83c-45ca-ae2b-a20efd65a271"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "71496c9b-d83c-45ca-ae2b-a20efd65a271"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/792c464c-6ade-48a5-ae4a-8c646c40742d"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "792c464c-6ade-48a5-ae4a-8c646c40742d"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Google Cloud Storage could not be read, so the request may have been carried out. Look in Google Cloud Storage before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "GOOGLE_SERVICE_ACCOUNT",
+        "creds": {
+          "projectId": "kf-test-proj",
+          "serviceAccountJson": "{\"type\":\"service_account\",\"project_id\":\"kf-test-proj\",\"private_key_id\":\"key-1\",\"private_key\":\"$TEST_RSA_PRIVATE_KEY_PEM\",\"client_email\":\"rec@kf-test-proj.iam.gserviceaccount.com\",\"client_id\":\"100000000000000000001\",\"token_uri\":\"https://oauth2.googleapis.com/token\"}"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJhY2Nlc3NfdG9rZW4iOiJnY3NfdG9rX2ludmVudGVkIiwiZXhwaXJlc19pbiI6MzYwMCwidG9rZW5fdHlwZSI6IkJlYXJlciJ9"
+        },
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "content-length",
+              "809"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded;charset=UTF-8"
+            ],
+            [
+              "host",
+              "oauth2.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0"
+            ]
+          ],
+          "bodyBase64": "Z3JhbnRfdHlwZT11cm4lM0FpZXRmJTNBcGFyYW1zJTNBb2F1dGglM0FncmFudC10eXBlJTNBand0LWJlYXJlciZhc3NlcnRpb249ZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUp5WldOQWEyWXRkR1Z6ZEMxd2NtOXFMbWxoYlM1bmMyVnlkbWxqWldGalkyOTFiblF1WTI5dElpd2ljMk52Y0dVaU9pSm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJsaGJTQm9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVmhjR2x6TG1OdmJTOWhkWFJvTDJOc2IzVmtMWEJzWVhSbWIzSnRJR2gwZEhCek9pOHZkM2QzTG1kdmIyZHNaV0Z3YVhNdVkyOXRMMkYxZEdndlpHVjJjM1J2Y21GblpTNW1kV3hzWDJOdmJuUnliMndpTENKaGRXUWlPaUpvZEhSd2N6b3ZMMjloZFhSb01pNW5iMjluYkdWaGNHbHpMbU52YlM5MGIydGxiaUlzSW1WNGNDSTZNVGMyTnpJeU9USXdNQ3dpYVdGMElqb3hOelkzTWpJMU5qQXdmUS5QTHBPdmhrUmZJaGNhalVqSWJpZ2s3RU9JdzhyaWZoZGtVQVlzQlNSbDZYWmpDTVRUS3VBb2FBM0Fvam1QVEZSRGFpbkdtMEhwWGZFaWs1U2QySTA1QzhCSmJ1NVUxZFdseURGYW5RNzJLcFNzaHdZRWFsb2RsSTFtZF9JcnNPMlRyZHJuTGYyN0JkR05tZWFDRk5ZdEJUQWt0aVN4ZDEtS1pwb29DWWVSWTdvS1JnYlFWdkVvaUlTYV9nZG0wd2NOeVJaWV9HSWg1c0ZlQ1VqenlOTWFSbkZST1lyVy1pTDA3SDc1b2UzOWRNempOQm5rVl9IZ1JzcXYwV3NqdkF4cm9mZjZUOU90aHlBcURmNmk3Njg2SHI3SU5wS0hEWXBIZzludmVEMGVYU2FsTHpkY0d6TklhS2dCazZUVTFFTTlTRVBGVU5URGZCbEhDWkNqblMtOHc="
+        },
+        {
+          "method": "DELETE",
+          "url": "https://storage.googleapis.com/storage/v1/b/bbb/o/o?responseType=text&validateStatus=%28status%29+%3D%3E+%7B%0A++++++++++++++++return+%28%28status+%3E%3D+200+%26%26+status+%3C+300%29+%7C%7C+status+%3D%3D%3D+404+%7C%7C+status+%3D%3D%3D+403%29%3B%0A++++++++++++%7D",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "accept-encoding",
+              "gzip, deflate, br"
+            ],
+            [
+              "authorization",
+              "Bearer gcs_tok_invented"
+            ],
+            [
+              "host",
+              "storage.googleapis.com"
+            ],
+            [
+              "user-agent",
+              "gcloud-node-storage/9.1.0 google-api-nodejs-client/11.4.1"
+            ],
+            [
+              "x-goog-api-client",
+              "gl-node/22.0.0 gccl/9.1.0-ESM gccl-invocation-id/d07626fa-3309-4cfa-9718-a0b67f634570"
+            ],
+            [
+              "x-goog-gcs-idempotency-token",
+              "d07626fa-3309-4cfa-9718-a0b67f634570"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"deleted\":true}"
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"bucket\":\"bbb\",\"objectName\":\"o\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType GOOGLE_SERVICE_ACCOUNT, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

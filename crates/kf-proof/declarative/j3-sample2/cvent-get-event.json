@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "componentId": "cvent.cvent-get-event",
+  "vendor": "cvent",
+  "vendorDisplayName": "Cvent",
+  "vendorIcon": "Calendar",
+  "componentName": "cvent-get-event",
+  "displayName": "Get Event",
+  "description": "Retrieve an event by ID from Cvent",
+  "icon": "Calendar",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "CVENT_OAUTH2"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "host-selector",
+    "displayName": "Cvent",
+    "credentialField": "region",
+    "hosts": {
+      "na": "https://api-platform.cvent.com/ea",
+      "eu": "https://api-platform-eur.cvent.com/ea"
+    },
+    "defaultKey": "na"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/events/{eventId}",
+    "pathParams": {
+      "eventId": {
+        "from": "input",
+        "name": "eventId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.error_description",
+      "$.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": [
+      {
+        "kind": "body-field-in",
+        "httpStatuses": [
+          400
+        ],
+        "path": "$.error",
+        "values": [
+          "invalid_grant"
+        ],
+        "code": "CONNECTOR_AUTH_FAILED",
+        "retryable": false
+      }
+    ]
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Cvent Connection",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "eventId",
+      "type": "STRING",
+      "displayName": "Event ID",
+      "required": true,
+      "default": null,
+      "info": "",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "event",
+      "displayName": "Event",
+      "type": "any",
+      "nullable": true,
+      "from": "raw-body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": null,
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 52428800,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

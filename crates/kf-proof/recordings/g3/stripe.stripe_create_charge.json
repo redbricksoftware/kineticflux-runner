@@ -1,0 +1,1062 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa64",
+  "group": "g3",
+  "component": "stripe.stripe_create_charge",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "idempotent",
+  "cases": [
+    {
+      "name": "ordinary_create",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InBpXzEiLCJvYmplY3QiOiJwYXltZW50X2ludGVudCIsInN0YXR1cyI6InN1Y2NlZWRlZCIsImFtb3VudCI6MTAwMCwiY3VycmVuY3kiOiJ1c2QiLCJjbGllbnRfc2VjcmV0IjoicGlfMV9zZWNyZXRfeCJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"paymentIntentId\":\"pi_1\",\"status\":\"succeeded\",\"amount\":1000,\"currency\":\"usd\",\"clientSecret\":\"pi_1_secret_x\"}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\",\"customerId\":\"opt-value\",\"paymentMethodId\":\"opt-value\",\"description\":\"opt-value\",\"confirm\":false,\"metadata\":{\"note\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\"}}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJpZCI6InBpXzEiLCJvYmplY3QiOiJwYXltZW50X2ludGVudCIsInN0YXR1cyI6InN1Y2NlZWRlZCIsImFtb3VudCI6MTAwMCwiY3VycmVuY3kiOiJ1c2QiLCJjbGllbnRfc2VjcmV0IjoicGlfMV9zZWNyZXRfeCJ9"
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "175"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmN1c3RvbWVyPW9wdC12YWx1ZSZwYXltZW50X21ldGhvZD1vcHQtdmFsdWUmZGVzY3JpcHRpb249b3B0LXZhbHVlJmNvbmZpcm09ZmFsc2UmbWV0YWRhdGFbbm90ZV09Q2FmJUMzJUE5JTIwJUYwJTlGJTlBJTgwJTIwJTIyYSUyNmIlMkZjJTI1MjAlMjIlMEFsaW5lMg=="
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"paymentIntentId\":\"pi_1\",\"status\":\"succeeded\",\"amount\":1000,\"currency\":\"usd\",\"clientSecret\":\"pi_1_secret_x\"}"
+      }
+    },
+    {
+      "name": "odd_missing_amount",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): amount: Invalid input: expected number, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "amount"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        },
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        },
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Stripe could not be read, so the request may have been carried out. Look in Stripe before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Stripe could not be read, so the request may have been carried out. Look in Stripe before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (output): paymentIntentId: Invalid input: expected string, received undefined; status: Invalid input: expected string, received undefined; amount: Invalid input: expected number, received undefined; currency: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "paymentIntentId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (output): paymentIntentId: Invalid input: expected string, received undefined; status: Invalid input: expected string, received undefined; amount: Invalid input: expected number, received undefined; currency: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "paymentIntentId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "sk_test_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer sk_test_invented"
+            ],
+            [
+              "content-length",
+              "126"
+            ],
+            [
+              "content-type",
+              "application/x-www-form-urlencoded"
+            ],
+            [
+              "host",
+              "api.stripe.com"
+            ],
+            [
+              "idempotency-key",
+              "run-rec:v1"
+            ],
+            [
+              "stripe-version",
+              "2026-12-16.endive"
+            ],
+            [
+              "user-agent",
+              "Stripe/v1 NodeBindings/23.4.0"
+            ],
+            [
+              "x-stripe-client-user-agent",
+              "{\"bindings_version\":\"23.4.0\",\"lang\":\"node\",\"typescript\":\"true\",\"lang_version\":\"v22.0.0\",\"runtime\":\"node\",\"runtime_version\":\"22.0.0\",\"platform\":\"linux%206.1.0%20x64\",\"httplib\":\"node\"}"
+            ]
+          ],
+          "bodyBase64": "YW1vdW50PTEwMDAmY3VycmVuY3k9dXNkJmNvbmZpcm09dHJ1ZSZhdXRvbWF0aWNfcGF5bWVudF9tZXRob2RzW2VuYWJsZWRdPXRydWUmYXV0b21hdGljX3BheW1lbnRfbWV0aG9kc1thbGxvd19yZWRpcmVjdHNdPW5ldmVy"
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Stripe could not be read, so the request may have been carried out. Look in Stripe before you run the step again.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"amount\":1000,\"currency\":\"usd\"}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

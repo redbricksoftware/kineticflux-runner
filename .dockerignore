@@ -1,0 +1,11 @@
+# Only what the build needs gets in; tests, recordings and secrets stay out.
+*
+!Cargo.toml
+!Cargo.lock
+!LICENSE
+!THIRD_PARTY_NOTICES.txt
+!tools/fetch-native.sh
+!tools/package.sh
+!crates
+crates/*/tests
+crates/kf-proof/recordings

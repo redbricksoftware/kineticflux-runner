@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "componentId": "pinterest.pinterest-get-board",
+  "vendor": "pinterest",
+  "vendorDisplayName": "Pinterest",
+  "vendorIcon": "Image",
+  "componentName": "pinterest-get-board",
+  "displayName": "Get Board",
+  "description": "Retrieve a single Pinterest board by its ID",
+  "icon": "Image",
+  "category": "CONNECTOR",
+  "kind": "ACTION",
+  "version": 1,
+  "credentialAuthTypes": [
+    "PINTEREST_OAUTH2"
+  ],
+  "changelog": [],
+  "defaultHeaders": {
+    "Accept": "application/json"
+  },
+  "pathRules": {
+    "allowedPrefixes": [],
+    "refusedSegments": []
+  },
+  "host": {
+    "kind": "static",
+    "baseUrl": "https://api.pinterest.com/v5"
+  },
+  "signIn": {
+    "kind": "bearer",
+    "credentialField": "accessToken"
+  },
+  "request": {
+    "method": "GET",
+    "pathTemplate": "/boards/{boardId}",
+    "pathParams": {
+      "boardId": {
+        "from": "input",
+        "name": "boardId",
+        "default": null,
+        "omitIfEmpty": false
+      }
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "kind": "none"
+    },
+    "passthrough": null
+  },
+  "pages": {
+    "kind": "none"
+  },
+  "successProof": {
+    "allowedStatuses": [
+      200
+    ],
+    "emptyBodyPolicy": "error",
+    "bodyProof": {
+      "kind": "found-id",
+      "paths": [
+        "$.id"
+      ]
+    },
+    "errorIn200": []
+  },
+  "errors": {
+    "messagePaths": [
+      "$.message",
+      "$.error.message",
+      "$.error"
+    ],
+    "retryAfterHeader": "retry-after",
+    "rules": []
+  },
+  "safety": {
+    "kind": "read-only",
+    "methodReason": null
+  },
+  "inputs": [
+    {
+      "name": "connectorInstanceId",
+      "type": "CONNECTOR_INSTANCE",
+      "displayName": "Pinterest Connection",
+      "required": true,
+      "default": null,
+      "info": "Pinterest connection to use for this node.",
+      "advanced": false,
+      "options": null
+    },
+    {
+      "name": "boardId",
+      "type": "STRING",
+      "displayName": "Board ID",
+      "required": true,
+      "default": null,
+      "info": "The unique identifier of the board to retrieve.",
+      "advanced": false,
+      "options": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "board",
+      "displayName": "Board",
+      "type": "object",
+      "nullable": false,
+      "from": "body",
+      "paths": [
+        "$"
+      ],
+      "value": null,
+      "fallbackCountOf": null,
+      "countOf": false,
+      "default": {},
+      "mapArray": null
+    }
+  ],
+  "limits": {
+    "timeoutMs": 30000,
+    "maxResponseBytes": 10485760,
+    "maxJsonValues": 1000000,
+    "maxRedirects": 5,
+    "sameOriginOnly": false
+  }
+}

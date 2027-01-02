@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.speech-to-text",
+  "vendor": "core",
+  "componentName": "speech-to-text",
+  "version": 5,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "provider",
+      "model",
+      "audio",
+      "file",
+      "mimeType",
+      "language",
+      "openaiCredential",
+      "deepgramCredential",
+      "prompt"
+    ],
+    "fields": {
+      "provider": {
+        "kind": "enum",
+        "values": [
+          "openai",
+          "deepgram"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"openai\"|\"deepgram\""
+        }
+      },
+      "model": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "audio": {
+        "kind": "union",
+        "optional": true,
+        "options": [
+          {
+            "kind": "custom",
+            "customKind": "bytes"
+          },
+          {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          }
+        ],
+        "errors": {
+          "union": "Invalid input"
+        }
+      },
+      "file": {
+        "kind": "object",
+        "optional": true,
+        "unknownFields": "strip",
+        "fieldOrder": [
+          "handleType",
+          "bytes",
+          "filename",
+          "mimeType",
+          "sizeBytes"
+        ],
+        "fields": {
+          "handleType": {
+            "kind": "literal",
+            "values": [
+              "file"
+            ],
+            "errors": {
+              "literal": "Invalid input: expected \"file\""
+            }
+          },
+          "bytes": {
+            "kind": "custom",
+            "customKind": "bytes"
+          },
+          "filename": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "mimeType": {
+            "kind": "string",
+            "errors": {
+              "type": "Invalid input: expected string, received <type>"
+            }
+          },
+          "sizeBytes": {
+            "kind": "number",
+            "errors": {
+              "type": "Invalid input: expected number, received <type>"
+            }
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected object, received <type>"
+        }
+      },
+      "mimeType": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "language": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "openaiCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "deepgramCredential": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "prompt": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "custom",
+      "path": "audio|0",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/speech-to-text/speech-to-text.component.ts:84"
+    },
+    {
+      "kind": "custom",
+      "path": "file.bytes",
+      "canonical": "(data) => data instanceof cls",
+      "source": "src/components/speech-to-text/speech-to-text.component.ts:84"
+    }
+  ]
+}

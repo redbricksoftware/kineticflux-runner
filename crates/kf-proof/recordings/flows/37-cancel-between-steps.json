@@ -1,0 +1,268 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "37-cancel-between-steps",
+  "category": "cancel",
+  "description": "Cancel requested right after step 1 finishes before step 2 runs",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "actions": {
+    "cancelOnEvent": {
+      "type": "vertex-built",
+      "vertexId": "d1"
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "d1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.delay",
+          "componentVersion": 4,
+          "mode": "duration",
+          "durationMs": 100,
+          "passthrough": {
+            "step": 1
+          }
+        }
+      },
+      {
+        "id": "d2",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.delay",
+          "componentVersion": 4,
+          "mode": "duration",
+          "durationMs": 5000,
+          "passthrough": {
+            "step": 2
+          }
+        }
+      },
+      {
+        "id": "l1",
+        "type": "component",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.logger",
+          "componentVersion": 2,
+          "level": "info",
+          "message": "never"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "d1",
+        "sourceHandle": "passthrough",
+        "target": "d2",
+        "targetHandle": "passthrough"
+      },
+      {
+        "id": "e2",
+        "source": "d2",
+        "sourceHandle": "passthrough",
+        "target": "l1",
+        "targetHandle": "data"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {},
+  "expected": {
+    "flowRun": {
+      "status": "CANCELLED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "outputs": {
+          "d1": {
+            "waitedMs": "$VOLATILE_NUM",
+            "resumedAt": "$TIMESTAMP",
+            "startedAt": "$TIMESTAMP",
+            "passthrough": {
+              "step": 1
+            }
+          }
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "d1",
+        "componentId": "core.delay",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "mode": "duration",
+          "durationMs": "$VOLATILE_NUM",
+          "passthrough": {
+            "step": 1
+          },
+          "componentVersion": 4
+        },
+        "outputPayload": {
+          "waitedMs": "$VOLATILE_NUM",
+          "resumedAt": "$TIMESTAMP",
+          "startedAt": "$TIMESTAMP",
+          "passthrough": {
+            "step": 1
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "d2",
+        "componentId": "core.delay",
+        "componentVersion": null,
+        "status": "CANCELLED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "l1",
+        "componentId": "core.logger",
+        "componentVersion": null,
+        "status": "SKIPPED",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": null,
+        "outputPayload": null,
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "waitedMs",
+            "startedAt",
+            "resumedAt",
+            "passthrough"
+          ],
+          "size": 119
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d2",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-cancelled",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "d2",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-skipped",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "l1",
+        "ts": "$TIMESTAMP",
+        "reason": "upstream-cancelled",
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "CANCELLED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "CANCELLED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "CANCELLED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 1
+  }
+}

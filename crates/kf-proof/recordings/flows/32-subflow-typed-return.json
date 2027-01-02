@@ -1,0 +1,322 @@
+{
+  "formatVersion": 1,
+  "format": "kf-flow-recording-v1",
+  "id": "32-subflow-typed-return",
+  "category": "subflow",
+  "description": "Callable flow: flow_input_trigger -> template-render -> flow_return",
+  "connections": {
+    "01950000-0000-7000-8000-000000000901": {
+      "vendor": "generic_http",
+      "authType": "NONE",
+      "creds": {}
+    },
+    "01950000-0000-7000-8000-000000000902": {
+      "vendor": "generic_http",
+      "authType": "BEARER",
+      "creds": {
+        "token": "inv-flow-bearer-tok-998877"
+      }
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "in1",
+        "type": "component",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "componentId": "generic.flow_input_trigger",
+          "componentVersion": 1,
+          "__inputs": [
+            {
+              "name": "payload",
+              "type": "OBJECT",
+              "required": true
+            }
+          ],
+          "__outputs": [
+            {
+              "name": "greeting",
+              "type": "STRING",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "tpl",
+        "type": "component",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.template-render",
+          "componentVersion": 3,
+          "template": "Hello, {{name}}!"
+        }
+      },
+      {
+        "id": "ret",
+        "type": "component",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "data": {
+          "componentId": "core.flow_return",
+          "componentVersion": 2,
+          "__fields": [
+            {
+              "name": "greeting",
+              "type": "STRING",
+              "required": true
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "in1",
+        "sourceHandle": "payload",
+        "target": "tpl",
+        "targetHandle": "data"
+      },
+      {
+        "id": "e2",
+        "source": "tpl",
+        "sourceHandle": "rendered",
+        "target": "ret",
+        "targetHandle": "greeting"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "inputs": {
+    "in1": {
+      "payload": {
+        "name": "World"
+      }
+    }
+  },
+  "expected": {
+    "flowRun": {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "maxRetries": 1,
+      "autoRetry": false,
+      "result": {
+        "kind": "FLOW_OUTPUTS",
+        "outputs": {
+          "greeting": "Hello, World!"
+        }
+      },
+      "error": null,
+      "seedOutputs": null
+    },
+    "vertexResults": [
+      {
+        "vertexId": "in1",
+        "componentId": "generic.flow_input_trigger",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "payload": {
+            "name": "World"
+          },
+          "__inputs": [
+            {
+              "name": "payload",
+              "type": "OBJECT",
+              "required": true
+            }
+          ],
+          "__outputs": [
+            {
+              "name": "greeting",
+              "type": "STRING",
+              "required": true
+            }
+          ],
+          "componentVersion": 1
+        },
+        "outputPayload": {
+          "payload": {
+            "name": "World"
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "ret",
+        "componentId": "core.flow_return",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "__fields": [
+            {
+              "name": "greeting",
+              "type": "STRING",
+              "required": true
+            }
+          ],
+          "greeting": "Hello, World!",
+          "componentVersion": 2
+        },
+        "outputPayload": {
+          "kind": "FLOW_OUTPUTS",
+          "outputs": {
+            "greeting": "Hello, World!"
+          }
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      },
+      {
+        "vertexId": "tpl",
+        "componentId": "core.template-render",
+        "componentVersion": null,
+        "status": "BUILT",
+        "loopVertexId": null,
+        "iterationIndex": null,
+        "iterationTotal": null,
+        "loopIterationPath": null,
+        "inputPayload": {
+          "data": {
+            "name": "World"
+          },
+          "template": "Hello, {{name}}!",
+          "componentVersion": 3
+        },
+        "outputPayload": {
+          "rendered": "Hello, World!",
+          "byteLength": 13
+        },
+        "error": null,
+        "skipReason": null,
+        "eventSeq": "$SEQ"
+      }
+    ],
+    "events": [
+      {
+        "type": "run-started",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "in1",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "in1",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "payload"
+          ],
+          "size": 28
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "tpl",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "tpl",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "rendered",
+            "byteLength"
+          ],
+          "size": 44
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-started",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "ret",
+        "ts": "$TIMESTAMP",
+        "category": "terminal"
+      },
+      {
+        "type": "vertex-built",
+        "runId": "$FLOW_RUN_ID",
+        "vertexId": "ret",
+        "ts": "$TIMESTAMP",
+        "outputSummary": {
+          "keys": [
+            "kind",
+            "outputs"
+          ],
+          "size": 62
+        },
+        "category": "terminal"
+      },
+      {
+        "type": "run-finished",
+        "runId": "$FLOW_RUN_ID",
+        "ts": "$TIMESTAMP",
+        "status": "SUCCEEDED",
+        "category": "terminal"
+      }
+    ],
+    "vendorRequests": [],
+    "terminalNotifications": [
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      },
+      {
+        "organizationId": "$ORG_ID",
+        "flowId": "$FLOW_ID",
+        "flowName": null,
+        "status": "SUCCEEDED",
+        "errorType": null,
+        "errorMessage": null,
+        "finishedAt": "$TIMESTAMP",
+        "runFinishedSent": true
+      }
+    ],
+    "vertexPayloadCount": 3
+  }
+}

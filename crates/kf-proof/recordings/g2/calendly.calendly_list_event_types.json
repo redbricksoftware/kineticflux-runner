@@ -1,0 +1,737 @@
+{
+  "formatVersion": 1,
+  "runnerCommit": "805aa6476fa782f0b2e8c1f745a5065b11d1e53b",
+  "group": "g2",
+  "component": "calendly.calendly_list_event_types",
+  "version": 3,
+  "kind": "ACTION",
+  "repeatSafety": "read-only",
+  "cases": [
+    {
+      "name": "ordinary_list",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb2xsZWN0aW9uIjpbeyJ1cmkiOiJodHRwczovL2FwaS5jYWxlbmRseS5jb20vZXZlbnRfdHlwZXMvRVQxIiwibmFtZSI6IkludHJvIiwic2x1ZyI6ImludHJvIiwiZHVyYXRpb24iOjMwLCJhY3RpdmUiOnRydWUsInNjaGVkdWxpbmdfdXJsIjoiaHR0cHM6Ly9jYWxlbmRseS5jb20vYWRhL2ludHJvIn1dLCJwYWdpbmF0aW9uIjp7ImNvdW50IjoxLCJuZXh0X3BhZ2VfdG9rZW4iOm51bGx9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"items\":[{\"uri\":\"https://api.calendly.com/event_types/ET1\",\"name\":\"Intro\",\"slug\":\"intro\",\"duration\":30,\"active\":true,\"scheduling_url\":\"https://calendly.com/ada/intro\"}],\"count\":1,\"nextPageToken\":null}"
+      }
+    },
+    {
+      "name": "ordinary_all_optionals",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10,\"pageToken\":\"cur_2\"}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb2xsZWN0aW9uIjpbeyJ1cmkiOiJodHRwczovL2FwaS5jYWxlbmRseS5jb20vZXZlbnRfdHlwZXMvRVQxIiwibmFtZSI6IkludHJvIiwic2x1ZyI6ImludHJvIiwiZHVyYXRpb24iOjMwLCJhY3RpdmUiOnRydWUsInNjaGVkdWxpbmdfdXJsIjoiaHR0cHM6Ly9jYWxlbmRseS5jb20vYWRhL2ludHJvIn1dLCJwYWdpbmF0aW9uIjp7ImNvdW50IjoxLCJuZXh0X3BhZ2VfdG9rZW4iOm51bGx9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true&page_token=cur_2",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"items\":[{\"uri\":\"https://api.calendly.com/event_types/ET1\",\"name\":\"Intro\",\"slug\":\"intro\",\"duration\":30,\"active\":true,\"scheduling_url\":\"https://calendly.com/ada/intro\"}],\"count\":1,\"nextPageToken\":null}"
+      }
+    },
+    {
+      "name": "ordinary_special_text",
+      "kind": "ordinary",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"Café 🚀 \\\"a&b/c%20\\\"\\nline2\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJjb2xsZWN0aW9uIjpbeyJ1cmkiOiJodHRwczovL2FwaS5jYWxlbmRseS5jb20vZXZlbnRfdHlwZXMvRVQxIiwibmFtZSI6IkludHJvIiwic2x1ZyI6ImludHJvIiwiZHVyYXRpb24iOjMwLCJhY3RpdmUiOnRydWUsInNjaGVkdWxpbmdfdXJsIjoiaHR0cHM6Ly9jYWxlbmRseS5jb20vYWRhL2ludHJvIn1dLCJwYWdpbmF0aW9uIjp7ImNvdW50IjoxLCJuZXh0X3BhZ2VfdG9rZW4iOm51bGx9fQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=Caf%C3%A9+%F0%9F%9A%80+%22a%26b%2Fc%2520%22%0Aline2&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "ok",
+        "output": "{\"items\":[{\"uri\":\"https://api.calendly.com/event_types/ET1\",\"name\":\"Intro\",\"slug\":\"intro\",\"duration\":30,\"active\":true,\"scheduling_url\":\"https://calendly.com/ada/intro\"}],\"count\":1,\"nextPageToken\":null}"
+      }
+    },
+    {
+      "name": "odd_missing_userUri",
+      "kind": "odd input",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "EngineValidationError",
+          "code": "ENGINE_VALIDATION_FAILED",
+          "message": "Validation failed at vertex 'v1' (input): userUri: Invalid input: expected string, received undefined",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": [
+            "userUri"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor_err_401",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 401,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlVuYXV0aG9yaXplZCIsIm1lc3NhZ2UiOiJJbnZhbGlkIGNyZWRlbnRpYWxzIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "http_401: Invalid credentials",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_numeric",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "3"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "http_429: Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_429_date",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 429,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "retry-after",
+              "Thu, 01 Jan 2026 00:00:05 GMT"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IlJhdGUgbGltaXQgZXhjZWVkZWQiLCJtZXNzYWdlIjoiVG9vIG1hbnkgcmVxdWVzdHMifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_RATE_LIMITED",
+          "message": "http_429: Too many requests",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "vendor_err_500",
+      "kind": "vendor error",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 500,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJlcnJvciI6IkludGVybmFsIFNlcnZlciBFcnJvciIsIm1lc3NhZ2UiOiJCb29tIn0="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "http_500: Boom",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_nothing",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of Calendly could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_html",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "text/html"
+            ]
+          ],
+          "bodyBase64": "PGh0bWw+PGJvZHk+RG93biBmb3IgbWFpbnRlbmFuY2U8L2JvZHk+PC9odG1sPg=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_API_ERROR",
+          "message": "The answer of Calendly could not be read: it is not what Calendly documents. Something between the runner and Calendly may have answered instead.",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_empty_obj",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "e30="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "TypeError",
+          "code": null,
+          "message": "Cannot read properties of undefined (reading 'length')",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_other",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 200,
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": "eyJtYWludGVuYW5jZSI6dHJ1ZSwibm90ZSI6IngifQ=="
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "TypeError",
+          "code": null,
+          "message": "Cannot read properties of undefined (reading 'length')",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "unreadable_no_content",
+      "kind": "unreadable answer",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "API_KEY",
+        "creds": {
+          "apiKey": "calendly_invented"
+        }
+      },
+      "preparedAnswers": [
+        {
+          "status": 204,
+          "headers": [],
+          "bodyBase64": ""
+        }
+      ],
+      "volatile": [],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.calendly.com/event_types?user=https%3A%2F%2Fapi.calendly.com%2Fusers%2FU1&count=10&active=true",
+          "headers": [
+            [
+              "accept",
+              "application/json"
+            ],
+            [
+              "authorization",
+              "Bearer calendly_invented"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "bodyBase64": ""
+        }
+      ],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_NETWORK_ERROR",
+          "message": "The answer of Calendly could not be read: it is empty.",
+          "retryable": true,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_missing_connection",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "missing": true
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "Error",
+          "code": null,
+          "message": "Connector instance not found: 11111111-1111-4111-8111-111111111111",
+          "retryable": null,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    },
+    {
+      "name": "signin_wrong_authtype",
+      "kind": "sign-in",
+      "inputs": "{\"connectorInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"userUri\":\"https://api.calendly.com/users/U1\",\"active\":true,\"count\":10}",
+      "connection": {
+        "authType": "WRONG_AUTH_TYPE",
+        "creds": {}
+      },
+      "preparedAnswers": [],
+      "volatile": [],
+      "requests": [],
+      "outcome": {
+        "status": "error",
+        "error": {
+          "type": "ConnectorError",
+          "code": "CONNECTOR_AUTH_FAILED",
+          "message": "Expected authType API_KEY, but connector instance resolved to WRONG_AUTH_TYPE",
+          "retryable": false,
+          "retryAfterMs": null,
+          "zodFirstPath": null
+        }
+      }
+    }
+  ]
+}

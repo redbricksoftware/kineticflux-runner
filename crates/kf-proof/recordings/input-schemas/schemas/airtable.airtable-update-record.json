@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "componentId": "airtable.airtable-update-record",
+  "vendor": "airtable",
+  "componentName": "airtable-update-record",
+  "version": 2,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "baseId",
+      "tableIdOrName",
+      "recordId",
+      "fields",
+      "typecast"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "baseId": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^app[a-zA-Z0-9]{14,17}$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "baseId must match ^app[a-zA-Z0-9]{14,17}$ (e.g. appXXXXXXXXXXXXXX)"
+        }
+      },
+      "tableIdOrName": {
+        "kind": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters",
+          "maxLength": "Too big: expected string to have <=255 characters"
+        }
+      },
+      "recordId": {
+        "kind": "string",
+        "format": "regex",
+        "pattern": {
+          "source": "^rec[a-zA-Z0-9]{14,17}$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "recordId must match ^rec[a-zA-Z0-9]{14,17}$ (e.g. recXXXXXXXXXXXXXX)"
+        }
+      },
+      "fields": {
+        "kind": "record",
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "unknown"
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "typecast": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

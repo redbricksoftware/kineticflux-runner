@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "componentId": "campaign-monitor.campaign_monitor_create_subscriber",
+  "vendor": "campaign-monitor",
+  "componentName": "campaign_monitor_create_subscriber",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "listId",
+      "emailAddress",
+      "name",
+      "consentToTrack"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "listId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "emailAddress": {
+        "kind": "string",
+        "format": "email",
+        "pattern": {
+          "source": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+          "flags": ""
+        },
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "format": "Invalid email address"
+        }
+      },
+      "name": {
+        "kind": "string",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>"
+        }
+      },
+      "consentToTrack": {
+        "kind": "enum",
+        "values": [
+          "Yes",
+          "No",
+          "Unchanged"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"Yes\"|\"No\"|\"Unchanged\"",
+          "type": "Choose Consent To Track: Yes, No or Unchanged."
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

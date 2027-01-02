@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "componentId": "core.template-render",
+  "vendor": "core",
+  "componentName": "template-render",
+  "version": 3,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "template",
+      "data",
+      "strictMode",
+      "helpers",
+      "partials"
+    ],
+    "fields": {
+      "template": {
+        "kind": "string",
+        "maxLength": 524288,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "maxLength": "Template must be ≤ 512 KB"
+        }
+      },
+      "data": {
+        "kind": "unknown"
+      },
+      "strictMode": {
+        "kind": "boolean",
+        "optional": true,
+        "hasDefault": true,
+        "defaultValue": false,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "helpers": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      },
+      "partials": {
+        "kind": "record",
+        "optional": true,
+        "key": {
+          "kind": "string",
+          "errors": {
+            "type": "Invalid input: expected string, received <type>"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "maxLength": 524288,
+          "errors": {
+            "type": "Invalid input: expected string, received <type>",
+            "maxLength": "Each partial body must be ≤ 512 KB"
+          }
+        },
+        "errors": {
+          "type": "Invalid input: expected record, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": [
+    {
+      "kind": "refine",
+      "path": "data",
+      "canonical": "(v) => v === null || v === undefined || typeof v === 'object'",
+      "message": "Data must be an object, whose keys are the variables of the template, or a list",
+      "source": "src/components/template-render/template-render.component.ts:24"
+    }
+  ]
+}

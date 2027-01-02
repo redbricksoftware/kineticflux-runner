@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "componentId": "rabbitmq.rabbitmq-assert-exchange",
+  "vendor": "rabbitmq",
+  "componentName": "rabbitmq-assert-exchange",
+  "version": 1,
+  "kind": "ACTION",
+  "schema": {
+    "kind": "object",
+    "unknownFields": "strip",
+    "fieldOrder": [
+      "connectorInstanceId",
+      "exchange",
+      "type",
+      "durable",
+      "autoDelete"
+    ],
+    "fields": {
+      "connectorInstanceId": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "exchange": {
+        "kind": "string",
+        "minLength": 1,
+        "errors": {
+          "type": "Invalid input: expected string, received <type>",
+          "minLength": "Too small: expected string to have >=1 characters"
+        }
+      },
+      "type": {
+        "kind": "enum",
+        "values": [
+          "direct",
+          "fanout",
+          "topic",
+          "headers"
+        ],
+        "errors": {
+          "enum": "Invalid option: expected one of \"direct\"|\"fanout\"|\"topic\"|\"headers\""
+        }
+      },
+      "durable": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      },
+      "autoDelete": {
+        "kind": "boolean",
+        "optional": true,
+        "errors": {
+          "type": "Invalid input: expected boolean, received <type>"
+        }
+      }
+    },
+    "errors": {
+      "type": "Invalid input: expected object, received <type>"
+    }
+  },
+  "byHand": []
+}

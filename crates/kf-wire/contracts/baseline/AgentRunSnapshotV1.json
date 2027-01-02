@@ -1,0 +1,134 @@
+{
+  "$id": "https://kineticflux.local/contracts/v1/AgentRunSnapshotV1.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "actorContext": {
+      "properties": {
+        "organizationId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "userId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "organizationId"
+      ],
+      "type": "object"
+    },
+    "flow": {
+      "properties": {
+        "data": {},
+        "flowId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "flowRun": {
+      "properties": {
+        "attempt": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flowId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "flowRunId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "inputs": {},
+        "maxRetries": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "organizationId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "parentFlowRunId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seedOutputs": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "propertyNames": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeoutSeconds": {
+          "anyOf": [
+            {
+              "maximum": 2147483,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "limits": {
+      "properties": {
+        "schemaValidateTimeoutMs": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "flow",
+    "flowRun",
+    "actorContext"
+  ],
+  "title": "AgentRunSnapshotV1",
+  "type": "object"
+}
