@@ -2,7 +2,7 @@
 //! spans of this worker are compared with those of the built Node runner.
 //!
 //! The tests with flows need `KF_TEST_PG_ADMIN_URL`, `KF_TEST_PG_WORKER_URL` and `KF_TEST_REDIS_URL`,
-//! and all that say "node" a built `~/dev/kineticflux/runner`.
+//! and all that say "node" the built Node runner in `KF_NODE_RUNNER_DIST`.
 
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader};
@@ -234,7 +234,7 @@ struct Program {
 }
 
 fn node(mode: &str) -> Command {
-    let dist = format!("{}/dev/kineticflux/runner/dist", std::env::var("HOME").unwrap());
+    let dist = std::env::var("KF_NODE_RUNNER_DIST").expect("KF_NODE_RUNNER_DIST");
     // Our stand-ins are on 127.0.0.1, where a step may not go.
     let hook = r#"import{registerHooks}from"node:module";registerHooks({load(u,c,n){const r=n(u,c);return u.endsWith("/network/isBlockedIp.js")?{...r,source:String(r.source).replace("isBlockedIp(addressLiteral) {","isBlockedIp(addressLiteral) { if (addressLiteral.startsWith('127.')) return false;")}:r}})"#;
     let mut command = Command::new("node");

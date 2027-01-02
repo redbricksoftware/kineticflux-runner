@@ -729,20 +729,15 @@ fn spawn_mock_ldaps(expected_pw: &'static str) -> (u16, Vec<u8>, tokio::task::Jo
     std::fs::create_dir_all(&tmp).unwrap();
     let key_pem = tmp.join("srv.key");
     let cert_pem = tmp.join("srv.pem");
-    let ok = std::process::Command::new("openssl")
-        .args([
-            "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-            "-keyout", key_pem.to_str().unwrap(),
-            "-out", cert_pem.to_str().unwrap(),
-            "-days", "2", "-subj", "/CN=localhost",
-            "-addext", "subjectAltName=DNS:localhost,IP:127.0.0.1",
-        ])
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
-        .status()
-        .expect("openssl req")
-        .success();
-    assert!(ok, "openssl self-signed cert failed");
+    // In two steps: `req -x509` makes an authority on some systems, and a plain certificate on others.
+    std::fs::write(tmp.join("names"), "subjectAltName=DNS:localhost,IP:127.0.0.1\n").unwrap();
+    for args in [
+        "req -newkey rsa:2048 -nodes -keyout srv.key -out srv.csr -subj /CN=localhost",
+        "x509 -req -in srv.csr -signkey srv.key -out srv.pem -days 2 -extfile names",
+    ] {
+        let made = std::process::Command::new("openssl").args(args.split(' ')).current_dir(&tmp).output().expect("openssl");
+        assert!(made.status.success(), "{}", String::from_utf8_lossy(&made.stderr));
+    }
     let cert_der = rustls::pki_types::CertificateDer::from_pem_file(&cert_pem)
         .unwrap()
         .to_vec();
