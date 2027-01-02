@@ -265,7 +265,7 @@ const SCENARIOS = {
     result.register = await typed(['register', '--agent-id', AGENT, '--cloud-url', cloudUrl, '--registration-token-file', file], { AGENT_REGISTRATION_TOKEN: 'other' });
     result.modes = [mode(join(home, '.runner-agent')), mode(place)];
     result.credentials = JSON.parse(readFileSync(place, 'utf8'));
-    result.fileText = readFileSync(place, 'utf8').replace(/"registeredAt": ".*"/, '"registeredAt": ""').replaceAll(String(port), 'PORT');
+    result.fileText = readFileSync(place, 'utf8').replace(/"registeredAt": ".*"/, '"registeredAt": ""').replaceAll(`:${port}`, ':PORT');
     result.noCode = await typed(['enrol']);
     for (const [name, given] of Object.entries({ old: [404, {}], wrong: [400, {}], used: [409, {}], broken: [500, {}], refused: [401, {}], other: [200, { keyFingerprint: 'SHA256:x' }] })) {
       enrolAnswer = given;
@@ -400,5 +400,5 @@ try {
 } finally {
   rmSync(home, { recursive: true, force: true });
 }
-const played = JSON.stringify({ requests, problems, result }).replaceAll(String(port), 'PORT').replaceAll(home, 'HOME');
+const played = JSON.stringify({ requests, problems, result }).replaceAll(`:${port}`, ':PORT').replaceAll(home, 'HOME');
 process.stdout.write(`${played}\n`, () => process.exit(0));
