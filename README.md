@@ -157,7 +157,6 @@ Settings of Node itself (`NODE_OPTIONS`, `UV_THREADPOOL_SIZE`), `SCHEMA_VALIDATE
 - **Databricks** works with SQL warehouses only, not with clusters.
 - **Kafka** must be version 3.9 or later, or Redpanda. The library for it is young.
 - **Old servers:** TLS before 1.2, and very old ciphers and key types, are refused.
-- **Self-signed certificates:** a server certificate that is also its own authority, as `openssl req -x509` makes by default, is refused even when it is trusted in `NODE_EXTRA_CA_CERTS`. Trust an authority, and sign the certificate of the server with it.
 - **On-Prem Agent:** it is delivered as a program and a container, not by `npx`.
 - **Windows** is not supported.
 

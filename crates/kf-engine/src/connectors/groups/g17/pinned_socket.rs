@@ -15,12 +15,13 @@ use std::time::Duration;
 use base64::engine::general_purpose::STANDARD as B64_STD;
 use base64::Engine as _;
 use rustls::pki_types::{CertificateDer, ServerName};
-use rustls::{ClientConfig, RootCertStore};
+use rustls::ClientConfig;
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::net::{lookup_host, TcpStream};
 use tokio::sync::watch;
 use tokio_rustls::TlsConnector;
 
+use crate::tls_trust::Trust;
 use crate::connectors::helpers::ConnectorError;
 use crate::connectors::registry::ConnectorContext;
 use crate::http_guard::is_blocked_ip;
@@ -77,22 +78,18 @@ pub fn parse_pem_certs(vendor: &str, pem: &str) -> Result<Vec<CertificateDer<'st
 /// When `ca_cert` is `Some(pem)`, trust ONLY those certificates (Job 16(a), matching
 /// Node's `tls: { ca: [caCert] }` which replaces the default root store).
 pub fn build_tls_config(vendor: &str, ca_cert: Option<&str>) -> Result<Arc<ClientConfig>, ConnectorError> {
-    let mut root_store = RootCertStore::empty();
-    if let Some(pem) = ca_cert {
+    let trust = if let Some(pem) = ca_cert {
+        let mut trust = Trust::none();
         for der in parse_pem_certs(vendor, pem)? {
-            root_store
+            trust
                 .add(der)
                 .map_err(|e| ConnectorError::plain("", vendor, format!("caCert: invalid certificate: {e}")))?;
         }
+        trust
     } else {
-        root_store.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-    }
-    let cfg = ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
-        .with_safe_default_protocol_versions()
-        .expect("TLS protocol versions")
-        .with_root_certificates(root_store)
-        .with_no_client_auth();
-    Ok(Arc::new(cfg))
+        Trust::usual()
+    };
+    Ok(Arc::new(trust.into_builder().with_no_client_auth()))
 }
 
 /// Build a TLS `ServerName`, stripping surrounding brackets from IPv6 literals (`[::1]`).

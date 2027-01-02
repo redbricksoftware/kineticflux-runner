@@ -29,6 +29,7 @@ pub mod schema_validate;
 pub mod smtp_address;
 pub mod telemetry;
 pub mod template;
+pub mod tls_trust;
 pub mod triggers;
 pub mod unreadable_answer;
 pub mod value_rules;

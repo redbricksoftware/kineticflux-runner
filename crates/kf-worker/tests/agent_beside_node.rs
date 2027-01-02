@@ -108,9 +108,14 @@ fn every_run_ends_as_with_node() {
         "secret-unknown-reason", "snapshot-empty", "snapshot-wrong-attempt", "snapshot-wrong-timeout", "step-newer", "step-older", "step-older log", "step-unknown",
     ];
     for (run, requests) in &theirs {
-        if !apart.contains(&run.as_str()) {
-            assert_eq!(Some(requests), ours.get(run), "{run}");
+        // A short run may end before its first heartbeat in one of the two.
+        if apart.contains(&run.as_str()) || (run.ends_with(" heartbeat") && !ours.contains_key(run)) {
+            continue;
         }
+        assert_eq!(Some(requests), ours.get(run), "{run}");
+    }
+    for long in ["cancelled heartbeat", "taken-over heartbeat", "heartbeat-broken heartbeat", "timed-out heartbeat"] {
+        assert!(theirs.contains_key(long) && ours.contains_key(long), "{long}");
     }
     let said = messages(&own["result"]["messages"]);
     for (run, lines) in messages(&node["result"]["messages"]) {

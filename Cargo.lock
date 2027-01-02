@@ -2303,6 +2303,7 @@ dependencies = [
  "wasmtime",
  "wasmtime-wasi",
  "webpki-roots 1.0.12",
+ "x509-cert",
  "zstd 0.13.6",
 ]
 

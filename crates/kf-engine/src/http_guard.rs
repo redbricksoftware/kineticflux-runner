@@ -10,12 +10,13 @@ use hyper::header::{HeaderName, HeaderValue};
 use hyper::{Method, Request, StatusCode};
 use hyper_util::rt::TokioIo;
 use rustls::pki_types::{CertificateDer, ServerName};
-use rustls::{ClientConfig, RootCertStore};
+use rustls::ClientConfig;
 use thiserror::Error;
 use tokio::net::{lookup_host, TcpStream};
 use tokio_rustls::TlsConnector;
 use url::Url;
 
+use crate::tls_trust::Trust;
 use crate::telemetry;
 
 use crate::memory_budget::{MemoryBudget, MemoryBudgetError, MemoryLease, DEFAULT_BUDGET_WAIT_TIMEOUT};
@@ -705,7 +706,7 @@ fn drop_content_headers(headers: &mut HashMap<String, String>) {
 
 /// Append one or more extra CA certificates (PEM bundle or single DER cert) to `root_store`.
 pub fn add_extra_ca_certs(
-    root_store: &mut RootCertStore,
+    trust: &mut Trust,
     extra_ca: &[u8],
 ) -> Result<(), String> {
     use rustls::pki_types::pem::PemObject;
@@ -713,7 +714,7 @@ pub fn add_extra_ca_certs(
         let mut count = 0usize;
         for item in CertificateDer::pem_slice_iter(extra_ca) {
             let cert = item.map_err(|e| format!("invalid PEM certificate: {e}"))?;
-            root_store
+            trust
                 .add(cert)
                 .map_err(|e| format!("invalid CA cert: {e}"))?;
             count += 1;
@@ -722,7 +723,7 @@ pub fn add_extra_ca_certs(
             return Err("PEM bundle contained no certificates".to_string());
         }
     } else {
-        root_store
+        trust
             .add(CertificateDer::from(extra_ca.to_vec()))
             .map_err(|e| format!("invalid CA cert: {e}"))?;
     }
@@ -735,15 +736,11 @@ pub fn build_tls_config(extra_ca_der: Option<&[u8]>) -> Result<Arc<ClientConfig>
 }
 
 fn tls_config_with(extra_ca_der: Option<&[u8]>, identity: Option<&crate::client_identity::ClientIdentity>) -> Result<Arc<ClientConfig>, HttpGuardError> {
-    let mut root_store = RootCertStore::empty();
-    root_store.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+    let mut trust = Trust::usual();
     if let Some(der) = extra_ca_der {
-        add_extra_ca_certs(&mut root_store, der).map_err(HttpGuardError::Transport)?;
+        add_extra_ca_certs(&mut trust, der).map_err(HttpGuardError::Transport)?;
     }
-    let builder = ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
-        .with_safe_default_protocol_versions()
-        .expect("TLS protocol versions")
-        .with_root_certificates(root_store);
+    let builder = trust.into_builder();
     Ok(Arc::new(match identity {
         Some(identity) => identity.add_to(builder).map_err(HttpGuardError::Transport)?,
         None => builder.with_no_client_auth(),
