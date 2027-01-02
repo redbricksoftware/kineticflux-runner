@@ -810,6 +810,50 @@ async fn a_start_without_the_rights_says_which_role_is_missing() {
     assert_eq!((state(&db, lost).await, plain.count("reaper_starting")), (("RUNNING".to_string(), 1), 0));
 }
 
+/// What `GET /healthz` answers on this port of this machine.
+async fn health(port: &str) -> String {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let mut stream = TcpStream::connect(format!("127.0.0.1:{port}")).await.unwrap();
+    stream.write_all(b"GET /healthz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").await.unwrap();
+    let mut answer = String::new();
+    stream.read_to_string(&mut answer).await.unwrap();
+    answer.lines().next().unwrap_or_default().to_string()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn everything_in_one_process() {
+    let _turn = my_turn();
+    let db = admin().await;
+    let svc = Svc::start().await;
+    let free = || std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port().to_string();
+    let (probe, triggers) = (free(), free());
+    let secret = "one-process-token-0123456789abcdef";
+    let setup = || Setup::new(&svc).set("PROBE_PORT", &probe).set("TRIGGERS_PORT", &triggers).set("TRIGGERS_INTERNAL_TOKEN", secret);
+    let all = ["worker", "--with-reaper", "--with-probe", "--with-triggers"];
+
+    // A part that cannot start stops the process before it takes a run.
+    let mut without = setup().rust("kf_t_both", &all);
+    assert_eq!(without.ends(20).await.0, 1);
+    assert!(without.text().contains("PROBE_INTERNAL_TOKEN") && without.count("worker_started") == 0, "{}", without.text());
+
+    let mut one = setup().set("PROBE_INTERNAL_TOKEN", secret).rust("kf_t_both", &all).up("worker_started").await;
+    for port in [&probe, &triggers] {
+        assert!(health(port).await.contains("200"), "{}", one.text());
+    }
+    let lost = lost_run(&db, "lost", "").await;
+    until_state(&db, lost, "QUEUED", 2, 5).await;
+    one.signal("-TERM");
+    let (code, _) = one.ends(20).await;
+    assert_eq!((code, one.count("triggers ws server stopped")), (0, 1), "{}", one.text());
+
+    // The settings do the same as the options.
+    let by_setting = setup().set("PROBE_INTERNAL_TOKEN", secret).set("WORKER_WITH_PROBE", "1").set("WORKER_WITH_TRIGGERS", "true").rust("kf_t_runner", &[]);
+    let _by_setting = by_setting.up("worker_started").await;
+    for port in [&probe, &triggers] {
+        assert!(health(port).await.contains("200"));
+    }
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn orderly_ends() {
     let _turn = my_turn();

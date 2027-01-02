@@ -105,6 +105,9 @@ pub struct WorkerConfig {
     pub pg_ssl_mode: Option<String>,
     /// This worker does the work of the reaper, too.
     pub with_reaper: bool,
+    /// Also serve what `probe` and `triggers` serve.
+    pub with_probe: bool,
+    pub with_triggers: bool,
     pub reaper: ReaperSettings,
 }
 
@@ -219,6 +222,32 @@ pub fn is_deployed_env() -> bool {
 /// call, so plaintext HTTP would expose it to network eavesdropping in ANY
 /// environment — not just production. (audit: runner-runtime-findings.md MEDIUM-5)
 pub fn assert_safe_svc_internal_url(url: &str) -> Result<(), ConfigError> {
+    assert_safe_svc_internal_url_with(url, |name| env::var(name).ok())
+}
+
+/// `INTERNAL_HTTP_HOSTS`: the services of a private container network that may be called over plain http, separated by
+/// commas, as in svc. Names without a dot only, as containers have: no address of another network and no public name
+/// can get in by mistake.
+fn internal_http_hosts(lookup: impl Fn(&str) -> Option<String>) -> Result<Vec<String>, ConfigError> {
+    let text = lookup("INTERNAL_HTTP_HOSTS").unwrap_or_default().to_ascii_lowercase();
+    let names: Vec<String> = text.split(',').map(str::trim).filter(|name| !name.is_empty()).map(str::to_string).collect();
+    let is_container = |name: &String| {
+        let inside = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
+        let edge = |c: Option<char>| c.is_some_and(|c| c.is_ascii_alphanumeric());
+        // `2130706433` and `0x7f000001` are ways to write an IP address.
+        let number = name.bytes().all(|b| b.is_ascii_digit()) || name.strip_prefix("0x").is_some_and(|rest| rest.bytes().all(|b| b.is_ascii_hexdigit()));
+        name.chars().all(inside) && edge(name.chars().next()) && edge(name.chars().last()) && !number
+    };
+    match names.iter().find(|name| !is_container(name)) {
+        Some(name) => Err(ConfigError::UnsafeConfig(format!(
+            "INTERNAL_HTTP_HOSTS takes names of containers, such as svc, and \"{name}\" is none. Use https:// for everything else."
+        ))),
+        None => Ok(names),
+    }
+}
+
+fn assert_safe_svc_internal_url_with(url: &str, lookup: impl Fn(&str) -> Option<String>) -> Result<(), ConfigError> {
+    let containers = internal_http_hosts(lookup)?;
     let parsed = Url::parse(url).map_err(|_| {
         ConfigError::UnsafeConfig(format!(
             "Refusing to boot: SVC_INTERNAL_URL is not a valid URL ({url})."
@@ -230,12 +259,13 @@ pub fn assert_safe_svc_internal_url(url: &str) -> Result<(), ConfigError> {
     let host = parsed.host_str().unwrap_or("").to_ascii_lowercase();
     let is_loopback =
         host == "localhost" || host == "127.0.0.1" || host == "::1" || host == "[::1]";
-    if parsed.scheme() == "http" && is_loopback {
+    if parsed.scheme() == "http" && (is_loopback || containers.contains(&host)) {
         return Ok(());
     }
     Err(ConfigError::UnsafeConfig(format!(
         "Refusing to boot: SVC_INTERNAL_URL is HTTP to a non-loopback host ({url}). \
-         The SVC_INTERNAL_TOKEN would be transmitted in plaintext. Use an https:// URL; behind a service mesh, too."
+         The SVC_INTERNAL_TOKEN would be transmitted in plaintext. Use an https:// URL; behind a service mesh, too. \
+         For a container in the same private network, name it in INTERNAL_HTTP_HOSTS."
     )))
 }
 
@@ -254,7 +284,7 @@ pub fn assert_svc_internal_config_with(
     let svc_url = lookup("SVC_INTERNAL_URL").filter(|s| !s.trim().is_empty());
     let svc_token = lookup("SVC_INTERNAL_TOKEN").filter(|s| !s.trim().is_empty());
     if let Some(ref u) = svc_url {
-        assert_safe_svc_internal_url(u)?;
+        assert_safe_svc_internal_url_with(u, &lookup)?;
     }
     if is_deployed {
         if svc_token.is_none() {
@@ -340,7 +370,7 @@ impl WorkerConfig {
 
         let svc_internal_url = lookup("SVC_INTERNAL_URL").filter(|s| !s.trim().is_empty());
         if let Some(ref u) = svc_internal_url {
-            assert_safe_svc_internal_url(u)?;
+            assert_safe_svc_internal_url_with(u, &lookup)?;
         }
         let svc_internal_token = lookup("SVC_INTERNAL_TOKEN").filter(|s| !s.trim().is_empty());
 
@@ -577,6 +607,8 @@ impl WorkerConfig {
             node_extra_ca_certs: lookup("NODE_EXTRA_CA_CERTS").map(|path| path.trim().to_string()).filter(|path| !path.is_empty()),
             pg_ssl_mode,
             with_reaper: read_switch_with("WORKER_WITH_REAPER", &lookup)?,
+            with_probe: read_switch_with("WORKER_WITH_PROBE", &lookup)?,
+            with_triggers: read_switch_with("WORKER_WITH_TRIGGERS", &lookup)?,
             reaper,
         })
     }
@@ -622,13 +654,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn plain_http_only_to_this_machine_and_to_named_containers() {
+        let check = |url: &str, hosts: Option<&str>| assert_safe_svc_internal_url_with(url, |_| hosts.map(str::to_string)).map_err(|e| e.to_string());
+        assert!(check("http://svc:3000", None).unwrap_err().contains("INTERNAL_HTTP_HOSTS"));
+        assert_eq!(check("http://svc:3000", Some(" web, SVC ,")), Ok(()));
+        assert_eq!(check("http://localhost:3000", Some("")), Ok(()));
+        for other in ["http://svc.example.com", "http://svc2:3000", "http://10.0.0.1", "ftp://svc"] {
+            assert!(check(other, Some("svc")).is_err(), "{other}");
+        }
+        for no_container in ["svc.example.com", "10.0.0.1", "2130706433", "0x7f000001", "*", "svc:3000", "-svc", "svc,a b"] {
+            assert!(check("https://svc.example.com", Some(no_container)).unwrap_err().contains("names of containers"), "{no_container}");
+        }
+    }
+
+    #[test]
     fn settings_of_the_reaper() {
         let with = |name: &'static str, value: &'static str| WorkerConfig::from_lookup(move |asked| match asked {
             "REDIS_URL" => Some("redis://127.0.0.1:1".to_string()),
             _ => (asked == name).then(|| value.to_string()),
         });
         let config = with("", "").unwrap();
-        assert!(!config.with_reaper);
+        assert!(!config.with_reaper && !config.with_probe && !config.with_triggers);
         assert_eq!(config.reaper, ReaperSettings { interval_s: 60, stale_after_s: 60, unserviceable_after_s: 120, health_key_prefix: "kf:health:reaper".into() });
         assert_eq!(with("WORKER_REAPER_STALE_AFTER_S", "90").unwrap().reaper.stale_after_s, 90);
         for (text, on) in [("true", true), ("1", true), (" TRUE ", true), ("false", false), ("0", false), ("", false)] {

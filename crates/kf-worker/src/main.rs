@@ -37,6 +37,12 @@ enum Commands {
         /// WORKER_WITH_REAPER env). The database user then needs both roles, kf_runner and kf_reaper.
         #[arg(long)]
         with_reaper: bool,
+        /// Test connections for svc, too, as `probe` does (falls back to WORKER_WITH_PROBE env).
+        #[arg(long)]
+        with_probe: bool,
+        /// Listen to queues for svc, too, as `triggers` does (falls back to WORKER_WITH_TRIGGERS env).
+        #[arg(long)]
+        with_triggers: bool,
         /// The priority tiers whose runs it takes, separated by commas (falls back to WORKER_TIERS env, default all).
         #[arg(short, long)]
         tiers: Option<String>,
@@ -125,13 +131,18 @@ async fn main() {
         _ => {}
     }
 
-    let (with_reaper, tiers, concurrency) = match cli.command {
-        Some(Commands::Worker { with_reaper, ref tiers, ref concurrency }) => (with_reaper.then(|| "true".to_string()), tiers.clone(), concurrency.clone()),
+    let on = |flag: bool| flag.then(|| "true".to_string());
+    let (with_reaper, with_probe, with_triggers, tiers, concurrency) = match cli.command {
+        Some(Commands::Worker { with_reaper, with_probe, with_triggers, ref tiers, ref concurrency }) => {
+            (on(with_reaper), on(with_probe), on(with_triggers), tiers.clone(), concurrency.clone())
+        }
         _ => Default::default(),
     };
     let loaded = WorkerConfig::from_lookup(|name| {
         let option = match name {
             "WORKER_WITH_REAPER" => &with_reaper,
+            "WORKER_WITH_PROBE" => &with_probe,
+            "WORKER_WITH_TRIGGERS" => &with_triggers,
             "WORKER_TIERS" => &tiers,
             "WORKER_CONCURRENCY" => &concurrency,
             _ => &None,
@@ -189,6 +200,18 @@ async fn main() {
             std::process::exit(1);
         }
     };
+    // Before the worker takes runs: a wrong setting of these must not end a process that is already at work.
+    let (with_probe, with_triggers) = (cfg.with_probe, cfg.with_triggers);
+    let mut probe = None;
+    if with_probe {
+        let options = ProbeServerOptions { log: Some(log.clone()), ..Default::default() };
+        probe = Some(start_probe_server(options).await.unwrap_or_else(|err| boot_failed(&log, "probe_boot_failed", &err)));
+    }
+    let mut triggers = None;
+    if with_triggers {
+        let options = TriggersServerOptions { log: Some(log.clone()), ..Default::default() };
+        triggers = Some(start_triggers_server(options).await.unwrap_or_else(|err| boot_failed(&log, "triggers_boot_failed", &err)));
+    }
     let mut runtime = match WorkerRuntime::start(cfg, run_source, log.clone()).await {
         Ok(r) => r,
         Err(err) => {
@@ -201,7 +224,21 @@ async fn main() {
     log.info("signal_received", json!({ "signal": signals.next().await }));
     let stopping_since = Instant::now();
     let (hurry_rx, signal_watcher) = signals.watch_hurry(log.clone());
-    let complete = runtime.shutdown_with_hurry(hurry_rx).await;
+    let others = async {
+        let probe = async {
+            if let Some(probe) = probe.as_mut() {
+                probe.stop().await;
+            }
+        };
+        let triggers = async {
+            if let Some(triggers) = triggers {
+                triggers.stop().await;
+            }
+        };
+        tokio::join!(probe, triggers)
+    };
+    // The runs decide how long the stop takes, and whether it was complete.
+    let (complete, _) = tokio::join!(runtime.shutdown_with_hurry(hurry_rx), tokio::time::timeout(time_to_stop, others));
     if let Some(telemetry) = telemetry {
         // Whoever stops us ends the process after this time. Half a second is in the reserve of a stop.
         let left = time_to_stop.saturating_sub(stopping_since.elapsed());

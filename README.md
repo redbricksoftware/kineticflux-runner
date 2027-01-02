@@ -41,6 +41,7 @@ One program and one image for all modes. The mode is the first argument.
 | `kf-worker worker` (or nothing) | Executes runs. Start as many as you like | database, Redis, `svc` |
 | `kf-worker reaper` | Repeats or ends the runs of workers that were lost. **Every installation needs one** | database, Redis |
 | `kf-worker worker --with-reaper` | Both in one process, for a small installation. Same as `WORKER_WITH_REAPER=true`; off by default | as both |
+| `kf-worker worker --with-reaper --with-probe --with-triggers` | Everything in one process, for one company on one machine | as all of them |
 | `kf-worker probe` | Does the "Test connection" of an account for `svc` | the way out to the vendors only |
 | `kf-worker triggers` | Listens to queues (SQS, Pub/Sub, Kafka) for `svc` | the way out to the vendors only |
 | `kf-worker agent register`, `enrol`, `run` | On-Prem Agent: executes runs inside your own network | `svc`, over HTTPS |
@@ -48,7 +49,7 @@ One program and one image for all modes. The mode is the first argument.
 
 `kf-worker <mode> --help` shows the options. `kf-worker --check-config` checks the settings of the worker and ends.
 
-Give `probe` and `triggers` no database, no Redis and no `SVC_INTERNAL_TOKEN`; they do not use them. Both speak plain HTTP, so put TLS in front of them: `svc` sends credentials only over `https://` and `wss://`, or to the same machine.
+Started on their own, give `probe` and `triggers` no database, no Redis and no `SVC_INTERNAL_TOKEN`; they do not use them. Both speak plain HTTP, so put TLS in front of them: `svc` sends credentials only over `https://` and `wss://`, or to the same machine.
 
 **In a container** the program runs as user 1000, without root. The worker answers on port 9090, `probe` on 8090, `triggers` on 8091. The health check of the image finds the mode by itself. `reaper` and `agent` open no port, so for them it only says that the process runs; the reaper reports its health in Redis, under `kf:health:reaper:*`, where `svc` reads it.
 
@@ -66,10 +67,12 @@ All settings are environment variables; `.env.example` has those for your own ma
 | `REDIS_URL` | required | Wake-ups, cancels, events of runs, rate limits. `rediss://` for TLS |
 | `STREAM_REDIS_URL`, `HEALTH_REDIS_URL` | `REDIS_URL` | Other servers for the events of runs, and for the signs of life |
 | `SVC_INTERNAL_URL` | required | Address of `svc`. `https://`, except on the same machine |
+| `INTERNAL_HTTP_HOSTS` | none | Names of containers, such as `svc`, that may be called over plain `http://`. Only for a private network of containers on one machine |
 | `SVC_INTERNAL_TOKEN` | required | Secret shared with `svc` |
 | `WORKER_CONCURRENCY` | `4` | Runs at the same time, 1 to 256 (`--concurrency`) |
 | `WORKER_TIERS` | all | Priorities whose runs it takes, such as `HIGH,DEFAULT` (`--tiers`) |
 | `WORKER_WITH_REAPER` | `false` | Do the work of the reaper, too (`--with-reaper`) |
+| `WORKER_WITH_PROBE`, `WORKER_WITH_TRIGGERS` | `false` | Also do what `probe` and `triggers` do, with their settings (`--with-probe`, `--with-triggers`) |
 | `WORKER_HEALTH_PORT` | none; `9090` in the image | `/healthz` and `/readyz` |
 | `WORKER_POLL_INTERVAL_MS` | `200` (Node: `2000`) | How often it looks for runs that no message announced |
 | `WORKER_MAX_RUN_TIMEOUT_S` | `3600` | Longest time for one run |
@@ -154,6 +157,7 @@ Settings of Node itself (`NODE_OPTIONS`, `UV_THREADPOOL_SIZE`), `SCHEMA_VALIDATE
 - **Databricks** works with SQL warehouses only, not with clusters.
 - **Kafka** must be version 3.9 or later, or Redpanda. The library for it is young.
 - **Old servers:** TLS before 1.2, and very old ciphers and key types, are refused.
+- **Self-signed certificates:** a server certificate that is also its own authority, as `openssl req -x509` makes by default, is refused even when it is trusted in `NODE_EXTRA_CA_CERTS`. Trust an authority, and sign the certificate of the server with it.
 - **On-Prem Agent:** it is delivered as a program and a container, not by `npx`.
 - **Windows** is not supported.
 
@@ -163,6 +167,7 @@ Flows need no change. These results differ, and we decided that they should:
 
 - The text of a PDF has other spaces and line breaks.
 - Half of a surrogate pair (a broken emoji) becomes `U+FFFD`. A number that is too large, such as `1e400`, becomes `null`.
+- Times with AM or PM have an ordinary space before it. With Node.js 24 it was a narrow one (`U+202F`).
 - In JavaScript, dates are always in UTC, syntax errors have other words, and returning a BigInt or an object that contains itself is an error.
 - Damaged DOCX files are refused, not read in part.
 - A mapping cannot use `length` of a list.
@@ -184,7 +189,7 @@ docker build -t kineticflux-runner .                                # the image
 ./tools/test-lane.sh list        # all lanes, and the tests that run in none
 ```
 
-The other lanes compare with the Node runner. Clone it beside this repository (or set `KF_NODE_RUNNER_DIST` to its `dist`), and run `npm ci` in it with Node.js 24. Three lanes also need servers, which run in containers:
+The other lanes compare with the Node runner. Clone it beside this repository (or set `KF_NODE_RUNNER_DIST` to its `dist`), and run `npm ci` in it with Node.js 26. Three lanes also need servers, which run in containers:
 
 ```bash
 export $(./tools/test-servers.sh start postgres redis)

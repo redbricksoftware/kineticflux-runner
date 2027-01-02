@@ -35,7 +35,8 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends libstdc++6 \
   && rm -rf /var/lib/apt/lists/* \
   && groupadd --gid 1000 runner \
-  && useradd --uid 1000 --gid runner --no-create-home --shell /usr/sbin/nologin runner
+  && useradd --uid 1000 --gid runner --no-create-home --shell /usr/sbin/nologin runner \
+  && install -d -o runner -g runner /data
 COPY --from=package / /app
 WORKDIR /app
 ENV WORKER_HEALTH_PORT=9090 \
